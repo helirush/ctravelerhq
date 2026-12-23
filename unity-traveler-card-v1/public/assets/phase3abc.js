@@ -16,55 +16,56 @@
     for (var i = 0; i < n; i++) host.appendChild(document.createElement("span"));
   }
 
-  function fadeInClerkDark(canvas, img, durationMs, done) {
-    // Transparent plate: ONLY stroke pixels fade invisible → Unity dark green.
-    // No frame, no filled circle, no background paint.
-    if (!canvas || !img) { if (done) done(); return function () {}; }
-    var ctx = canvas.getContext("2d");
-    var size = canvas.width;
-    var duration = durationMs == null ? 2800 : durationMs;
+  function emergeClerkForward(portraitEl, durationMs, done) {
+    // Clerk comes from a tiny distant point → full forward presence
+    if (!portraitEl) { if (done) done(); return function () {}; }
+    var duration = durationMs == null ? 2600 : durationMs;
     var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     var raf = 0;
+    var finished = false;
 
-    function drawAt(t) {
-      // t: 0 = invisible, 1 = full dark-green strokes
-      ctx.clearRect(0, 0, size, size);
-      if (t <= 0.001) return;
-      var scale = Math.min(size / img.naturalWidth, size / img.naturalHeight) * 0.92;
-      var w = img.naturalWidth * scale;
-      var h = img.naturalHeight * scale;
-      // raised ~half inch
-      var ox = (size - w) / 2;
-      var oy = (size - h) / 2 - size * 0.12;
-      ctx.save();
-      ctx.globalAlpha = Math.max(0, Math.min(1, t));
-      ctx.drawImage(img, ox, oy, w, h);
-      ctx.restore();
+    function setT(t) {
+      // t 0..1
+      var e = t < 0.5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2;
+      // slight overshoot ease toward 1
+      var s = 0.06 + (1 - 0.06) * e;
+      var o = Math.min(1, e * 1.15);
+      portraitEl.style.opacity = String(o);
+      portraitEl.style.transform = "translate(-50%, -50%) scale(" + s + ")";
     }
 
+    portraitEl.classList.remove("is-present");
+    portraitEl.classList.add("is-emerging");
+    setT(0);
+
     if (reduce || duration <= 0) {
-      drawAt(1);
+      setT(1);
+      portraitEl.classList.add("is-present");
+      portraitEl.classList.remove("is-emerging");
       if (done) done();
       return function () {};
     }
 
-    drawAt(0);
     var start = performance.now();
-    function easeInOut(p) {
-      return p < 0.5 ? 2 * p * p : 1 - Math.pow(-2 * p + 2, 2) / 2;
-    }
     function frame(now) {
+      if (finished) return;
       var p = Math.min(1, (now - start) / duration);
-      drawAt(easeInOut(p));
+      setT(p);
       if (p >= 1) {
-        drawAt(1);
+        finished = true;
+        setT(1);
+        portraitEl.classList.add("is-present");
+        portraitEl.classList.remove("is-emerging");
         if (done) done();
         return;
       }
       raf = requestAnimationFrame(frame);
     }
     raf = requestAnimationFrame(frame);
-    return function () { if (raf) cancelAnimationFrame(raf); };
+    return function () {
+      finished = true;
+      if (raf) cancelAnimationFrame(raf);
+    };
   }
 
   function applyTcardClerkConfig() {
@@ -113,7 +114,77 @@
     return voiceReady;
   }
 
-  function openClerkInCard(statusEl) {
+  
+  function killWidgetChrome() {
+    // Hide floating orb only. Do NOT destroy #clerkVoiceModal — Live needs it.
+    try {
+      document.querySelectorAll(
+        ".clerk-floating-launcher-wrap, .clerk-floating-launcher, #clerkFloatingLauncher, [class*='floating-launcher']"
+      ).forEach(function (el) {
+        try { el.remove(); } catch (e1) {
+          el.style.display = "none";
+          el.style.visibility = "hidden";
+          el.style.pointerEvents = "none";
+        }
+      });
+      softHideClerkModal();
+    } catch (e) {}
+  }
+
+  function softHideClerkModal() {
+    // Invisible but alive: iframe/WebRTC can run; tCard UI stays on top
+    var modal = document.getElementById("clerkVoiceModal");
+    if (!modal) return;
+    modal.classList.add("tcard-soft-hidden");
+    modal.setAttribute("aria-hidden", "true");
+    modal.style.opacity = "0";
+    modal.style.pointerEvents = "none";
+    // keep it in layout tree but off-screen so browsers don't freeze media as aggressively
+    modal.style.position = "fixed";
+    modal.style.left = "-10000px";
+    modal.style.top = "0";
+    modal.style.width = "1px";
+    modal.style.height = "1px";
+    modal.style.overflow = "hidden";
+    modal.style.zIndex = "-1";
+  }
+
+  function softShowClerkModalForDebug() {
+    var modal = document.getElementById("clerkVoiceModal");
+    if (!modal) return;
+    modal.classList.remove("tcard-soft-hidden");
+    modal.style.left = "";
+    modal.style.top = "";
+    modal.style.width = "";
+    modal.style.height = "";
+    modal.style.opacity = "";
+    modal.style.pointerEvents = "";
+    modal.style.zIndex = "";
+  }
+
+  /** Programmatic + gesture: press widget Start so Live getUserMedia is allowed */
+  function pressClerkLiveStart() {
+    softHideClerkModal();
+    var startBtn = document.getElementById("clerkVoiceStartBtn");
+    if (startBtn) {
+      try {
+        startBtn.click();
+        return true;
+      } catch (e) {
+        console.warn("[tCard] startBtn click failed", e);
+      }
+    }
+    // Fallback: dispatch on any waiting label button inside modal
+    var alt = document.querySelector("#clerkVoiceModal button, #clerkVoiceModal [data-action='start']");
+    if (alt) {
+      try { alt.click(); return true; } catch (e2) {}
+    }
+    return false;
+  }
+
+
+  function openClerkInCard(statusEl, opts) {
+    opts = opts || {};
     function setStatus(msg) {
       if (statusEl) statusEl.textContent = msg;
       var wl = $("clerkWaitLabel");
@@ -121,9 +192,21 @@
     }
     return ensureClerkVoiceStack().then(function () {
       applyTcardClerkConfig();
+      // Allow Live without a second in-widget gate when traveler already tapped SELECT
+      try {
+        window.HUME_CHARACTER_CONFIG = window.HUME_CHARACTER_CONFIG || {};
+        window.HUME_CHARACTER_CONFIG.force_unity_start_gate = false;
+        window.HUME_CHARACTER_CONFIG.openai_live_api = true;
+      } catch (e0) {}
+
       var payload = {
-        source: "tcard", enterprise: "unity", traveler: "luis",
-        page: "unity-traveler-tcard", autoStart: true,
+        source: "tcard",
+        enterprise: "unity",
+        traveler: "luis",
+        page: "unity-traveler-tcard",
+        autoStart: true,
+        force_unity_start_gate: false,
+        closeExistingSession: opts.relaunch !== false,
         context: { product: "tCard", traveler: "Luis Alvarez" }
       };
       var opened = false;
@@ -145,7 +228,22 @@
           }
         } catch (e3) { console.warn(e3); }
       }
-      setStatus(opened ? "Clerk is live — speak when ready" : "Tap Waiting on Clerk");
+
+      // Hide orb + soft-hide modal chrome (session stays)
+      killWidgetChrome();
+      setTimeout(killWidgetChrome, 80);
+      setTimeout(killWidgetChrome, 500);
+
+      if (opts.pressStart) {
+        // Must run in same user-gesture turn when possible
+        var ok = pressClerkLiveStart();
+        setTimeout(pressClerkLiveStart, 200);
+        setTimeout(pressClerkLiveStart, 800);
+        setStatus(ok || opened ? "Clerk speaking…" : "Starting Clerk…");
+        return opened || ok;
+      }
+
+      setStatus(opened ? "Clerk live" : "Tap SELECT to speak");
       return opened;
     }).catch(function (err) {
       console.error(err);
@@ -181,25 +279,27 @@
     var state = $("clerkState");
     var web = $("clerkWebsiteLink");
     var canvas = $("clerkRevealCanvas");
+    var portrait = $("clerkSpeakPortrait");
     var bars = $("clerkVoiceBars");
     var cancelReveal = null;
     var clerkImg = null;
     var launching = false;
 
-    buildVoiceBars(bars, 28);
+    buildVoiceBars(bars, 18);
     if (web) { web.hidden = true; web.style.display = "none"; web.removeAttribute("href"); }
-    if (state) state.textContent = "Tap Clerk to talk — stays on this card";
+    if (state) state.textContent = "Tap Clerk to begin a discussion";
     if (live) live.hidden = true;
     if (frame) { try { frame.removeAttribute("src"); } catch (e) {} }
 
     var img = new Image();
     img.decoding = "async";
     img.onload = function () { clerkImg = img; };
-    img.src = "/unity-traveler-card-v1/public/assets/brand/Clerk-LineStroke-darkgreen-transparent.png";
+    img.src = "/unity-traveler-card-v1/public/assets/brand/UnityTraveler_ClerkSpeak-web.png";
     ensureClerkVoiceStack().catch(function () {});
 
     function showEngage() {
       launching = false;
+      killWidgetChrome();
       if (panel) {
         panel.classList.remove("is-waiting");
         panel.classList.remove("is-live");
@@ -228,6 +328,12 @@
         try { frame.src = "about:blank"; } catch (e) {}
       }
       if (cancelReveal) { cancelReveal(); cancelReveal = null; }
+      if (portrait) {
+        portrait.classList.remove("is-emerging");
+        portrait.classList.remove("is-present");
+        portrait.style.opacity = "0";
+        portrait.style.transform = "translate(-50%, -50%) scale(0.06)";
+      }
       // wipe professor canvas so it cannot ghost under medallion
       if (canvas) {
         try {
@@ -247,10 +353,11 @@
         stop.style.display = "";
       }
       if (waitLabel) waitLabel.textContent = "Waiting on Clerk";
-      if (state) state.textContent = "Tap Clerk to talk — stays on this card";
+      if (state) state.textContent = "Tap Clerk to begin a discussion";
     }
 
     function endSession() {
+      killWidgetChrome();
       showEngage();
       try {
         var modal = document.getElementById("clerkVoiceModal");
@@ -325,20 +432,37 @@
             var cctx = canvas.getContext("2d");
             if (cctx) cctx.clearRect(0, 0, canvas.width, canvas.height);
           }
-          if (clerkImg && canvas) {
-            cancelReveal = fadeInClerkDark(canvas, clerkImg, 3000, afterReveal);
-          } else if (img.complete && img.naturalWidth) {
-            clerkImg = img;
-            cancelReveal = fadeInClerkDark(canvas, clerkImg, 3000, afterReveal);
+          if (portrait) {
+            // ensure latest art
+            if (portrait.getAttribute("src") !== "/unity-traveler-card-v1/public/assets/brand/UnityTraveler_ClerkSpeak-web.png") {
+              portrait.src = "/unity-traveler-card-v1/public/assets/brand/UnityTraveler_ClerkSpeak-web.png";
+            }
+            cancelReveal = emergeClerkForward(portrait, 2600, afterReveal);
           } else {
-            setTimeout(afterReveal, 500);
+            setTimeout(afterReveal, 400);
           }
         }, 480);
       });
     }
 
     if (start) start.addEventListener("click", beginTalking);
-    if (waitBtn) waitBtn.addEventListener("click", function () { openClerkInCard(state); });
+    if (waitBtn) waitBtn.addEventListener("click", function () {
+      // Secure context check — mic only on https or localhost
+      var secure = window.isSecureContext === true;
+      var host = location.hostname || "";
+      var isLocal = host === "localhost" || host === "127.0.0.1";
+      if (!secure && !isLocal) {
+        if (state) {
+          state.textContent = "Mic needs https or 127.0.0.1 — open http://127.0.0.1:8802/unity/luis/";
+        }
+        if (waitLabel) waitLabel.textContent = "Use 127.0.0.1";
+        return;
+      }
+      if (waitLabel) waitLabel.textContent = "Connecting…";
+      openClerkInCard(state, { pressStart: true, relaunch: true }).then(function (ok) {
+        if (waitLabel) waitLabel.textContent = ok ? "Clerk speaking…" : "Retry SELECT";
+      });
+    });
     if (stop) stop.addEventListener("click", endSession);
     document.querySelectorAll("[data-close-panel]").forEach(function (btn) {
       btn.addEventListener("click", function () {

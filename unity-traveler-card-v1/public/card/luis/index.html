@@ -13,9 +13,9 @@
   <meta property="og:title" content="Luis Alvarez · Unity Traveler tCard" />
   <meta property="og:description" content="Chief Operating Officer — Unity Energy. Let your enterprise travel with you." />
   <meta property="og:type" content="profile" />
-  <link rel="stylesheet" href="/unity-traveler-card-v1/public/assets/card.css?v=medbig-1797964133" />
+  <link rel="stylesheet" href="/unity-traveler-card-v1/public/assets/card.css?v=jcm1797990730" />
 </head>
-<body>
+<body data-tcard="luis">
   <main class="stage" aria-label="Unity Traveler tCard">
     <div class="card" id="card" data-face="gateway">
       <section class="face face-gateway face-front--cover" aria-label="Gateway" id="gatewayFace" data-layer="gateway">
@@ -148,33 +148,52 @@
 
       <aside class="p2-panel p2-panel-speak" id="panel-speak" hidden aria-label="Speak to Clerk">
         <div class="p2-panel-head">
-          <div class="eyebrow">Speak to Clerk</div>
+          <div class="eyebrow speak-eyebrow">SPEAK TO CLERK</div>
           <button type="button" class="ghost" data-close-panel id="clerkReturnBtn">Return</button>
         </div>
 
-        <!-- Stage A: medallion (hover zooms; click engages) — no side label -->
-        <div class="clerk-engage" id="clerkShellIdle">
-          <button type="button" class="clerk-medallion clerk-medallion--lg" id="clerkStartBtn" aria-label="Select Clerk to talk">
-            <span class="clerk-medallion-ring">
-              <img src="/unity-traveler-card-v1/public/assets/brand/unity-maxwell-button-darkring-web.png" alt="Clerk Maxwell" class="clerk-medallion-img" />
-            </span>
+        <!-- Stage A: JCM entrance oval — tap to begin discussion -->
+        <div class="clerk-engage clerk-engage--jcm" id="clerkShellIdle">
+          <button type="button" class="clerk-jcm-entrance" id="clerkStartBtn" aria-label="Tap Clerk to begin a discussion">
+            <img
+              src="/unity-traveler-card-v1/public/assets/brand/UnityTravelerID_JCM-entrance-web.png?v=jcm1797990730"
+              alt="James Clerk Maxwell — June 13, 1831 to November 5, 1879"
+              class="clerk-jcm-entrance-img"
+              width="543"
+              height="724"
+            />
           </button>
-          <p class="clerk-state" id="clerkState">Tap Clerk — opens live voice</p>
-          <a class="btn secondary" id="clerkWebsiteLink" href="http://192.168.7.23:8801/UnityEnergy/speak-with-clerk.html" target="_blank" rel="noopener noreferrer">Website fallback</a>
+          <p class="clerk-state clerk-state--jcm" id="clerkState">Tap Clerk to begin a discussion</p>
+          <blockquote class="clerk-principle" id="clerkPrinciple">
+            <p class="clerk-principle-quote">Understanding begins where<br />measurement meets Energy</p>
+            <footer class="clerk-principle-attr">— A MAXWELLIAN PRINCIPLE —</footer>
+          </blockquote>
+          <a class="btn secondary" id="clerkWebsiteLink" hidden href="#" style="display:none">Website fallback</a>
         </div>
 
-        <!-- Stage B: large face pixelates in + voice bar (Waiting on Clerk) -->
+        <!-- Stage B: Clerk emerges small→large (forward), then live controls -->
         <div class="clerk-waiting" id="clerkWaiting" hidden>
-          <div class="clerk-waiting-stage">
-            <canvas id="clerkRevealCanvas" class="clerk-reveal-canvas" width="720" height="720" aria-label="Clerk Maxwell"></canvas>
-            <div class="clerk-voice-wrap">
+          <div class="clerk-waiting-stage clerk-waiting-stage--emerge">
+            <div class="clerk-emerge-frame" id="clerkEmergeFrame" aria-hidden="true">
+              <img
+                id="clerkSpeakPortrait"
+                class="clerk-speak-portrait"
+                src="/unity-traveler-card-v1/public/assets/brand/UnityTraveler_ClerkSpeak-web.png"
+                alt="Clerk Maxwell"
+                width="500"
+                height="528"
+                draggable="false"
+              />
+              <!-- keep canvas for API compatibility; unused visually -->
+              <canvas id="clerkRevealCanvas" class="clerk-reveal-canvas" width="8" height="8" hidden aria-hidden="true"></canvas>
+            </div>
+            <div class="clerk-voice-wrap clerk-voice-wrap--over">
               <div class="clerk-voice-bars" id="clerkVoiceBars" aria-hidden="true"></div>
               <button type="button" class="clerk-wait-btn" id="clerkWaitBtn">
-                <span id="clerkWaitLabel">Waiting on Clerk</span>
+                <span id="clerkWaitLabel">Clerk live</span>
                 <span class="clerk-wait-sub">SELECT</span>
               </button>
             </div>
-            <button type="button" class="clerk-close-x" id="clerkStopBtn" aria-label="End session">×</button>
           </div>
         </div>
 
@@ -194,7 +213,7 @@
   <script src="/unity-traveler-card-v1/public/assets/card.js?v=luis3s-1797965032"></script>
   <script src="/unity-traveler-card-v1/public/assets/phase2.js?v=speakreset-1797964046"></script>
   <script src="/unity-traveler-card-v1/public/assets/phase3.js?v=edface-1797934119"></script>
-  <script src="/unity-traveler-card-v1/public/assets/phase3abc.js?v=speakreset-1797964055"></script>
+  <script src="/unity-traveler-card-v1/public/assets/phase3abc.js?v=speaklive-1797979962"></script>
   <script>
     UnityTravelerCard.bootRecipient("luis").catch(function (err) {
       document.body.innerHTML = "<p style='color:#f4efe3;font-family:sans-serif;padding:2rem'>Card load error: " + String(err.message || err) + "</p>";
