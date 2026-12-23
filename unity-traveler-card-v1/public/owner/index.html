@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Unity Traveler · Owner</title>
+  <meta name="theme-color" content="#1f6b4a" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <link rel="apple-touch-icon" href="/unity-traveler-card-v1/public/assets/brand/unity-icon-circle-192.png" />
+  <link rel="manifest" href="/unity-traveler-card-v1/public/manifest.webmanifest" />
+  <link rel="stylesheet" href="/unity-traveler-card-v1/public/assets/card.css" />
+  <script src="/unity-traveler-card-v1/public/assets/qrcode.min.js"></script>
+</head>
+<body>
+  <main class="owner-shell" aria-label="Owner sharing controls">
+    <div class="eyebrow">Unity Traveler · Owner</div>
+    <h1 id="ownerName">Traveler</h1>
+    <p class="meta" id="ownerTitle"></p>
+    <p class="meta">Add this page to your home screen for one-tap access at events.</p>
+
+    <div class="qr-wrap">
+      <div id="qrCode" aria-label="QR code for card URL"></div>
+    </div>
+
+    <p class="meta">Card URL</p>
+    <p class="meta" id="shareUrl" style="word-break:break-all;font-weight:600;color:#0f3d2c"></p>
+
+    <div class="cta" style="margin-top:1rem">
+      <button type="button" id="shareBtn">Share my card</button>
+      <button type="button" class="secondary" id="copyUrlBtn">Copy link</button>
+      <button type="button" class="secondary" data-action="save-contact">Save Contact (.vcf)</button>
+      <a class="btn ghost" id="openCardLink" href="#">Open recipient card</a>
+    </div>
+    <p class="status-line" id="ownerStatus"></p>
+    <p class="meta" style="margin-top:1rem">AirDrop uses the device share sheet when available. No proprietary Bluetooth. NameDrop is not claimed.</p>
+  </main>
+  <script src="/unity-traveler-card-v1/public/assets/card.js"></script>
+  <script>
+    (function () {
+      var params = new URLSearchParams(window.location.search);
+      var slug = params.get("id") || "luis";
+      UnityTravelerCard.bootOwner(slug).then(function () {
+        var a = document.getElementById("openCardLink");
+        if (a) a.href = UnityTravelerCard.cardPublicUrl(slug);
+      }).catch(function (err) {
+        document.getElementById("ownerStatus").textContent = String(err.message || err);
+      });
+    })();
+  </script>
+</body>
+</html>

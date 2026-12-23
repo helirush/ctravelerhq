@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Demo Traveler · Unity Traveler</title>
+  <meta name="theme-color" content="#1f6b4a" />
+  <link rel="icon" href="/unity-traveler-card-v1/public/assets/brand/unity-icon-circle-192.png" />
+  <link rel="manifest" href="/unity-traveler-card-v1/public/manifest.webmanifest" />
+  <link rel="stylesheet" href="/unity-traveler-card-v1/public/assets/card.css" />
+</head>
+<body>
+  <main class="stage" aria-label="Unity Traveler Card Demo">
+    <div class="card" id="card" data-face="gateway">
+      <section class="face face-gateway face-front--cover" aria-label="Gateway" id="gatewayFace" data-layer="gateway">
+        <img class="cover-art" id="gatewayArt" alt="Unity Traveler gateway — Professor James Clerk Maxwell" />
+        <span id="enterpriseLabel" hidden>UNITY ENERGY</span>
+        <span id="enterpriseName" hidden>Unity Traveler</span>
+        <span id="tagline" hidden>The Future of Industrial Energy</span>
+        <button type="button" class="cover-hit" id="enterBtn" aria-label="Touch to enter">
+          <span class="cover-hit-label">Touch to enter</span>
+        </button>
+        <button type="button" class="cover-save" data-action="save-contact">Save Contact</button>
+      </section>
+      <section class="face face-traveler" aria-label="Traveler" id="travelerFace" data-layer="traveler">
+        <div class="eyebrow">Unity Traveler</div>
+        <div class="portrait-stage" id="portraitStage" aria-label="Traveler portrait">
+          <canvas class="portrait-canvas" id="travelerPortrait" width="640" height="640"></canvas>
+        </div>
+        <h2 class="person-name" id="personName"></h2>
+        <p class="person-title" id="personTitle"></p>
+        <span class="badge" id="verifyBadge" hidden>Draft</span>
+        <ul class="contact-list" id="contactList"></ul>
+        <p class="eyebrow" style="margin-top:0.5rem">Enterprise with you</p>
+        <div class="p2-actions" aria-label="tCard Phase 2 actions">
+          <button type="button" class="p2-action" id="listenUnityBtn">Listen to Unity</button>
+          <button type="button" class="p2-action" id="speakClerkBtn">Speak to Clerk</button>
+        </div>
+        <p class="eyebrow" style="margin-top:0.5rem">Explore my world</p>
+        <div class="destinations" id="destinations"></div>
+        <div class="cta">
+          <button type="button" class="secondary" data-action="save-contact">Save Contact</button>
+          <button type="button" class="secondary" id="qrDataBtn">QR data</button>
+          <button type="button" class="ghost" id="backBtn">Back to gateway</button>
+        </div>
+      </section>
+
+      <aside class="p2-panel" id="panel-listen" hidden aria-label="Listen to Unity">
+        <div class="p2-panel-head">
+          <div class="eyebrow">Listen to Unity</div>
+          <button type="button" class="ghost" data-close-panel>Return to card</button>
+        </div>
+        <p class="meta p2-tagline">Let your enterprise travel with you.</p>
+        <div id="audioTopicList" class="p2-topic-list"></div>
+        <div class="p2-player">
+          <div class="p2-now" id="audioNowTitle">Select a topic</div>
+          <audio id="unityAudio" preload="metadata"></audio>
+          <input type="range" id="audioSeek" class="p2-seek" min="0" max="0" value="0" step="0.1" aria-label="Seek" />
+          <div class="p2-player-row">
+            <button type="button" class="secondary" id="audioPlayBtn">Play</button>
+            <span class="meta" id="audioTime">0:00 / 0:00</span>
+          </div>
+          <p class="meta" id="audioStatus">No autoplay · seek/resume supported</p>
+        </div>
+      </aside>
+
+      <aside class="p2-panel p2-panel-speak" id="panel-speak" hidden aria-label="Speak to Clerk">
+        <div class="p2-panel-head">
+          <div class="eyebrow">Speak to Clerk</div>
+          <button type="button" class="ghost" data-close-panel>Return to card</button>
+        </div>
+        <div class="clerk-shell">
+          <div class="clerk-glow" aria-hidden="true"></div>
+          <img class="clerk-portrait" src="/unity-traveler-card-v1/public/assets/brand/ClerkMaxwell_60423t.png" alt="Clerk Maxwell" />
+          <p class="clerk-name">Clerk Maxwell</p>
+          <p class="meta">Enterprise SME · public preview shell</p>
+          <p class="clerk-state" id="clerkState">Live session not activated.</p>
+          <button type="button" class="secondary" id="clerkMicBtn">Start (preview only)</button>
+        </div>
+      </aside>
+      <section class="face face-qr" aria-label="Card back QR" id="qrFace" data-layer="qr">
+        <div class="eyebrow">Back of card</div>
+        <h2 class="qr-title" id="qrPersonName"></h2>
+        <p class="qr-sub" id="qrPersonTitle"></p>
+        <div class="qr-stage">
+          <div id="cardQrCode" class="qr-box" aria-label="Scan QR code for this tCard"></div>
+        </div>
+        <p class="qr-caption">Scan to open this tCard</p>
+        <p class="qr-url meta" id="cardShareUrl"></p>
+        <div class="cta">
+          <button type="button" class="secondary" id="copyCardUrlBtn">Copy link</button>
+          <button type="button" class="secondary" data-action="save-contact">Save Contact</button>
+          <button type="button" class="secondary" id="backToTravelerBtn">Back to traveler</button>
+          <button type="button" class="ghost" id="qrToGatewayBtn">Back to gateway</button>
+        </div>
+        <p class="qr-room-note meta">Room reserved for Phase 2 actions</p>
+      </section>
+    </div>
+  </main>
+  <script src="/unity-traveler-card-v1/public/assets/qrcode.min.js"></script>
+  <script src="/unity-traveler-card-v1/public/assets/card.js"></script>
+  <script src="/unity-traveler-card-v1/public/assets/phase2.js"></script>
+  <script>
+    UnityTravelerCard.bootRecipient("demo").catch(function (err) {
+      document.body.innerHTML = "<p style='color:#f4efe3;font-family:sans-serif;padding:2rem'>Card load error: " + String(err.message || err) + "</p>";
+    });
+  </script>
+</body>
+</html>

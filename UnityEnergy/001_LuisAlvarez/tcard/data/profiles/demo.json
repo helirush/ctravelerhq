@@ -1,0 +1,49 @@
+{
+  "version": "1.0",
+  "public_card_id": "utc-demo-002",
+  "enterprise_id": "unity",
+  "slug": "demo",
+  "display_name": "Avery Field",
+  "title": "Traveler (Synthetic Demo)",
+  "approved_photo": "",
+  "photo_status": "placeholder_initials",
+  "public_contact": {
+    "phone": "+1 555 010 2002",
+    "email": "demo.traveler@example.com",
+    "linkedin": "",
+    "website": "https://unityenergy.com/"
+  },
+  "contact_status": "synthetic",
+  "brand_assets": {
+    "gateway_art": "/unity-traveler-card-v1/public/assets/brand/eCard-Cover.png",
+    "gateway_mode": "full_bleed",
+    "icon_192": "/unity-traveler-card-v1/public/assets/brand/unity-icon-circle-192.png",
+    "icon_512": "/unity-traveler-card-v1/public/assets/brand/unity-icon-circle-512.png",
+    "enterprise_name": "Unity Traveler",
+    "tagline": "The Future of Industrial Energy",
+    "enterprise_label": "UNITY ENERGY"
+  },
+  "approved_links": [
+    {
+      "id": "unity-home",
+      "label": "Discover Unity Energy",
+      "href": "https://unityenergy.com/",
+      "status": "synthetic"
+    }
+  ],
+  "event_variant": "ces2027",
+  "publish_state": "draft",
+  "verification": {
+    "profile_verified_by_traveler": false,
+    "photo_rights_cleared": false,
+    "mike_accepted": false,
+    "luis_accepted": false
+  },
+  "meet_clerk": {
+    "enabled": false,
+    "mode": "omitted",
+    "label": "Meet Clerk",
+    "note": "Omitted in Phase 1 core"
+  },
+  "notes": "Synthetic second identity to prove configurable renderer reuse. Not a real person."
+}

@@ -1,0 +1,37 @@
+{
+  "version": "1.0",
+  "product": "tCard",
+  "tagline": "Let your enterprise travel with you.",
+  "public_base_url": "https://cognitiontraveler.com",
+  "public_base_url_note": "Set to canonical HTTPS origin (e.g. https://cognitiontraveler.com) for release QR \u2014 never localhost for visitor phones.",
+  "stable_paths": {
+    "enterprise_index": "/unity/",
+    "luis_tcard": "/unity/luis/",
+    "renderer": "/unity-traveler-card-v1/public/card/luis/"
+  },
+  "website_clerk_url_local": "https://127.0.0.1:8441/speak-with-clerk.html",
+  "website_clerk_url_lan_path": "/speak-with-clerk.html",
+  "website_clerk_port": 8441,
+  "website_clerk_url_public_candidate": "https://unityenergy.com/speak-with-clerk.html",
+  "speak_mode": "in_card_clerk_voice_widget",
+  "speak_mode_note": "Speak stays on tCard. Energy-story clerk_voice_widget + same-origin openai_renderer. No navigation to Unity speak-with-clerk page. Medallion shrinks away on tap.",
+  "emergency_call_tel": "tel:+15612120822",
+  "emergency_call_tel_note": "Founder-approved Mike mobile for Luis ED face. Cove is joke partner on label only \u2014 single dial endpoint.",
+  "seals": {
+    "unity": "/unity-traveler-card-v1/public/assets/brand/seal-unity.png",
+    "cognition_partner": "/unity-traveler-card-v1/public/assets/brand/seal-cognition-partner.png",
+    "maxwellian": "/unity-traveler-card-v1/public/assets/brand/seal-maxwellian.png",
+    "status": "founder_vector_logos_from_eLogos",
+    "placement": {
+      "unity": "traveler upper right + QR prominent",
+      "cognition_partner": "lower left under portrait corner",
+      "maxwellian": "lower right under portrait corner"
+    },
+    "sources": {
+      "unity": "eLogos/UnityEnergy/from_site_active/UnityLogo_Vector.png",
+      "cognition_partner": "eLogos/CognitionPartner/from_site_active/CPlogo_Vector.png",
+      "maxwellian": "eLogos/Maxwellian/from_site_active/MaxLOGO_vector.png"
+    }
+  },
+  "website_clerk_protocol": "https"
+}

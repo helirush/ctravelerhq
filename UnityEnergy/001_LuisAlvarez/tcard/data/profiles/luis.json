@@ -1,0 +1,55 @@
+{
+  "version": "1.0",
+  "public_card_id": "utc-luis-001",
+  "enterprise_id": "unity",
+  "slug": "luis",
+  "display_name": "Luis Alvarez",
+  "title": "Chief Operating Officer",
+  "approved_photo": "/unity-traveler-card-v1/public/assets/profiles/LuisAlvarez.png",
+  "photo_status": "founder_supplied_pending_traveler_verify",
+  "public_contact": {
+    "phone": "+1 321 431 5322",
+    "email": "luis@unityenergy.com",
+    "linkedin": "https://www.linkedin.com/in/luis-alvarez-183559",
+    "website": ""
+  },
+  "show_website_link": false,
+  "agentic_partner": {
+    "name": "Santiago",
+    "label": "Agentic Partner Santiago",
+    "role": "Cognition Partner"
+  },
+  "contact_status": "hihello_reference_unverified",
+  "brand_assets": {
+    "gateway_art": "/unity-traveler-card-v1/public/assets/brand/eCard-Cover.png",
+    "gateway_mode": "full_bleed",
+    "icon_192": "/unity-traveler-card-v1/public/assets/brand/unity-icon-circle-192.png",
+    "icon_512": "/unity-traveler-card-v1/public/assets/brand/unity-icon-circle-512.png",
+    "enterprise_name": "Unity Traveler",
+    "tagline": "Let your enterprise travel with you.",
+    "enterprise_label": "UNITY ENERGY"
+  },
+  "approved_links": [
+    {
+      "id": "linkedin",
+      "label": "Luis on LinkedIn",
+      "href": "https://www.linkedin.com/in/luis-alvarez-183559",
+      "status": "public_candidate"
+    }
+  ],
+  "event_variant": "ces2027",
+  "publish_state": "draft",
+  "verification": {
+    "profile_verified_by_traveler": false,
+    "photo_rights_cleared": false,
+    "mike_accepted": false,
+    "luis_accepted": false
+  },
+  "meet_clerk": {
+    "enabled": false,
+    "mode": "omitted",
+    "label": "Meet Clerk",
+    "note": "Public demo agent omitted until safe separate stack is authorized"
+  },
+  "notes": "Gateway: Maxwellian eCard Cover (full bleed). Portrait: LuisAlvarez.png from Traveler folder. Contact still HiHello-seeded pending Luis verify."
+}

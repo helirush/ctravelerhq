@@ -1,0 +1,1762 @@
+:root {
+  --ue-green: #1f6b4a;
+  --ue-green-deep: #0f3d2c;
+  --ue-gold: #c7a24a;
+  --ue-gold-soft: #e2c878;
+  --ue-cream: #f4efe3;
+  --ue-ink: #14201a;
+  --ue-muted: #5c6b62;
+  --ue-card: #fffdf8;
+  --ue-shadow: 0 18px 50px rgba(15, 61, 44, 0.28);
+  --radius: 22px;
+  --font: "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua", Georgia, serif;
+  --font-ui: ui-sans-serif, system-ui, -apple-system, Segoe UI, sans-serif;
+}
+
+* { box-sizing: border-box; }
+html, body {
+  margin: 0;
+  min-height: 100%;
+  background:
+    radial-gradient(1200px 600px at 50% -10%, rgba(199, 162, 74, 0.18), transparent 60%),
+    linear-gradient(165deg, #0c2419 0%, #123528 42%, #0a1a13 100%);
+  color: var(--ue-ink);
+  font-family: var(--font-ui);
+}
+
+body {
+  display: grid;
+  place-items: center;
+  padding: 1.25rem;
+}
+
+.stage {
+  /* Match eCard Cover aspect ~228×469 */
+  width: min(380px, 92vw);
+  perspective: 1400px;
+}
+
+.card {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 228 / 469;
+  min-height: 0;
+  height: auto;
+  border-radius: var(--radius);
+  box-shadow: var(--ue-shadow);
+  background: var(--ue-card);
+  overflow: hidden;
+}
+
+/* Three-layer card: gateway → traveler → QR back */
+.face {
+  position: absolute;
+  inset: 0;
+  border-radius: var(--radius);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  padding: 1.35rem 1.25rem 1.1rem;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transform: translateX(12px);
+  transition: opacity 0.35s ease, transform 0.35s ease, visibility 0.35s;
+  z-index: 0;
+}
+
+.card[data-face="gateway"] .face-gateway,
+.card[data-face="traveler"] .face-traveler,
+.card[data-face="qr"] .face-qr,
+.card[data-face="owner"] .face-owner {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+  transform: translateX(0);
+  z-index: 2;
+}
+
+.seal-unity-btn {
+  appearance: none;
+  border: 0;
+  background: transparent;
+  padding: 0;
+  cursor: pointer;
+}
+
+.face-gateway {
+  padding: 0;
+}
+
+.face-traveler {
+  background: linear-gradient(180deg, #fbf8f0, #f3ecdd);
+  border: 1px solid rgba(31, 107, 74, 0.25);
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+.face-qr {
+  background: linear-gradient(180deg, #f7f3e8, #ebe4d4);
+  border: 1px solid rgba(199, 162, 74, 0.4);
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+  align-items: center;
+  text-align: center;
+}
+
+.face-qr .eyebrow {
+  align-self: stretch;
+  text-align: left;
+}
+
+.qr-title {
+  margin: 0.25rem 0 0.1rem;
+  font-family: var(--font);
+  font-size: 1.35rem;
+  color: var(--ue-green-deep);
+}
+
+.qr-sub {
+  margin: 0 0 0.5rem;
+  color: var(--ue-muted);
+  font-size: 0.9rem;
+}
+
+.qr-stage {
+  width: min(220px, 78%);
+  margin: 0.35rem auto;
+  padding: 0.75rem;
+  background: #fff;
+  border-radius: 16px;
+  border: 1px solid rgba(20, 32, 26, 0.1);
+  box-shadow: 0 8px 20px rgba(15, 61, 44, 0.1);
+}
+
+.qr-box {
+  display: grid;
+  place-items: center;
+  min-height: 180px;
+}
+
+.qr-box canvas,
+.qr-box img {
+  width: min(180px, 100%) !important;
+  height: auto !important;
+}
+
+.qr-caption {
+  margin: 0.45rem 0 0.15rem;
+  font-size: 0.82rem;
+  font-weight: 650;
+  color: var(--ue-green-deep);
+}
+
+.qr-url {
+  word-break: break-all;
+  font-size: 0.68rem !important;
+  max-width: 100%;
+  padding: 0 0.25rem;
+}
+
+.qr-room-note {
+  margin-top: 0.35rem;
+  font-size: 0.68rem !important;
+  opacity: 0.75;
+}
+
+.face-qr .cta {
+  width: 100%;
+  gap: 0.4rem;
+}
+
+.face-qr .cta button {
+  padding: 0.65rem 0.85rem;
+  font-size: 0.88rem;
+}
+
+.face-front {
+  background:
+    linear-gradient(180deg, rgba(244, 239, 227, 0.96), rgba(244, 239, 227, 0.9)),
+    var(--ue-cream);
+  border: 1px solid rgba(199, 162, 74, 0.45);
+}
+
+/* Full-bleed gateway = eCard Cover is the entire front face */
+.face-front--cover {
+  padding: 0;
+  border: 0;
+  background: #f4efe3;
+}
+
+.face-front--cover .cover-art {
+  position: absolute;
+  left: 50%;
+  top: 0.35rem;
+  /* 5% smaller, anchored top; bottom band reserved for Touch to enter */
+  width: 100%;
+  height: calc(100% - 3.55rem);
+  transform: translateX(-50%) scale(0.95);
+  transform-origin: center top;
+  object-fit: contain;
+  object-position: center top;
+  border: 0;
+  border-radius: calc(var(--radius) - 4px);
+  margin: 0;
+  display: block;
+  z-index: 0;
+  pointer-events: none;
+}
+
+.face-front--cover .cover-hit {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  border: 0;
+  border-radius: var(--radius);
+  background: transparent;
+  box-shadow: none;
+  cursor: pointer;
+  color: transparent;
+  padding: 0;
+}
+
+.face-front--cover .cover-hit-label {
+  position: absolute;
+  left: 50%;
+  /* Dedicated bottom band under the quote */
+  bottom: 0.85rem;
+  transform: translateX(-50%);
+  padding: 0.55rem 1.15rem;
+  border-radius: 999px;
+  font-size: 0.78rem;
+  font-weight: 650;
+  letter-spacing: 0.04em;
+  color: #f4efe3;
+  background: rgba(15, 61, 44, 0.78);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.18);
+  pointer-events: none;
+  white-space: nowrap;
+}
+
+.face-front--cover .cover-save {
+  position: absolute;
+  top: 0.7rem;
+  right: 0.7rem;
+  z-index: 3;
+  border: 0;
+  border-radius: 999px;
+  padding: 0.4rem 0.7rem;
+  font-size: 0.68rem;
+  font-weight: 650;
+  letter-spacing: 0.02em;
+  color: #0f3d2c;
+  background: rgba(244, 239, 227, 0.88);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
+  cursor: pointer;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .face-front--cover .cover-hit-label {
+    background: rgba(15, 61, 44, 0.85);
+  }
+}
+
+/* legacy alias during transition */
+.face-back {
+  background: linear-gradient(180deg, #fbf8f0, #f3ecdd);
+  border: 1px solid rgba(31, 107, 74, 0.25);
+  overflow-y: auto;
+}
+
+/* Single large traveler portrait (≈2× prior hero) */
+.portrait-stage {
+  width: min(300px, 86%);
+  aspect-ratio: 1;
+  margin: 0.45rem auto 0.35rem;
+  border-radius: 50%;
+  overflow: hidden;
+  border: 3px solid var(--ue-gold);
+  box-shadow: 0 12px 28px rgba(20, 32, 26, 0.24);
+  background: linear-gradient(145deg, var(--ue-green), var(--ue-green-deep));
+  flex-shrink: 0;
+}
+
+.portrait-canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+}
+
+.face-traveler .person-name,
+.face-back .person-name {
+  font-size: 1.45rem;
+  margin-top: 0.15rem;
+}
+
+.face-traveler .contact-list,
+.face-back .contact-list {
+  margin: 0.45rem 0;
+  gap: 0.28rem;
+}
+
+.face-traveler .contact-list a,
+.face-back .contact-list a {
+  font-size: 0.88rem;
+}
+
+.face-traveler .destinations a,
+.face-back .destinations a {
+  padding: 0.55rem 0.75rem;
+  font-size: 0.86rem;
+}
+
+.face-traveler .cta,
+.face-back .cta {
+  gap: 0.4rem;
+}
+
+.face-traveler button.secondary,
+.face-back button.secondary,
+.face-back .btn.secondary {
+  padding: 0.7rem 0.9rem;
+}
+
+.eyebrow {
+  font-family: var(--font-ui);
+  font-size: 0.72rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--ue-green);
+  font-weight: 700;
+}
+
+.brand-title {
+  margin: 0.35rem 0 0.15rem;
+  font-family: var(--font);
+  font-size: 1.65rem;
+  color: var(--ue-green-deep);
+  line-height: 1.15;
+}
+
+.tagline {
+  margin: 0;
+  color: var(--ue-muted);
+  font-size: 0.98rem;
+}
+
+.hero-art {
+  margin: 1rem auto 0.75rem;
+  width: min(260px, 78%);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 3px solid var(--ue-gold);
+  box-shadow: 0 10px 30px rgba(20, 32, 26, 0.22);
+  background: #dfe8e2;
+}
+
+.initials {
+  display: grid;
+  place-items: center;
+  font-family: var(--font);
+  font-size: 3rem;
+  color: var(--ue-cream);
+  background: linear-gradient(145deg, var(--ue-green), var(--ue-green-deep));
+}
+
+.cta {
+  margin-top: auto;
+  display: grid;
+  gap: 0.65rem;
+}
+
+button, .btn {
+  appearance: none;
+  border: 0;
+  border-radius: 999px;
+  padding: 0.9rem 1rem;
+  font: inherit;
+  font-weight: 650;
+  cursor: pointer;
+  text-align: center;
+  text-decoration: none;
+  color: var(--ue-cream);
+  background: linear-gradient(135deg, var(--ue-green), var(--ue-green-deep));
+  box-shadow: 0 8px 18px rgba(15, 61, 44, 0.28);
+}
+
+button.secondary, .btn.secondary {
+  color: var(--ue-green-deep);
+  background: transparent;
+  border: 1px solid rgba(31, 107, 74, 0.35);
+  box-shadow: none;
+}
+
+button.ghost, .btn.ghost {
+  color: var(--ue-muted);
+  background: transparent;
+  box-shadow: none;
+  font-weight: 500;
+  font-size: 0.9rem;
+  padding: 0.45rem;
+}
+
+.person-name {
+  margin: 0.4rem 0 0.15rem;
+  font-family: var(--font);
+  font-size: 1.8rem;
+  color: var(--ue-green-deep);
+}
+
+.person-title {
+  margin: 0;
+  color: var(--ue-muted);
+}
+
+.contact-list {
+  list-style: none;
+  padding: 0;
+  margin: 1rem 0;
+  display: grid;
+  gap: 0.45rem;
+}
+
+.contact-list a {
+  color: var(--ue-green-deep);
+  text-decoration: none;
+  font-weight: 600;
+  font-size: 0.95rem;
+}
+
+.destinations {
+  display: grid;
+  gap: 0.5rem;
+  margin: 0.25rem 0 0.75rem;
+}
+
+.destinations a {
+  display: block;
+  padding: 0.75rem 0.9rem;
+  border-radius: 14px;
+  background: rgba(31, 107, 74, 0.08);
+  color: var(--ue-green-deep);
+  text-decoration: none;
+  font-weight: 600;
+  font-size: 0.92rem;
+  border: 1px solid rgba(31, 107, 74, 0.12);
+}
+
+.badge {
+  display: inline-block;
+  margin-top: 0.35rem;
+  padding: 0.2rem 0.55rem;
+  border-radius: 999px;
+  font-size: 0.68rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  background: rgba(199, 162, 74, 0.2);
+  color: #7a5d16;
+  font-weight: 700;
+}
+
+.owner-shell {
+  width: min(480px, 100%);
+  background: var(--ue-card);
+  border-radius: var(--radius);
+  padding: 1.25rem;
+  box-shadow: var(--ue-shadow);
+  border: 1px solid rgba(199, 162, 74, 0.35);
+}
+
+.owner-shell h1 {
+  margin: 0.2rem 0 0.35rem;
+  font-family: var(--font);
+  color: var(--ue-green-deep);
+  font-size: 1.45rem;
+}
+
+.qr-wrap {
+  display: grid;
+  place-items: center;
+  margin: 1rem 0;
+  padding: 1rem;
+  background: #fff;
+  border-radius: 16px;
+  border: 1px solid rgba(20, 32, 26, 0.08);
+}
+
+.qr-wrap canvas, .qr-wrap img {
+  width: min(260px, 100%);
+  height: auto;
+}
+
+.meta {
+  color: var(--ue-muted);
+  font-size: 0.85rem;
+  line-height: 1.4;
+}
+
+.status-line {
+  margin-top: 0.75rem;
+  font-size: 0.8rem;
+  color: var(--ue-muted);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .face {
+    transition: none;
+    transform: none !important;
+  }
+  .face-front--cover .cover-hit-label {
+    background: rgba(15, 61, 44, 0.85);
+  }
+}
+
+/* —— tCard Phase 2 panels —— */
+.p2-actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.45rem;
+  margin: 0.35rem 0 0.55rem;
+}
+.p2-action {
+  appearance: none;
+  border: 1px solid rgba(199, 162, 74, 0.55);
+  border-radius: 14px;
+  padding: 0.7rem 0.45rem;
+  font: inherit;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+  color: var(--ue-green-deep);
+  background: linear-gradient(180deg, #fff8e8, #f0e6c8);
+  box-shadow: 0 4px 12px rgba(15, 61, 44, 0.1);
+  cursor: pointer;
+}
+.p2-panel {
+  position: absolute;
+  inset: 0;
+  z-index: 20;
+  border-radius: var(--radius);
+  background: linear-gradient(180deg, #fbf8f0, #efe8d8);
+  padding: 0.9rem 0.85rem 1rem;
+  display: flex;
+  flex-direction: column;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+  border: 1px solid rgba(31, 107, 74, 0.2);
+}
+.p2-panel[hidden] { display: none !important; }
+.p2-panel-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+.p2-tagline {
+  margin: 0.25rem 0 0.55rem;
+  font-style: italic;
+}
+.p2-topic-list {
+  display: grid;
+  gap: 0.35rem;
+  margin-bottom: 0.65rem;
+}
+.p2-topic {
+  appearance: none;
+  text-align: left;
+  border-radius: 12px;
+  border: 1px solid rgba(31, 107, 74, 0.18);
+  background: rgba(31, 107, 74, 0.07);
+  color: var(--ue-green-deep);
+  padding: 0.55rem 0.7rem;
+  font: inherit;
+  font-size: 0.82rem;
+  font-weight: 650;
+  cursor: pointer;
+}
+.p2-topic.is-unavailable,
+.p2-topic:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+  background: rgba(0, 0, 0, 0.04);
+  color: var(--ue-muted);
+}
+.p2-player {
+  margin-top: auto;
+  padding-top: 0.5rem;
+  border-top: 1px solid rgba(31, 107, 74, 0.12);
+}
+.p2-now {
+  font-weight: 700;
+  color: var(--ue-green-deep);
+  font-size: 0.9rem;
+  margin-bottom: 0.35rem;
+}
+.p2-seek {
+  width: 100%;
+  accent-color: var(--ue-green);
+}
+.p2-player-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  margin: 0.35rem 0;
+}
+.clerk-shell {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 0.45rem;
+  margin-top: 0.5rem;
+  flex: 1;
+}
+.clerk-glow {
+  position: absolute;
+  width: 180px;
+  height: 180px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(199, 162, 74, 0.45), transparent 70%);
+  top: 4.5rem;
+  pointer-events: none;
+  filter: blur(2px);
+}
+.p2-panel-speak { position: absolute; }
+.clerk-portrait {
+  width: min(150px, 48%);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 3px solid var(--ue-gold);
+  box-shadow: 0 0 28px rgba(199, 162, 74, 0.45);
+  position: relative;
+  z-index: 1;
+  margin-top: 1.2rem;
+  background: #dfe8e2;
+}
+.clerk-name {
+  margin: 0.35rem 0 0;
+  font-family: var(--font);
+  font-size: 1.25rem;
+  color: var(--ue-green-deep);
+  position: relative;
+  z-index: 1;
+}
+.clerk-state {
+  font-size: 0.8rem;
+  color: var(--ue-muted);
+  line-height: 1.35;
+  max-width: 28ch;
+  position: relative;
+  z-index: 1;
+}
+
+/* ========== Phase 3 mobile card fit + seals + owner ========== */
+html, body {
+  height: 100%;
+  overflow: hidden;
+}
+body {
+  padding: max(0.5rem, env(safe-area-inset-top)) max(0.5rem, env(safe-area-inset-right)) max(0.5rem, env(safe-area-inset-bottom)) max(0.5rem, env(safe-area-inset-left));
+  min-height: 100dvh;
+  min-height: 100svh;
+  align-content: center;
+}
+.stage {
+  width: min(390px, 100%);
+  height: min(720px, calc(100dvh - 1rem), calc(100svh - 1rem));
+  max-height: calc(100dvh - 1rem);
+  perspective: none;
+  display: flex;
+}
+.card {
+  width: 100%;
+  height: 100%;
+  aspect-ratio: auto;
+  max-height: 100%;
+}
+.face {
+  overflow: hidden;
+}
+.face-traveler {
+  overflow: hidden;
+  padding: 0.75rem 0.85rem 0.65rem;
+  display: grid;
+  grid-template-rows: auto auto auto auto minmax(0, 1fr) auto;
+  gap: 0.2rem;
+}
+.face-traveler .traveler-top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 0.4rem;
+}
+.face-traveler .eyebrow { margin: 0; }
+.seal-unity-btn {
+  background: transparent !important;
+  box-shadow: none !important;
+  border: 0 !important;
+  /* down 5px; was +5px right, now net 5px left from original */
+  position: relative;
+  top: 5px;
+  right: 5px;
+  margin-right: 0;
+}
+.seal-unity-btn:hover,
+.seal-unity-btn:focus-visible {
+  background: transparent !important;
+  box-shadow: none !important;
+  opacity: 0.92;
+}
+.seal-unity {
+  width: 84px;
+  height: auto;
+  max-height: 80px;
+  object-fit: contain;
+  flex-shrink: 0;
+  background: transparent;
+  padding: 0;
+  border: 0;
+  display: block;
+  filter: none;
+  box-shadow: none;
+}
+.portrait-block {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.15rem;
+  width: 100%;
+}
+/* Portrait larger; CP left-justified, Maxwellian right-justified under corners */
+.portrait-frame {
+  position: relative;
+  /* +5% size; total nudge up ~20px from original */
+  width: min(82vw, 273px);
+  margin: -20px auto 0.2rem;
+  /* room under circle for seals aligned to portrait edges */
+  padding: 0 0 1.35rem;
+  box-sizing: border-box;
+}
+.portrait-stage {
+  /* fill frame width so left/right seals match photo corners */
+  width: 100%;
+  margin: 0;
+  border-width: 3px;
+  position: relative;
+  z-index: 1;
+}
+.corner-seal {
+  appearance: none;
+  border: 0;
+  background: transparent;
+  padding: 0;
+  margin: 0;
+  position: absolute;
+  bottom: 0;
+  width: 48px;
+  height: 48px;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  z-index: 2;
+  box-shadow: none;
+  /* same surface — no floating pad */
+  transform: none;
+}
+.corner-seal:hover,
+.corner-seal:focus-visible {
+  background: transparent;
+  box-shadow: none;
+  outline: none;
+  /* subtle in-plane cue only, no lift */
+  opacity: 0.92;
+}
+.corner-seal img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  background: transparent;
+  display: block;
+  /* no drop shadow / no hover pad */
+  filter: none;
+  box-shadow: none;
+}
+/* Cognition Partner — left corner, nudged 10px outward */
+.corner-seal--left {
+  left: -10px;
+  right: auto;
+  transform: none;
+}
+/* Maxwellian — right corner, nudged 10px outward */
+.corner-seal--right {
+  right: -10px;
+  left: auto;
+  transform: none;
+}
+.capability-row { display: none; }
+.cap-seal { display: none; }
+
+/* Name + title on one line */
+.face-traveler .person-id {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: center;
+  gap: 0.35rem 0.45rem;
+  margin: 0.15rem 0.25rem 0;
+  text-align: center;
+  line-height: 1.25;
+}
+.face-traveler .person-name {
+  font-size: 1.05rem;
+  margin: 0;
+  text-align: center;
+  line-height: 1.25;
+  font-weight: 700;
+}
+.face-traveler .person-id-sep {
+  color: var(--ue-muted);
+  font-weight: 600;
+  line-height: 1.25;
+}
+.face-traveler .person-title {
+  text-align: center;
+  font-size: 0.82rem;
+  margin: 0;
+  line-height: 1.25;
+  color: var(--ue-muted);
+  font-weight: 500;
+}
+.face-traveler .agentic-partner {
+  text-align: center;
+  margin: 0.25rem 0 0.15rem;
+  font-size: 0.76rem;
+  font-weight: 650;
+  letter-spacing: 0.02em;
+  color: var(--ue-green-deep);
+  line-height: 1.3;
+}
+.face-traveler .badge {
+  display: none;
+}
+.traveler-scroll {
+  min-height: 0;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+/* Normal contact stacking — no overlap */
+.face-traveler .contact-list {
+  list-style: none;
+  margin: 0.2rem 0 0.1rem;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.28rem;
+  text-align: center;
+  line-height: 1.35;
+}
+.face-traveler .contact-list li {
+  margin: 0;
+  padding: 0;
+  line-height: 1.35;
+  width: 100%;
+}
+.face-traveler .contact-list a {
+  font-size: 0.8rem;
+  line-height: 1.35;
+  display: inline-block;
+  padding: 0.05rem 0.2rem;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+.face-traveler .destinations {
+  margin: 0;
+  gap: 0.28rem;
+}
+.face-traveler .destinations a {
+  padding: 0.42rem 0.6rem;
+  font-size: 0.78rem;
+}
+.p2-actions { margin: 0.15rem 0 0.2rem; gap: 0.35rem; }
+.p2-action { padding: 0.55rem 0.35rem; font-size: 0.72rem; }
+.face-traveler .cta {
+  margin-top: 0.15rem;
+  gap: 0.28rem;
+}
+.face-traveler .cta button.secondary {
+  padding: 0.55rem 0.7rem;
+  font-size: 0.8rem;
+}
+.face-traveler .cta button.ghost {
+  padding: 0.25rem;
+  font-size: 0.78rem;
+}
+
+/* QR face mobile */
+.face-qr {
+  padding: 0.75rem 0.85rem 0.65rem;
+  overflow: hidden;
+}
+.face-qr .qr-top {
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.face-qr .seal-unity-lg {
+  width: 96px;
+  height: auto;
+  max-height: 88px;
+  object-fit: contain;
+  background: transparent;
+  border: 0;
+  padding: 0;
+  display: block;
+  filter: none;
+  box-shadow: none;
+  position: relative;
+  top: 5px;
+  right: 5px;
+}
+.qr-stage {
+  width: min(200px, 70%);
+  margin: 0.25rem auto;
+  padding: 0.55rem;
+}
+.qr-box { min-height: 160px; }
+.qr-box canvas, .qr-box img { width: min(160px, 100%) !important; }
+.face-qr .cta { gap: 0.3rem; margin-top: 0.35rem; }
+.face-qr .cta button { padding: 0.5rem 0.7rem; font-size: 0.8rem; }
+.qr-warn {
+  color: #8a4b00;
+  background: rgba(199,162,74,0.18);
+  border-radius: 10px;
+  padding: 0.35rem 0.5rem;
+  font-size: 0.68rem;
+  margin: 0.25rem 0;
+}
+
+/* Owner face (traveler-only mock) */
+.face-owner {
+  background: linear-gradient(180deg, #101a14, #1a2c22);
+  color: #e8eef5;
+  padding: 0.9rem;
+  overflow: hidden;
+}
+.face-owner .eyebrow { color: #c7a24a; }
+.face-owner h2 {
+  font-family: var(--font);
+  color: #f4efe3;
+  font-size: 1.2rem;
+  margin: 0.35rem 0;
+}
+.face-owner .meta { color: #9db0c7; }
+.face-owner .cta button.secondary {
+  color: #f4efe3;
+  border-color: rgba(199,162,74,0.45);
+}
+
+/* Seal explain mini panel */
+.seal-explain {
+  position: absolute;
+  inset: auto 0.6rem 0.6rem;
+  z-index: 30;
+  background: rgba(255,253,248,0.97);
+  border: 1px solid rgba(31,107,74,0.25);
+  border-radius: 14px;
+  padding: 0.75rem;
+  box-shadow: var(--ue-shadow);
+}
+.seal-explain[hidden] { display: none !important; }
+
+/* Gateway safe */
+.face-front--cover .cover-save {
+  top: max(0.55rem, env(safe-area-inset-top));
+  right: max(0.55rem, env(safe-area-inset-right));
+}
+.face-front--cover .cover-hit-label {
+  bottom: max(0.7rem, env(safe-area-inset-bottom));
+}
+
+/* Hold hint */
+.hold-hint {
+  font-size: 0.62rem;
+  color: var(--ue-muted);
+  text-align: center;
+  margin: 0;
+  opacity: 0.75;
+}
+
+@media (max-height: 700px) {
+  .portrait-frame { width: min(65vw, 210px); margin-top: -16px; padding-bottom: 1.2rem; }
+  .corner-seal { width: 42px; height: 42px; }
+  .seal-unity { width: 72px; max-height: 68px; }
+  .face-qr .seal-unity-lg { width: 84px; max-height: 76px; }
+  .face-traveler .person-name { font-size: 1.08rem; }
+  .p2-action { font-size: 0.68rem; padding: 0.45rem 0.3rem; }
+}
+@media (max-height: 640px) {
+  .portrait-frame { width: min(55vw, 176px); margin-top: -12px; }
+  .corner-seal { width: 38px; height: 38px; }
+}
+/* Traveler face: clean two text buttons (no medallion clutter) */
+.face-traveler .p2-actions {
+  grid-template-columns: 1fr 1fr;
+}
+.face-traveler .p2-actions--clerk {
+  grid-template-columns: 1fr 1fr;
+}
+@media (prefers-reduced-motion: reduce) {
+  .face { transition: none; }
+}
+
+/* —— Phase 3A Clerk live iframe —— */
+.p2-panel-speak {
+  display: flex;
+  flex-direction: column;
+}
+.clerk-live {
+  flex: 1;
+  min-height: 0;
+  margin-top: 0.35rem;
+  border-radius: 12px;
+  overflow: hidden;
+  border: 1px solid rgba(199, 162, 74, 0.35);
+  background: #0b0f14;
+}
+.clerk-live iframe {
+  width: 100%;
+  height: 100%;
+  min-height: 280px;
+  border: 0;
+  background: #0b0f14;
+}
+.p2-panel-speak.is-live .clerk-shell {
+  display: none;
+}
+.p2-panel-speak.is-live .clerk-live {
+  display: block;
+  flex: 1;
+}
+
+/* —— Phase 3C Emergency Department —— */
+.ed-title {
+  font-family: var(--font);
+  color: #f4efe3;
+  font-size: 1.15rem;
+  margin: 0.35rem 0 0.15rem;
+  text-align: center;
+}
+.ed-tagline {
+  text-align: center;
+  color: #c7a24a;
+  font-style: italic;
+  margin: 0 0 0.85rem;
+  font-size: 0.95rem;
+}
+.ed-call-btn {
+  appearance: none;
+  width: min(200px, 70%);
+  aspect-ratio: 1;
+  margin: 0.25rem auto 0.5rem;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  border: 3px solid #c7a24a;
+  background: radial-gradient(circle at 35% 30%, #2f8f5b, #0f3d2c 70%);
+  box-shadow: 0 0 24px rgba(199, 162, 74, 0.35), 0 10px 24px rgba(0, 0, 0, 0.35);
+  cursor: pointer;
+  transition: background 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+}
+.ed-call-btn.is-armed {
+  border-color: #ffb4a8;
+  background: radial-gradient(circle at 35% 30%, #e85a4f, #7a1212 72%);
+  box-shadow: 0 0 28px rgba(232, 90, 79, 0.55), 0 10px 24px rgba(0, 0, 0, 0.4);
+}
+.ed-call-label {
+  color: #f4efe3;
+  font-weight: 800;
+  font-size: 0.72rem;
+  letter-spacing: 0.04em;
+  text-align: center;
+  line-height: 1.25;
+  padding: 0.5rem;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.45);
+}
+.ed-reveal {
+  text-align: center;
+  margin: 0.35rem 0 0.5rem;
+}
+.ed-dial {
+  display: inline-block;
+  margin: 0.35rem auto;
+  background: linear-gradient(135deg, #c73a32, #8a1818) !important;
+}
+.ed-footer {
+  text-align: center;
+  color: #9db0c7;
+  font-size: 0.78rem;
+  font-style: italic;
+  margin: 0.5rem 0 0.25rem;
+}
+.face-owner .cta .btn.secondary,
+.face-owner a.btn.secondary {
+  color: #f4efe3;
+  border: 1px solid rgba(199, 162, 74, 0.4);
+  background: transparent;
+  text-decoration: none;
+  text-align: center;
+  border-radius: 999px;
+  padding: 0.55rem 0.7rem;
+  font-size: 0.8rem;
+}
+
+/* —— Clerk medallion (traveler + engage) —— */
+.p2-actions--clerk {
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  gap: 0.45rem;
+}
+.clerk-medallion {
+  appearance: none;
+  border: 0;
+  background: transparent;
+  padding: 0;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.2rem;
+}
+.clerk-medallion-ring {
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  border: 3px solid #1f6b4a;
+  background: #fff;
+  box-shadow: 0 6px 16px rgba(15, 61, 44, 0.2);
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  transition: transform 0.22s ease, box-shadow 0.22s ease;
+}
+.clerk-medallion-img {
+  /* contain + slight scale so full head/beard stay inside the ring */
+  width: 86%;
+  height: 86%;
+  object-fit: contain;
+  object-position: center 42%;
+  border-radius: 50%;
+  display: block;
+}
+.clerk-medallion:hover .clerk-medallion-ring,
+.clerk-medallion:focus-visible .clerk-medallion-ring {
+  transform: none;
+  box-shadow: 0 10px 22px rgba(15, 61, 44, 0.28);
+}
+.clerk-medallion-caption {
+  font-size: 0.62rem;
+  font-weight: 700;
+  color: var(--ue-green-deep);
+  letter-spacing: 0.01em;
+  white-space: nowrap;
+}
+.clerk-medallion--lg .clerk-medallion-ring {
+  /* clearly larger select medallion — locked size */
+  width: min(300px, 82vw) !important;
+  height: min(300px, 82vw) !important;
+  border-width: 5px !important;
+  /* extra inset so tall line-art head is not clipped */
+  padding: 7% !important;
+  box-sizing: border-box !important;
+}
+.clerk-medallion--lg .clerk-medallion-img {
+  width: 100% !important;
+  height: 100% !important;
+  object-fit: contain !important;
+  object-position: center 38% !important;
+}
+.clerk-engage {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 0.65rem;
+  text-align: center;
+  padding-top: 0.5rem;
+}
+/* Speak panel select medallion — shift down ~25px */
+.clerk-engage .clerk-medallion--lg {
+  position: relative;
+  top: 25px;
+  margin-bottom: 25px;
+  width: auto !important;
+}
+
+/* Waiting / talking stage */
+.clerk-waiting {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+}
+.clerk-waiting-stage {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background:
+    radial-gradient(circle at 50% 42%, rgba(255,255,255,0.55), rgba(244,239,227,0.2) 55%, transparent 70%);
+  border-radius: 14px;
+  overflow: hidden;
+}
+.clerk-reveal-canvas {
+  width: min(78%, 280px);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  display: block;
+  background: transparent;
+}
+.clerk-voice-wrap {
+  position: absolute;
+  left: 50%;
+  bottom: 0.85rem;
+  transform: translateX(-50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.35rem;
+  width: 88%;
+  z-index: 2;
+}
+.clerk-voice-bars {
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  gap: 3px;
+  height: 28px;
+  width: min(220px, 90%);
+}
+.clerk-voice-bars span {
+  flex: 1;
+  max-width: 6px;
+  border-radius: 2px;
+  background: #1f6b4a;
+  height: 30%;
+  opacity: 0.85;
+  transform-origin: bottom center;
+}
+.clerk-waiting.is-animating .clerk-voice-bars span {
+  animation: clerkBarPulse 0.9s ease-in-out infinite;
+}
+.clerk-waiting.is-animating .clerk-voice-bars span:nth-child(odd) { animation-delay: 0.12s; }
+.clerk-waiting.is-animating .clerk-voice-bars span:nth-child(3n) { animation-delay: 0.28s; }
+.clerk-waiting.is-animating .clerk-voice-bars span:nth-child(4n) { animation-delay: 0.05s; }
+@keyframes clerkBarPulse {
+  0%, 100% { height: 22%; opacity: 0.55; }
+  50% { height: 100%; opacity: 1; }
+}
+.clerk-wait-btn {
+  appearance: none;
+  border: 2px solid rgba(226, 200, 120, 0.85);
+  border-radius: 999px;
+  padding: 0.55rem 1.35rem 0.45rem;
+  background: linear-gradient(180deg, #2a7a52, #0f3d2c);
+  color: #f4efe3;
+  font-weight: 700;
+  font-size: 0.9rem;
+  line-height: 1.15;
+  cursor: pointer;
+  box-shadow: 0 8px 18px rgba(15, 61, 44, 0.28);
+  min-width: 10rem;
+}
+.clerk-wait-sub {
+  display: block;
+  font-size: 0.62rem;
+  letter-spacing: 0.14em;
+  color: #e2c878;
+  font-weight: 700;
+  margin-top: 0.1rem;
+}
+.clerk-close-x {
+  position: absolute;
+  top: 0.45rem;
+  right: 0.45rem;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  border: 1px solid rgba(20,32,26,0.15);
+  background: rgba(255,255,255,0.85);
+  color: #333;
+  font-size: 1.1rem;
+  line-height: 1;
+  cursor: pointer;
+  z-index: 3;
+}
+.p2-panel-speak.is-waiting .clerk-engage { display: none; }
+.p2-panel-speak.is-waiting .clerk-waiting { display: flex; }
+.p2-panel-speak.is-live .clerk-engage,
+.p2-panel-speak.is-live .clerk-waiting { display: none; }
+
+/* Speak panel: waiting face + live teacher frame */
+.p2-panel-speak.is-waiting {
+  display: flex !important;
+  flex-direction: column;
+}
+.p2-panel-speak.is-waiting .clerk-engage {
+  display: none !important;
+}
+.p2-panel-speak.is-waiting .clerk-waiting {
+  display: flex !important;
+  flex: 1 1 auto;
+  min-height: 180px;
+}
+.p2-panel-speak.is-waiting .clerk-live:not([hidden]) {
+  display: block !important;
+  flex: 1 1 40%;
+  min-height: 160px;
+  margin-top: 0.35rem;
+  border-radius: 12px;
+  overflow: hidden;
+  border: 1px solid rgba(31, 107, 74, 0.25);
+}
+.p2-panel-speak.is-waiting .clerk-live iframe {
+  width: 100% !important;
+  height: 100% !important;
+  min-height: 160px !important;
+  border: 0;
+  background: #0b0f14;
+}
+
+
+/* Unity–Maxwell medallion button (ring in artwork; slight depth only) */
+.clerk-medallion {
+  background: transparent !important;
+  box-shadow: 0 10px 28px rgba(15, 40, 28, 0.22) !important;
+  border: none !important;
+  overflow: visible;
+}
+.clerk-medallion img,
+.clerk-medallion-img {
+  object-fit: contain !important;
+  width: 100% !important;
+  height: 100% !important;
+  transform: none !important;
+  filter: none !important;
+}
+.clerk-medallion--lg {
+  width: min(78vw, 300px) !important;
+  height: min(78vw, 300px) !important;
+}
+.clerk-medallion:hover img,
+.clerk-medallion:focus-visible img {
+  transform: none !important;
+}
+
+
+/* Artwork already includes ring — disable CSS ring chrome */
+.clerk-medallion-ring {
+  border: none !important;
+  box-shadow: none !important;
+  background: transparent !important;
+  padding: 0 !important;
+  width: 100% !important;
+  height: 100% !important;
+}
+.clerk-medallion--lg .clerk-medallion-ring {
+  border: none !important;
+}
+
+
+/* —— Phase 3C Emergency Department (Luis hold face) —— */
+.face-owner {
+  background: #0f3d2e !important;
+  color: #f5f0e6;
+  display: flex !important;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 1.25rem 1.1rem 1rem !important;
+  min-height: 100%;
+  box-sizing: border-box;
+}
+.face-owner .eyebrow,
+.face-owner #ownerStatusLine,
+.face-owner .cta { display: none !important; }
+
+.ed-stage {
+  flex: 1 1 auto;
+  width: 100%;
+  max-width: 22rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1.15rem;
+  padding: 0.5rem 0 1rem;
+}
+
+.ed-title {
+  margin: 0;
+  font-family: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+  font-size: clamp(0.78rem, 3.4vw, 0.95rem);
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #c9b37a !important;
+  line-height: 1.35;
+}
+
+.ed-tagline {
+  margin: 0;
+  font-family: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+  font-size: clamp(1.15rem, 5.2vw, 1.45rem);
+  font-weight: 500;
+  font-style: italic;
+  color: #f0e6d2 !important;
+  letter-spacing: 0.02em;
+}
+
+.ed-call-btn {
+  appearance: none;
+  -webkit-appearance: none;
+  border: 3px solid rgba(255, 210, 180, 0.35);
+  width: min(58vw, 11.5rem);
+  height: min(58vw, 11.5rem);
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 28%, #c45a4a 0%, #b33a2e 42%, #8f2a22 100%);
+  color: #fff;
+  box-shadow:
+    0 0 0 1px rgba(255, 255, 255, 0.08) inset,
+    0 14px 32px rgba(0, 0, 0, 0.35);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.35rem;
+  cursor: pointer;
+  padding: 0.75rem;
+  transition: transform 0.18s ease, box-shadow 0.18s ease, filter 0.18s ease;
+}
+.ed-call-btn:active {
+  transform: scale(0.96);
+  filter: brightness(0.95);
+}
+.ed-call-btn.is-armed {
+  background: radial-gradient(circle at 35% 28%, #d46555 0%, #a83228 50%, #7a221c 100%);
+  box-shadow:
+    0 0 0 3px rgba(201, 179, 122, 0.35),
+    0 16px 36px rgba(0, 0, 0, 0.4);
+}
+.ed-call-icon {
+  color: #fff;
+  line-height: 0;
+  opacity: 0.95;
+}
+.ed-call-label {
+  font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+  font-size: clamp(0.95rem, 4.2vw, 1.15rem);
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  line-height: 1.15;
+  text-transform: uppercase;
+  color: #fff !important;
+}
+.ed-call-and {
+  display: inline-block;
+  margin-top: 0.1rem;
+  font-size: 0.92em;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  opacity: 0.95;
+}
+
+.ed-reveal {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.55rem;
+  padding: 0.35rem 0.5rem 0.15rem;
+  animation: edRevealIn 0.28s ease;
+}
+.ed-reveal[hidden] { display: none !important; }
+@keyframes edRevealIn {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.ed-dialing-label {
+  margin: 0;
+  color: #c9b37a;
+  font-size: 0.78rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  font-weight: 700;
+}
+.ed-phone {
+  margin: 0;
+  font-size: 1.35rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: #f5f0e6;
+  font-variant-numeric: tabular-nums;
+}
+.ed-dial {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 10rem;
+  padding: 0.7rem 1.25rem;
+  border-radius: 999px;
+  background: #c9b37a;
+  color: #0f3d2e !important;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  text-decoration: none;
+  font-size: 0.85rem;
+  box-shadow: 0 8px 20px rgba(0,0,0,0.25);
+}
+.ed-dial:active { transform: scale(0.98); }
+.ed-cancel {
+  margin-top: 0.15rem;
+  color: #b7c9bc !important;
+  font-size: 0.8rem;
+}
+
+.ed-footer {
+  margin: 0.35rem 0 0;
+  font-family: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+  font-size: clamp(0.95rem, 4vw, 1.1rem);
+  font-style: italic;
+  color: #c9b37a !important;
+  letter-spacing: 0.01em;
+  max-width: 16rem;
+  line-height: 1.35;
+}
+
+.ed-nav {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  padding-top: 0.35rem;
+}
+.ed-nav .ghost {
+  color: rgba(245, 240, 230, 0.55) !important;
+  border-color: transparent !important;
+  font-size: 0.78rem;
+}
+
+/* When reveal open, tuck the big button slightly */
+.face-owner.is-dialing .ed-call-btn {
+  transform: scale(0.86);
+  opacity: 0.92;
+}
+.face-owner.is-dialing .ed-tagline {
+  opacity: 0.55;
+}
+
+
+/* Clerk medallion: shrink away on tap (never blow up) */
+.clerk-medallion {
+  transition: transform 0.38s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.38s ease;
+  transform-origin: center center;
+}
+.clerk-medallion.is-shrinking-away,
+.clerk-medallion.is-shrinking-away img,
+.clerk-medallion.is-shrinking-away .clerk-medallion-ring,
+.clerk-medallion.is-shrinking-away .clerk-medallion-img {
+  transform: scale(0) !important;
+  opacity: 0 !important;
+  pointer-events: none !important;
+}
+.clerk-medallion:hover,
+.clerk-medallion:focus-visible {
+  transform: none !important;
+}
+.clerk-medallion:active:not(.is-shrinking-away) {
+  transform: scale(0.92) !important;
+}
+
+
+/* Speak waiting: Maxwell raised, dark fade-in, voice under beard */
+.clerk-waiting {
+  justify-content: flex-start !important;
+  padding-top: 0.35rem !important;
+}
+.clerk-waiting-stage {
+  margin-top: 0 !important;
+  transform: translateY(-0.55in) !important; /* ~half inch raise */
+  width: min(86vw, 20.5rem) !important;
+  max-width: 20.5rem !important;
+}
+.clerk-reveal-canvas {
+  width: 100% !important;
+  height: auto !important;
+  aspect-ratio: 1 !important;
+  border-radius: 50% !important;
+  background: transparent !important;
+  filter: contrast(1.35) brightness(0.72) saturate(0.85);
+  box-shadow: none !important;
+}
+.clerk-waiting.is-fading-in .clerk-reveal-canvas {
+  filter: contrast(1.45) brightness(0.55) saturate(0.7);
+}
+.clerk-waiting.is-ready .clerk-reveal-canvas {
+  filter: contrast(1.55) brightness(0.42) saturate(0.65);
+}
+/* Voice wave sits under beard, not floating mid-card */
+.clerk-voice-bars {
+  margin-top: -1.35rem !important;
+  margin-bottom: 0.35rem !important;
+  position: relative;
+  z-index: 2;
+  opacity: 0;
+  transition: opacity 0.45s ease;
+}
+.clerk-waiting.is-animating .clerk-voice-bars,
+.clerk-waiting.is-ready .clerk-voice-bars {
+  opacity: 1 !important;
+}
+.clerk-waiting-controls {
+  margin-top: 0.25rem !important;
+}
+
+
+/* Transparent Clerk strokes — no frame / no filled circle */
+.clerk-waiting-stage {
+  background: transparent !important;
+  box-shadow: none !important;
+  border: none !important;
+  border-radius: 0 !important;
+  transform: translateY(-0.55in) !important;
+  overflow: visible !important;
+}
+.clerk-reveal-canvas {
+  background: transparent !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  filter: none !important;
+  width: min(78vw, 18.5rem) !important;
+  height: auto !important;
+  aspect-ratio: auto !important;
+  max-height: 58vh;
+}
+.clerk-waiting.is-fading-in .clerk-reveal-canvas,
+.clerk-waiting.is-ready .clerk-reveal-canvas {
+  filter: none !important;
+}
+
+
+/* Speak layer exclusivity — [hidden] must win over display:flex */
+.clerk-waiting[hidden],
+.clerk-waiting.is-reset-hidden,
+.p2-panel-speak:not(.is-waiting) .clerk-waiting {
+  display: none !important;
+  visibility: hidden !important;
+  pointer-events: none !important;
+  opacity: 0 !important;
+}
+.p2-panel-speak:not(.is-waiting) .clerk-close-x,
+.clerk-waiting[hidden] .clerk-close-x {
+  display: none !important;
+}
+.p2-panel-speak.is-waiting .clerk-engage {
+  display: none !important;
+}
+.p2-panel-speak:not(.is-waiting) .clerk-engage:not([hidden]) {
+  display: flex !important;
+  visibility: visible !important;
+  opacity: 1 !important;
+}
+.clerk-engage[hidden] {
+  display: none !important;
+}
+/* Clear any ghost canvas when reset */
+.p2-panel-speak:not(.is-waiting) .clerk-reveal-canvas {
+  opacity: 0 !important;
+}
+
+
+/* Hide Unity widget floating orb while on tCard unless live session */
+.p2-panel-speak:not(.is-waiting) .clerk-floating-launcher,
+.p2-panel-speak:not(.is-waiting) #clerkFloatingLauncher,
+body:not(.clerk-session-active) .clerk-floating-launcher {
+  display: none !important;
+}
+
+
+/* Front Clerk medallion: fill the shaded platform edge-to-edge */
+.p2-panel-speak .clerk-engage {
+  display: flex !important;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  padding-top: 0.35rem !important;
+  width: 100%;
+}
+.p2-panel-speak .clerk-medallion.clerk-medallion--lg,
+.clerk-engage .clerk-medallion--lg,
+.clerk-medallion--lg {
+  position: relative !important;
+  top: 0 !important;
+  margin: 0.15rem auto 0.35rem !important;
+  width: min(88vw, 21.5rem) !important;
+  height: min(88vw, 21.5rem) !important;
+  max-width: 21.5rem !important;
+  max-height: 21.5rem !important;
+  padding: 0 !important;
+  border: none !important;
+  border-radius: 50% !important;
+  background: transparent !important;
+  /* shaded platform — diameter matches medallion edge */
+  box-shadow:
+    0 0 0 14px rgba(255, 252, 245, 0.92),
+    0 0 0 15px rgba(31, 107, 74, 0.08),
+    0 18px 36px rgba(15, 40, 28, 0.22),
+    0 6px 14px rgba(15, 40, 28, 0.12) !important;
+  overflow: visible !important;
+}
+.p2-panel-speak .clerk-medallion--lg .clerk-medallion-ring,
+.clerk-medallion--lg .clerk-medallion-ring {
+  width: 100% !important;
+  height: 100% !important;
+  padding: 0 !important;
+  border: none !important;
+  box-shadow: none !important;
+  background: transparent !important;
+  border-radius: 50% !important;
+  display: block !important;
+  overflow: hidden !important;
+}
+.p2-panel-speak .clerk-medallion--lg .clerk-medallion-img,
+.p2-panel-speak .clerk-medallion--lg img,
+.clerk-medallion--lg .clerk-medallion-img,
+.clerk-medallion--lg img {
+  width: 100% !important;
+  height: 100% !important;
+  object-fit: contain !important;
+  object-position: center center !important;
+  display: block !important;
+  transform: none !important;
+  filter: none !important;
+}
+/* keep shrink-away working at full size */
+.clerk-medallion--lg.is-shrinking-away {
+  box-shadow: none !important;
+}
