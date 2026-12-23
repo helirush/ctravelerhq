@@ -13,7 +13,7 @@
   <meta property="og:title" content="Luis Alvarez · Unity Traveler tCard" />
   <meta property="og:description" content="Chief Operating Officer — Unity Energy. Let your enterprise travel with you." />
   <meta property="og:type" content="profile" />
-  <link rel="stylesheet" href="/unity-traveler-card-v1/public/assets/card.css?v=jcm1797990730" />
+  <link rel="stylesheet" href="/unity-traveler-card-v1/public/assets/card.css?v=jcmflat-1797999684" />
 </head>
 <body data-tcard="luis">
   <main class="stage" aria-label="Unity Traveler tCard">
@@ -31,7 +31,10 @@
 
       <section class="face face-traveler" aria-label="Traveler" id="travelerFace" data-layer="traveler">
         <div class="traveler-top">
-          <div class="eyebrow">Unity Traveler</div>
+          <div class="eyebrow traveler-brand-label">
+            <span class="traveler-brand-line1 tcard-header-label">Unity Energy</span>
+            <span class="traveler-brand-line2">Traveler ID Information</span>
+          </div>
           <button type="button" class="seal-unity-btn" id="unitySealBtn" aria-label="Unity Energy seal">
             <img class="seal-unity" id="unitySealImg" src="/unity-traveler-card-v1/public/assets/brand/seal-unity.png" alt="Unity Energy" />
           </button>
@@ -63,8 +66,8 @@
         <div class="traveler-scroll">
           <ul class="contact-list" id="contactList"></ul>
           <div class="p2-actions" aria-label="tCard Phase 2 actions">
-            <button type="button" class="p2-action" id="listenUnityBtn">Listen to Unity</button>
-            <button type="button" class="p2-action" id="speakClerkBtn">Speak to Clerk</button>
+            <button type="button" class="p2-action" id="listenUnityBtn">Meet with Unity</button>
+            <button type="button" class="p2-action" id="speakClerkBtn">Discuss with Clerk</button>
           </div>
           <p class="eyebrow" style="margin:0.1rem 0 0;text-align:center">Explore my world</p>
           <div class="destinations" id="destinations"></div>
@@ -127,9 +130,9 @@
         </div>
       </section>
 
-      <aside class="p2-panel" id="panel-listen" hidden aria-label="Listen to Unity">
+      <aside class="p2-panel" id="panel-listen" hidden aria-label="Meet with Unity">
         <div class="p2-panel-head">
-          <div class="eyebrow">Listen to Unity</div>
+          <div class="eyebrow">Meet with Unity</div>
           <button type="button" class="ghost" data-close-panel>Return</button>
         </div>
         <p class="meta p2-tagline">Let your enterprise travel with you.</p>
@@ -146,9 +149,9 @@
         </div>
       </aside>
 
-      <aside class="p2-panel p2-panel-speak" id="panel-speak" hidden aria-label="Speak to Clerk">
+      <aside class="p2-panel p2-panel-speak" id="panel-speak" hidden aria-label="Discuss with Clerk">
         <div class="p2-panel-head">
-          <div class="eyebrow speak-eyebrow">SPEAK TO CLERK</div>
+          <div class="eyebrow speak-eyebrow tcard-header-label">SPEAK TO CLERK</div>
           <button type="button" class="ghost" data-close-panel id="clerkReturnBtn">Return</button>
         </div>
 
@@ -156,7 +159,7 @@
         <div class="clerk-engage clerk-engage--jcm" id="clerkShellIdle">
           <button type="button" class="clerk-jcm-entrance" id="clerkStartBtn" aria-label="Tap Clerk to begin a discussion">
             <img
-              src="/unity-traveler-card-v1/public/assets/brand/UnityTravelerID_JCM-entrance-web.png?v=jcm1797990730"
+              src="/unity-traveler-card-v1/public/assets/brand/UnityTravelerID_JCM-entrance-web.png?v=jcmflat-1797999684"
               alt="James Clerk Maxwell — June 13, 1831 to November 5, 1879"
               class="clerk-jcm-entrance-img"
               width="543"
@@ -184,6 +187,7 @@
                 height="528"
                 draggable="false"
               />
+              <canvas id="clerkSpeakBuildCanvas" class="clerk-speak-build-canvas" width="900" height="950" aria-hidden="true"></canvas>
               <!-- keep canvas for API compatibility; unused visually -->
               <canvas id="clerkRevealCanvas" class="clerk-reveal-canvas" width="8" height="8" hidden aria-hidden="true"></canvas>
             </div>
@@ -213,7 +217,7 @@
   <script src="/unity-traveler-card-v1/public/assets/card.js?v=luis3s-1797965032"></script>
   <script src="/unity-traveler-card-v1/public/assets/phase2.js?v=speakreset-1797964046"></script>
   <script src="/unity-traveler-card-v1/public/assets/phase3.js?v=edface-1797934119"></script>
-  <script src="/unity-traveler-card-v1/public/assets/phase3abc.js?v=speaklive-1797979962"></script>
+  <script src="/unity-traveler-card-v1/public/assets/phase3abc.js?v=softend-1797998132"></script>
   <script>
     UnityTravelerCard.bootRecipient("luis").catch(function (err) {
       document.body.innerHTML = "<p style='color:#f4efe3;font-family:sans-serif;padding:2rem'>Card load error: " + String(err.message || err) + "</p>";

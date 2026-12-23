@@ -89,7 +89,7 @@ body {
 }
 
 .face-traveler {
-  background: linear-gradient(180deg, #fbf8f0, #f3ecdd);
+  background: #f4efe4 !important; /* match Speak-to-Clerk panel cream */
   border: 1px solid rgba(31, 107, 74, 0.25);
   overflow-y: auto;
   -webkit-overflow-scrolling: touch;
@@ -714,9 +714,9 @@ body {
   opacity: 0.92;
 }
 .seal-unity {
-  width: 84px;
+  width: 97px; /* +5% from 92 */
   height: auto;
-  max-height: 80px;
+  max-height: 92px; /* +5% from 88 */
   object-fit: contain;
   flex-shrink: 0;
   background: transparent;
@@ -759,8 +759,8 @@ body {
   margin: 0;
   position: absolute;
   bottom: 0;
-  width: 48px;
-  height: 48px;
+  width: 55px; /* +15% from 48 */
+  height: 55px;
   display: grid;
   place-items: center;
   cursor: pointer;
@@ -999,15 +999,15 @@ body {
 
 @media (max-height: 700px) {
   .portrait-frame { width: min(65vw, 210px); margin-top: -16px; padding-bottom: 1.2rem; }
-  .corner-seal { width: 42px; height: 42px; }
-  .seal-unity { width: 72px; max-height: 68px; }
+  .corner-seal { width: 48px; height: 48px; } /* +15% */
+  .seal-unity { width: 84px; max-height: 79px; } /* +5% from 80 */
   .face-qr .seal-unity-lg { width: 84px; max-height: 76px; }
   .face-traveler .person-name { font-size: 1.08rem; }
   .p2-action { font-size: 0.68rem; padding: 0.45rem 0.3rem; }
 }
 @media (max-height: 640px) {
   .portrait-frame { width: min(55vw, 176px); margin-top: -12px; }
-  .corner-seal { width: 38px; height: 38px; }
+  .corner-seal { width: 44px; height: 44px; } /* +15% */
 }
 /* Traveler face: clean two text buttons (no medallion clutter) */
 .face-traveler .p2-actions {
@@ -1803,14 +1803,14 @@ body:not(.clerk-session-active) .clerk-floating-launcher {
   background: transparent !important;
   padding: 0 !important;
   margin: 0.15rem auto 0 !important;
-  width: min(78vw, 17.5rem) !important;
-  max-width: 17.5rem !important;
+  width: min(82vw, 18.4rem) !important; /* +5% entrance oval */
+  max-width: 18.4rem !important;
   cursor: pointer;
   border-radius: 50% / 58%;
   line-height: 0;
-  /* soft platform shade matching oval */
-  filter: drop-shadow(0 14px 22px rgba(15, 40, 28, 0.18));
-  transition: transform 0.35s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.35s ease, filter 0.35s ease;
+  filter: none !important;
+  box-shadow: none !important;
+  transition: transform 0.28s ease, opacity 0.28s ease, filter 0.28s ease;
   transform-origin: center center;
 }
 .clerk-jcm-entrance:active {
@@ -1937,9 +1937,9 @@ body:not(.clerk-session-active) .clerk-floating-launcher {
   animation: clerkEmergeForward 2.6s cubic-bezier(0.22, 0.61, 0.36, 1) forwards;
 }
 .clerk-speak-portrait.is-present {
-  opacity: 1 !important;
+  top: 58% !important;
   transform: translate(-50%, -50%) scale(1) !important;
-  animation: none !important;
+  /* filter left to inline style / gentle default */
 }
 @keyframes clerkEmergeForward {
   0%   { opacity: 0;    transform: translate(-50%, -50%) scale(0.06); }
@@ -2041,9 +2041,9 @@ body[data-tcard="luis"] [class*="floating-launcher"] {
 /* ~2× larger, shifted down, darkened line art */
 .clerk-speak-portrait {
   top: 58% !important;           /* move down */
-  width: min(200vw, 44rem) !important;  /* ~2× prior ~22rem */
+  width: min(190vw, 41.8rem) !important; /* -5% from 44rem */
   max-width: none !important;
-  filter: brightness(0.42) contrast(1.35) saturate(0.75) !important;
+  filter: brightness(0.72) contrast(1.18) saturate(0.82); /* gentle ink; JS eases into this */
 }
 .clerk-speak-portrait.is-present {
   top: 58% !important;
@@ -2051,7 +2051,7 @@ body[data-tcard="luis"] [class*="floating-launcher"] {
 }
 .clerk-speak-portrait.is-emerging {
   /* JS still drives scale; keep darkened while emerging */
-  filter: brightness(0.42) contrast(1.35) saturate(0.75) !important;
+  filter: brightness(0.72) contrast(1.18) saturate(0.82); /* gentle ink; JS eases into this */
 }
 
 /* Ensure emerge animation ends at same anchor */
@@ -2059,4 +2059,250 @@ body[data-tcard="luis"] [class*="floating-launcher"] {
   0%   { opacity: 0;    transform: translate(-50%, -50%) scale(0.05); }
   14%  { opacity: 0.5; transform: translate(-50%, -50%) scale(0.12); }
   100% { opacity: 1;    transform: translate(-50%, -50%) scale(1); }
+}
+
+
+/* JCM entrance: flat on page — no platform shadow; edge glow on touch */
+.p2-panel-speak .clerk-jcm-entrance,
+.clerk-jcm-entrance {
+  background: transparent !important;
+  box-shadow: none !important;
+  filter: none !important;
+  border-radius: 0 !important; /* art carries its own oval */
+  overflow: visible !important;
+}
+.p2-panel-speak .clerk-jcm-entrance-img,
+.clerk-jcm-entrance-img {
+  filter: none !important;
+  box-shadow: none !important;
+  /* subtle interactive glow around oval edge on hover/focus/press */
+  transition: filter 0.25s ease;
+}
+.clerk-jcm-entrance:hover .clerk-jcm-entrance-img,
+.clerk-jcm-entrance:focus-visible .clerk-jcm-entrance-img {
+  filter: drop-shadow(0 0 10px rgba(31, 107, 74, 0.45))
+          drop-shadow(0 0 22px rgba(201, 179, 122, 0.35)) !important;
+}
+.clerk-jcm-entrance:active .clerk-jcm-entrance-img {
+  filter: drop-shadow(0 0 14px rgba(31, 107, 74, 0.55))
+          drop-shadow(0 0 28px rgba(201, 179, 122, 0.4)) !important;
+}
+.clerk-jcm-entrance:active {
+  transform: scale(0.985) !important;
+}
+/* kill any leftover medallion platform rules if they leak onto engage */
+.clerk-engage--jcm .clerk-medallion,
+.clerk-engage--jcm .clerk-medallion--lg {
+  box-shadow: none !important;
+  filter: none !important;
+  background: transparent !important;
+}
+
+
+/* Traveler top-left brand stack */
+.traveler-brand-label {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.12rem;
+  line-height: 1.15;
+}
+.traveler-brand-line1 {
+  display: block;
+  font-family: var(--font-ui), system-ui, sans-serif;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  font-size: 0.72rem; /* match SPEAK TO CLERK / .speak-eyebrow */
+  color: inherit;
+}
+.traveler-brand-line2 {
+  display: block;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: none;
+  font-size: 0.72em;
+  opacity: 0.9;
+}
+
+
+/* Shared panel/traveler header label (SPEAK TO CLERK ↔ Unity Energy) */
+.tcard-header-label,
+.p2-panel-speak .speak-eyebrow,
+.p2-panel-speak .eyebrow.speak-eyebrow,
+.face-traveler .traveler-brand-line1 {
+  font-family: var(--font-ui), system-ui, -apple-system, "Segoe UI", sans-serif !important;
+  font-size: 0.72rem !important;
+  font-weight: 700 !important;
+  letter-spacing: 0.16em !important;
+  text-transform: uppercase !important;
+  color: #1f6b4a !important;
+  line-height: 1.2 !important;
+}
+.face-traveler .traveler-brand-label.eyebrow {
+  /* neutralize parent eyebrow sizing so line1 uses absolute rem match */
+  font-size: inherit !important;
+  letter-spacing: normal !important;
+  text-transform: none !important;
+  font-weight: inherit !important;
+}
+.face-traveler .traveler-brand-line2 {
+  font-size: 0.62rem !important;
+  letter-spacing: 0.08em !important;
+  text-transform: none !important;
+  font-weight: 600 !important;
+  color: #1f6b4a !important;
+  opacity: 0.85;
+}
+
+
+
+
+/* Luis traveler face: match Speak panel cream + header optical lock to SPEAK TO CLERK */
+.face-traveler {
+  background: #f4efe4 !important;
+  padding-top: 0.9rem !important; /* same as .p2-panel */
+  padding-left: 0.85rem !important;
+  padding-right: 0.85rem !important;
+}
+.face-traveler .traveler-top {
+  align-items: flex-start !important; /* Unity Energy top-aligned like SPEAK TO CLERK */
+  margin-top: 0 !important;
+  margin-bottom: 0.15rem !important;
+  min-height: 0 !important;
+  padding-top: 0 !important;
+}
+.face-traveler .traveler-brand-label {
+  padding-top: 0 !important;
+  margin: 0 !important;
+  gap: 0.1rem !important;
+}
+.face-traveler .traveler-brand-line1.tcard-header-label,
+.face-traveler .traveler-brand-line1 {
+  font-size: 0.72rem !important;
+  font-weight: 700 !important;
+  letter-spacing: 0.16em !important;
+  text-transform: uppercase !important;
+  color: #1f6b4a !important;
+  line-height: 1.2 !important;
+  margin: 0 !important;
+  padding: 0 !important;
+}
+.face-traveler .traveler-brand-line2 {
+  margin: 0 !important;
+  padding: 0 !important;
+  font-size: 0.62rem !important;
+  line-height: 1.2 !important;
+  color: #1f6b4a !important;
+  opacity: 0.88;
+}
+/* Unity seal sits top-right without pulling label down */
+.face-traveler .seal-unity-btn {
+  top: 0 !important;
+  align-self: flex-start !important;
+  margin-top: -0.1rem;
+}
+/* Meet with Unity panel same cream */
+#panel-listen.p2-panel {
+  background: #f4efe4 !important;
+}
+.p2-panel-speak {
+  background: #f4efe4 !important;
+}
+
+
+/* Entrance +5% locked */
+.p2-panel-speak .clerk-jcm-entrance,
+.clerk-jcm-entrance {
+  width: min(82vw, 18.4rem) !important;
+  max-width: 18.4rem !important;
+}
+/* Live Clerk face -5% vs prior enlarge */
+.clerk-speak-portrait {
+  width: min(190vw, 41.8rem) !important;
+}
+/* Pixel-build canvas for speak emerge */
+.clerk-emerge-frame {
+  position: relative !important;
+}
+.clerk-speak-build-canvas {
+  position: absolute !important;
+  left: 50% !important;
+  top: 58% !important;
+  width: min(190vw, 41.8rem) !important;
+  max-width: none !important;
+  height: auto !important;
+  transform: translate(-50%, -50%) !important;
+  transform-origin: center center !important;
+  opacity: 0;
+  pointer-events: none;
+  image-rendering: pixelated;
+}
+.clerk-speak-build-canvas.is-building,
+.clerk-speak-build-canvas.is-present {
+  opacity: 1 !important;
+}
+.clerk-speak-portrait.is-hidden-for-build {
+  opacity: 0 !important;
+  visibility: hidden !important;
+}
+
+
+/* No hard dark snap on final Clerk face */
+.clerk-speak-portrait.is-present {
+  filter: brightness(0.72) contrast(1.18) saturate(0.82);
+}
+.clerk-speak-build-canvas {
+  transition: opacity 0.55s ease;
+}
+
+
+/* Seal size nudges around Luis portrait */
+.face-traveler .seal-unity-btn {
+  top: 10px !important; /* move Unity down ~10px */
+  margin-top: 0 !important;
+}
+.face-traveler .seal-unity {
+  width: 97px !important;
+  max-height: 92px !important;
+}
+.face-traveler .corner-seal {
+  width: 55px !important;
+  height: 55px !important;
+}
+
+
+/* Clerk JCM entrance — 2026-12-23 refresh: new art, +10px down, +5% size, no platform */
+.p2-panel-speak .clerk-jcm-entrance,
+.clerk-jcm-entrance {
+  position: relative !important;
+  top: 10px !important;                 /* push down ~10px */
+  margin: 0.15rem auto 0.55rem !important;
+  width: min(86.1vw, 19.32rem) !important;  /* +5% over 18.4rem lock */
+  max-width: 19.32rem !important;
+  background: transparent !important;
+  box-shadow: none !important;          /* no secondary platform */
+  filter: none !important;
+  border-radius: 0 !important;
+  overflow: visible !important;
+  padding: 0 !important;
+  border: 0 !important;
+}
+.p2-panel-speak .clerk-jcm-entrance-img,
+.clerk-jcm-entrance-img {
+  width: 100% !important;
+  height: auto !important;
+  display: block !important;
+  box-shadow: none !important;
+  background: transparent !important;
+  /* art is self-framed oval — no CSS pedestal */
+}
+/* kill any medallion platform leakage on speak entrance */
+.p2-panel-speak .clerk-engage--jcm .clerk-medallion,
+.p2-panel-speak .clerk-engage--jcm .clerk-medallion--lg,
+.clerk-engage--jcm {
+  box-shadow: none !important;
+}
+.clerk-engage--jcm {
+  background: transparent !important;
 }

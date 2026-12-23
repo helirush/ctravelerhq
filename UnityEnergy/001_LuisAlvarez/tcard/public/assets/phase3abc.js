@@ -17,51 +17,219 @@
   }
 
   function emergeClerkForward(portraitEl, durationMs, done) {
-    // Clerk comes from a tiny distant point → full forward presence
-    if (!portraitEl) { if (done) done(); return function () {}; }
-    var duration = durationMs == null ? 2600 : durationMs;
+    // Pixel-fog → crisp, with smooth end (no sudden dark snap)
+    var build = document.getElementById("clerkSpeakBuildCanvas");
+    var img = portraitEl;
+    var duration = durationMs == null ? 3800 : durationMs;
     var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     var raf = 0;
     var finished = false;
+    // Target look: gently inked, not a hard brightness slam
+    var END_BRIGHT = 0.72;
+    var END_CONTRAST = 1.18;
+    var END_SAT = 0.82;
 
-    function setT(t) {
-      // t 0..1
-      var e = t < 0.5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2;
-      // slight overshoot ease toward 1
-      var s = 0.06 + (1 - 0.06) * e;
-      var o = Math.min(1, e * 1.15);
-      portraitEl.style.opacity = String(o);
-      portraitEl.style.transform = "translate(-50%, -50%) scale(" + s + ")";
+    function setPortraitFilter(bright, contrast, sat) {
+      if (!portraitEl) return;
+      portraitEl.style.filter =
+        "brightness(" + bright + ") contrast(" + contrast + ") saturate(" + sat + ")";
     }
 
-    portraitEl.classList.remove("is-present");
-    portraitEl.classList.add("is-emerging");
-    setT(0);
+    function finishCrisp() {
+      if (finished && arguments[0] === "abort") return;
+      // Crossfade build canvas out while portrait is already matching tone
+      if (build) {
+        build.classList.remove("is-building");
+        build.style.transition = "opacity 0.55s ease";
+        build.style.opacity = "0";
+        setTimeout(function () {
+          build.classList.remove("is-present");
+          try {
+            var c = build.getContext("2d");
+            if (c) c.clearRect(0, 0, build.width, build.height);
+          } catch (e) {}
+        }, 600);
+      }
+      if (portraitEl) {
+        portraitEl.classList.remove("is-hidden-for-build");
+        portraitEl.classList.add("is-present");
+        portraitEl.classList.remove("is-emerging");
+        portraitEl.style.opacity = "1";
+        portraitEl.style.transform = "translate(-50%, -50%) scale(1)";
+        setPortraitFilter(END_BRIGHT, END_CONTRAST, END_SAT);
+      }
+      if (done) done();
+    }
 
-    if (reduce || duration <= 0) {
-      setT(1);
-      portraitEl.classList.add("is-present");
-      portraitEl.classList.remove("is-emerging");
+    if (!img) {
       if (done) done();
       return function () {};
     }
 
-    var start = performance.now();
-    function frame(now) {
-      if (finished) return;
-      var p = Math.min(1, (now - start) / duration);
-      setT(p);
-      if (p >= 1) {
-        finished = true;
-        setT(1);
-        portraitEl.classList.add("is-present");
-        portraitEl.classList.remove("is-emerging");
-        if (done) done();
+    function runWhenReady(fn) {
+      if (img.complete && img.naturalWidth) fn();
+      else {
+        img.onload = function () { fn(); };
+        setTimeout(function () {
+          if (!img.naturalWidth) finishCrisp();
+        }, 2000);
+      }
+    }
+
+    runWhenReady(function () {
+      if (!build) {
+        portraitEl.classList.remove("is-hidden-for-build");
+        portraitEl.style.opacity = "0";
+        portraitEl.style.transform = "translate(-50%, -50%) scale(0.01)";
+        setPortraitFilter(1, 1, 1);
+        var t0 = performance.now();
+        function fb(now) {
+          var p = Math.min(1, (now - t0) / duration);
+          var e = 1 - Math.pow(1 - p, 2.2);
+          portraitEl.style.opacity = String(e);
+          portraitEl.style.transform = "translate(-50%, -50%) scale(" + (0.01 + 0.99 * e) + ")";
+          var b = 1 - (1 - END_BRIGHT) * e;
+          var c = 1 + (END_CONTRAST - 1) * e;
+          var s = 1 - (1 - END_SAT) * e;
+          setPortraitFilter(b, c, s);
+          if (p >= 1) { finishCrisp(); return; }
+          raf = requestAnimationFrame(fb);
+        }
+        raf = requestAnimationFrame(fb);
         return;
       }
+
+      var ctx = build.getContext("2d");
+      var cw = build.width;
+      var ch = build.height;
+      var off = document.createElement("canvas");
+      var octx = off.getContext("2d");
+
+      function drawPixelFog(block, alpha, expand, bright) {
+        ctx.clearRect(0, 0, cw, ch);
+        var natW = img.naturalWidth;
+        var natH = img.naturalHeight;
+        var scale = Math.min(cw / natW, ch / natH) * (expand || 1);
+        var dw = natW * scale;
+        var dh = natH * scale;
+        var ox = (cw - dw) / 2;
+        var oy = (ch - dh) / 2;
+        block = Math.max(2, Math.floor(block));
+        var bw = Math.max(2, Math.floor(dw / block));
+        var bh = Math.max(2, Math.floor(dh / block));
+        off.width = bw;
+        off.height = bh;
+        octx.imageSmoothingEnabled = false;
+        octx.clearRect(0, 0, bw, bh);
+        octx.drawImage(img, 0, 0, bw, bh);
+        ctx.save();
+        ctx.globalAlpha = alpha;
+        ctx.imageSmoothingEnabled = false;
+        ctx.filter = "brightness(" + (bright == null ? 1 : bright) + ")";
+        ctx.drawImage(off, 0, 0, bw, bh, ox, oy, dw, dh);
+        ctx.filter = "none";
+        ctx.restore();
+      }
+
+      function drawCrisp(bright, contrast, sat) {
+        ctx.save();
+        ctx.imageSmoothingEnabled = true;
+        ctx.clearRect(0, 0, cw, ch);
+        var natW = img.naturalWidth, natH = img.naturalHeight;
+        var scale = Math.min(cw / natW, ch / natH);
+        var dw = natW * scale, dh = natH * scale;
+        ctx.globalAlpha = 1;
+        ctx.filter =
+          "brightness(" + bright + ") contrast(" + contrast + ") saturate(" + sat + ")";
+        ctx.drawImage(img, (cw - dw) / 2, (ch - dh) / 2, dw, dh);
+        ctx.filter = "none";
+        ctx.restore();
+      }
+
+      if (portraitEl) {
+        portraitEl.classList.add("is-hidden-for-build");
+        portraitEl.classList.remove("is-present");
+        // Pre-position final img under canvas with matching tone (no pop)
+        portraitEl.style.opacity = "0";
+        portraitEl.style.transform = "translate(-50%, -50%) scale(1)";
+        setPortraitFilter(END_BRIGHT, END_CONTRAST, END_SAT);
+      }
+      build.classList.add("is-building");
+      build.classList.remove("is-present");
+      build.style.transition = "none";
+      build.style.opacity = "1";
+
+      if (reduce || duration <= 0) {
+        drawCrisp(END_BRIGHT, END_CONTRAST, END_SAT);
+        // reveal portrait under and fade canvas
+        if (portraitEl) {
+          portraitEl.classList.remove("is-hidden-for-build");
+          portraitEl.style.opacity = "1";
+        }
+        finishCrisp();
+        return;
+      }
+
+      // Start: faint, expanded, coarse, lighter — then form + gentle ink
+      drawPixelFog(72, 0.04, 1.14, 1.05);
+      var start = performance.now();
+      // Reserve last ~18% of time for settle: fine pixels + tone lock + crossfade
+      var SETTLE = 0.18;
+
+      function easeForm(p) {
+        // slower finish so end doesn't feel cut off
+        return 1 - Math.pow(1 - p, 2.8);
+      }
+
+      function frame(now) {
+        if (finished) return;
+        var p = Math.min(1, (now - start) / duration);
+        var formP = Math.min(1, p / (1 - SETTLE));
+        var e = easeForm(Math.min(1, formP));
+
+        // block: 72 → 2 over form phase
+        var block = 72 - 70 * e;
+        var alpha = Math.min(1, 0.06 + e * 0.98);
+        var expand = 1.14 - 0.14 * e;
+        // brightness eases toward END_BRIGHT (no cliff)
+        var bright = 1.05 - (1.05 - END_BRIGHT) * e;
+        var contrast = 1 + (END_CONTRAST - 1) * e;
+        var sat = 1 - (1 - END_SAT) * e;
+
+        if (p < 1 - SETTLE) {
+          drawPixelFog(block, alpha, expand, bright);
+        } else {
+          // settle: crisp on canvas with same tone, then fade to img
+          var s = (p - (1 - SETTLE)) / SETTLE; // 0..1
+          var se = s * s * (3 - 2 * s);
+          drawCrisp(
+            END_BRIGHT,
+            END_CONTRAST,
+            END_SAT
+          );
+          // bring portrait up underneath during settle
+          if (portraitEl) {
+            portraitEl.classList.remove("is-hidden-for-build");
+            portraitEl.style.opacity = String(se);
+            setPortraitFilter(END_BRIGHT, END_CONTRAST, END_SAT);
+          }
+          build.style.opacity = String(1 - se * 0.95);
+        }
+
+        if (p >= 1) {
+          finished = true;
+          if (portraitEl) {
+            portraitEl.classList.remove("is-hidden-for-build");
+            portraitEl.style.opacity = "1";
+          }
+          finishCrisp();
+          return;
+        }
+        raf = requestAnimationFrame(frame);
+      }
       raf = requestAnimationFrame(frame);
-    }
-    raf = requestAnimationFrame(frame);
+    });
+
     return function () {
       finished = true;
       if (raf) cancelAnimationFrame(raf);
@@ -280,6 +448,7 @@
     var web = $("clerkWebsiteLink");
     var canvas = $("clerkRevealCanvas");
     var portrait = $("clerkSpeakPortrait");
+    var buildCanvas = $("clerkSpeakBuildCanvas");
     var bars = $("clerkVoiceBars");
     var cancelReveal = null;
     var clerkImg = null;
@@ -331,8 +500,19 @@
       if (portrait) {
         portrait.classList.remove("is-emerging");
         portrait.classList.remove("is-present");
+        portrait.classList.remove("is-hidden-for-build");
         portrait.style.opacity = "0";
-        portrait.style.transform = "translate(-50%, -50%) scale(0.06)";
+        portrait.style.transform = "translate(-50%, -50%) scale(0.01)";
+        portrait.style.filter = "";
+      }
+      if (buildCanvas) {
+        buildCanvas.classList.remove("is-building");
+        buildCanvas.classList.remove("is-present");
+        buildCanvas.style.opacity = "0";
+        try {
+          var bctx = buildCanvas.getContext("2d");
+          if (bctx) bctx.clearRect(0, 0, buildCanvas.width, buildCanvas.height);
+        } catch (e3) {}
       }
       // wipe professor canvas so it cannot ghost under medallion
       if (canvas) {
@@ -414,6 +594,7 @@
         if (state) state.textContent = "Professor fading in…";
         // Pause after button clears, then fade Maxwell light → full dark
         setTimeout(function () {
+          // Clear hold complete — Clerk forms from pixel fog
           function afterReveal() {
             if (waiting) {
               waiting.classList.remove("is-fading-in");
@@ -437,11 +618,11 @@
             if (portrait.getAttribute("src") !== "/unity-traveler-card-v1/public/assets/brand/UnityTraveler_ClerkSpeak-web.png") {
               portrait.src = "/unity-traveler-card-v1/public/assets/brand/UnityTraveler_ClerkSpeak-web.png";
             }
-            cancelReveal = emergeClerkForward(portrait, 2600, afterReveal);
+            cancelReveal = emergeClerkForward(portrait, 4000, afterReveal);
           } else {
             setTimeout(afterReveal, 400);
           }
-        }, 480);
+        }, 650);
       });
     }
 
