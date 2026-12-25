@@ -167,6 +167,7 @@
   }
 
   function renderRecipient(profile) {
+    window.__tcardActiveProfile = profile;
     const brand = profile.brand_assets || {};
     const contact = profile.public_contact || {};
 
@@ -179,7 +180,13 @@
     const partner = profile.agentic_partner || {};
     const partnerLine = document.getElementById("agenticPartnerLine");
     if (partnerLine) {
-      const label = partner.label || (partner.name ? "Agentic Partner " + partner.name : "");
+      var pname = partner.name || "";
+      var label = partner.label || "";
+      if (pname && (!label || label.indexOf(":") < 0)) {
+        label = "Agentic Partner: " + pname;
+      } else if (!label && pname) {
+        label = "Agentic Partner: " + pname;
+      }
       if (label) {
         partnerLine.hidden = false;
         partnerLine.textContent = label;
@@ -187,6 +194,8 @@
         partnerLine.hidden = true;
         partnerLine.textContent = "";
       }
+      var detSub = document.getElementById("travelerDetailsSub");
+      if (detSub) detSub.textContent = "With Agentic Partner Exchange Channel";
     }
 
     const gateway = document.getElementById("gatewayArt");
@@ -229,23 +238,81 @@
     const contactList = document.getElementById("contactList");
     if (contactList) {
       contactList.innerHTML = "";
-      // Website omitted — Unity logo / seals cover enterprise entry
-      const items = [
-        contact.phone && { href: `tel:${contact.phone.replace(/[^\d+]/g, "")}`, label: contact.phone },
-        contact.email && { href: `mailto:${contact.email}`, label: contact.email },
-        contact.linkedin && { href: contact.linkedin, label: "LinkedIn" },
-      ].filter(Boolean);
-      items.forEach((item) => {
+      contactList.classList.add("contact-list--icons");
+      const ICO = 20;
+      const iconSvg = {
+        phone: '<svg viewBox="0 0 24 24" width="' + ICO + '" height="' + ICO + '" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.81.36 1.6.68 2.34a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.74-1.74a2 2 0 0 1 2.11-.45c.74.32 1.53.55 2.34.68A2 2 0 0 1 22 16.92z"/></svg>',
+        email: '<svg viewBox="0 0 24 24" width="' + ICO + '" height="' + ICO + '" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>',
+        linkedin: '<svg viewBox="0 0 24 24" width="' + ICO + '" height="' + ICO + '" fill="currentColor" aria-hidden="true"><path d="M4.98 3.5C4.98 4.88 3.86 6 2.5 6S0 4.88 0 3.5 1.12 1 2.5 1s2.48 1.12 2.48 2.5zM.5 8.5h4V23h-4V8.5zM8.5 8.5h3.8v2h.05c.53-1 1.82-2.05 3.75-2.05 4.01 0 4.75 2.64 4.75 6.07V23h-4v-5.9c0-1.41-.03-3.22-1.96-3.22-1.96 0-2.26 1.53-2.26 3.12V23h-4V8.5z"/></svg>',
+        x: '<svg viewBox="0 0 24 24" width="' + ICO + '" height="' + ICO + '" fill="currentColor" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-4.714-6.231-5.401 6.231H2.74l7.727-8.835L1.254 2.25H8.08l4.253 5.622L18.244 2.25zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>',
+        exchange: '<svg viewBox="0 0 24 24" width="' + ICO + '" height="' + ICO + '" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" aria-hidden="true"><line x1="5" y1="6.5" x2="19" y2="6.5"/><line x1="5" y1="12" x2="19" y2="12"/><line x1="5" y1="17.5" x2="19" y2="17.5"/></svg>',
+      };
+      function appendContact(item) {
         const li = document.createElement("li");
+        li.className = "contact-item contact-item--" + item.kind;
         const a = document.createElement("a");
-        a.href = item.href;
-        a.textContent = item.label;
+        a.className = "contact-link";
         a.rel = "noopener noreferrer";
-        if (item.href.startsWith("http")) a.target = "_blank";
+        if (item.href) {
+          a.href = item.href;
+          if (item.href.indexOf("http") === 0) a.target = "_blank";
+        } else {
+          a.href = "#";
+          a.classList.add("is-pending");
+          a.setAttribute("aria-disabled", "true");
+          a.addEventListener("click", function (ev) { ev.preventDefault(); });
+        }
+        a.innerHTML = '<span class="contact-ico">' + (iconSvg[item.kind] || "") + '</span><span class="contact-label">' + item.label + "</span>";
         li.appendChild(a);
         contactList.appendChild(li);
-      });
+      }
+      if (contact.phone) {
+        appendContact({ kind: "phone", href: "tel:" + String(contact.phone).replace(/[^\d+]/g, ""), label: contact.phone });
+      }
+      if (contact.email) {
+        appendContact({ kind: "email", href: "mailto:" + contact.email, label: contact.email });
+      }
+      const xUrl = contact.x || contact.twitter || contact.x_url || "";
+      const exchangeLabel = contact.exchange_label || "Exchange";
+      if (contact.linkedin || xUrl || contact.show_x !== false) {
+        const li = document.createElement("li");
+        li.className = "contact-item contact-item--socials";
+        function socialLink(kind, href, label) {
+          const a = document.createElement("a");
+          a.className = "contact-link contact-social contact-social--" + kind;
+          a.rel = "noopener noreferrer";
+          a.setAttribute("aria-label", label);
+          if (href) {
+            a.href = href;
+            if (href.indexOf("http") === 0) a.target = "_blank";
+          } else {
+            a.href = "#";
+            a.classList.add("is-pending");
+            a.title = label + (kind === "exchange" ? " — currently under development" : " — URL pending");
+            a.addEventListener("click", function (ev) {
+              ev.preventDefault();
+              if (kind === "exchange" && typeof window.__tcardExchangeDevPopup === "function") {
+                window.__tcardExchangeDevPopup();
+              }
+            });
+          }
+          a.innerHTML = '<span class="contact-ico">' + (iconSvg[kind] || "") + '</span><span class="contact-label">' + label + "</span>";
+          return a;
+        }
+        if (contact.linkedin) li.appendChild(socialLink("linkedin", contact.linkedin, "LinkedIn"));
+        li.appendChild(socialLink("x", xUrl, "X"));
+        li.appendChild(socialLink("exchange", "", exchangeLabel));
+        contactList.appendChild(li);
+      }
     }
+    // Mirror contacts into Traveler Workspace hub
+    (function syncContactHub() {
+      var face = document.getElementById("contactList");
+      var hub = document.getElementById("contactListHub");
+      if (!face || !hub) return;
+      hub.innerHTML = face.innerHTML;
+      hub.className = "contact-list contact-list--icons contact-list--details";
+    })();
 
     const dest = document.getElementById("destinations");
     if (dest) {
@@ -471,6 +538,135 @@
     document.querySelectorAll("[data-action='save-contact']").forEach((btn) => {
       btn.addEventListener("click", () => downloadVCard(profile));
     });
+
+    // —— Traveler Details / Workspace hub ——
+    const travelerFace = document.getElementById("travelerFace");
+    const travelerDetailsBtn = document.getElementById("travelerDetailsBtn");
+    const travelerDetailsPanel = document.getElementById("travelerDetailsPanel");
+    const travelerDetailsHost = document.getElementById("travelerDetailsHost");
+
+    function setDetailsOpen(open) {
+      if (!travelerFace) return;
+      if (open) {
+        travelerFace.classList.add("is-details-open");
+        if (travelerDetailsHost) travelerDetailsHost.classList.add("is-open");
+        if (travelerDetailsPanel) travelerDetailsPanel.hidden = false;
+        if (travelerDetailsBtn) {
+          travelerDetailsBtn.classList.add("is-active");
+          travelerDetailsBtn.setAttribute("aria-expanded", "true");
+        }
+        ensureCardQr();
+      } else {
+        travelerFace.classList.remove("is-details-open");
+        if (travelerDetailsHost) travelerDetailsHost.classList.remove("is-open");
+        if (travelerDetailsPanel) travelerDetailsPanel.hidden = true;
+        if (travelerDetailsBtn) {
+          travelerDetailsBtn.classList.remove("is-active");
+          travelerDetailsBtn.setAttribute("aria-expanded", "false");
+        }
+      }
+    }
+    function toggleDetails() {
+      var open = !(travelerFace && travelerFace.classList.contains("is-details-open"));
+      setDetailsOpen(open);
+    }
+    if (travelerDetailsBtn) {
+      travelerDetailsBtn.addEventListener("click", function (ev) {
+        ev.preventDefault();
+        toggleDetails();
+      });
+    }
+    // Prefer hub over legacy QR face when showQr is called
+    var _showQrFace = showQr;
+    showQr = function () {
+      if (travelerDetailsPanel) {
+        setFace("traveler");
+        setDetailsOpen(true);
+        ensureCardQr();
+        return;
+      }
+      _showQrFace();
+    };
+    if (window.__tcardNav) window.__tcardNav.showQr = showQr;
+
+    async function shareTcardLink() {
+      var url = shareUrl || pathCardUrl();
+      var payload = {
+        title: (profile.display_name || "Traveler") + " · Unity Traveler",
+        text: (profile.display_name || "Traveler") + " — " + (profile.title || "Unity Traveler"),
+        url: url,
+      };
+      try {
+        if (navigator.share) {
+          await navigator.share(payload);
+        } else {
+          await navigator.clipboard.writeText(url);
+          return "copied";
+        }
+        return "shared";
+      } catch (err) {
+        try {
+          await navigator.clipboard.writeText(url);
+          return "copied";
+        } catch (_) {
+          alert(url);
+          return "alert";
+        }
+      }
+    }
+    async function copyTravelerLink(btn) {
+      var url = shareUrl || pathCardUrl();
+      try {
+        await navigator.clipboard.writeText(url);
+        if (btn) {
+          var prev = btn.querySelector(".cta-pill-label");
+          var el = prev || btn;
+          var old = el.textContent;
+          el.textContent = "Copied";
+          setTimeout(function () { el.textContent = old; }, 1200);
+        }
+      } catch (_) {
+        alert(url);
+      }
+    }
+    var tdSendTcardBtn = document.getElementById("tdSendTcardBtn");
+    var tdSendBothBtn = document.getElementById("tdSendBothBtn");
+    var tdExchangeSaveBtn = document.getElementById("tdExchangeSaveBtn");
+    var tdCopyLinkBtn = document.getElementById("tdCopyLinkBtn");
+    if (tdSendTcardBtn) tdSendTcardBtn.addEventListener("click", function () { shareTcardLink(); });
+    if (tdSendBothBtn) {
+      tdSendBothBtn.addEventListener("click", function () {
+        downloadVCard(profile);
+        shareTcardLink();
+      });
+    }
+    if (tdExchangeSaveBtn) {
+      tdExchangeSaveBtn.addEventListener("click", function () {
+        downloadVCard(profile);
+        if (typeof window.__tcardExchangeDevPopup === "function") window.__tcardExchangeDevPopup();
+        else alert("Exchange channel is currently under development.");
+      });
+    }
+    if (tdCopyLinkBtn) tdCopyLinkBtn.addEventListener("click", function () { copyTravelerLink(tdCopyLinkBtn); });
+
+    var _setFace = setFace;
+    setFace = function (face) {
+      if (face !== "traveler") setDetailsOpen(false);
+      _setFace(face);
+    };
+    if (window.__tcardNav) window.__tcardNav.setFace = setFace;
+
+    window.__tcardExchangeDevPopup = function () {
+      var existing = document.querySelector(".exchange-dev-popup");
+      if (existing) existing.remove();
+      var wrap = document.createElement("div");
+      wrap.className = "exchange-dev-popup";
+      wrap.innerHTML = '<div class="exchange-dev-popup-card"><p class="exchange-dev-popup-msg">The Agentic Partner Exchange channel is currently under development.</p><button type="button" class="exchange-dev-popup-ok">OK</button></div>';
+      var host = travelerDetailsPanel || travelerFace || document.getElementById("card") || document.body;
+      host.appendChild(wrap);
+      wrap.querySelector(".exchange-dev-popup-ok").addEventListener("click", function () { wrap.remove(); });
+      wrap.addEventListener("click", function (ev) { if (ev.target === wrap) wrap.remove(); });
+    };
 
     const params = new URLSearchParams(window.location.search);
     const faceParam = params.get("face");

@@ -1,0 +1,32 @@
+{
+  "version": "1.0",
+  "updated": "2026-12-24",
+  "product": "CTE",
+  "source_com": "COVE_COM_261223r1_CLERK_Understanding_Cognition.md",
+  "purpose": "Canonical index for Unity public narration scripts (Unity Story + Understanding Cognition). Coordinate folder and filenames with Mike and Summer. Draft scripts must not enter Clerk public startup context until approval_status is approved.",
+  "script_root": "/unity-traveler-card-v1/data/knowledge/scripts/",
+  "audio_root": "/unity-traveler-card-v1/public/assets/audio/",
+  "clerk_public_startup": "/unity-traveler-card-v1/data/knowledge/clerk_traveler_engagement.v1.md",
+  "entries": [
+    {"id": "ch01", "collection": "unity-story", "title": "Welcome to Unity Energy", "script": "scripts/ch01_welcome_to_unity_energy.v1.txt", "audio": "public/assets/audio/unity-ch01-welcome-1798110474.mp3", "approval_status": "mike_text_unity_voice_v1", "public_access": "public_candidate", "narrator": "Unity", "voice": "openai_tts-1-hd_shimmer"},
+    {"id": "ch02", "collection": "unity-story", "title": "Meet Our Founder", "script": "scripts/ch02_meet_our_founder.v1.txt", "audio": "public/assets/audio/unity-ch02-meet-founder-1798141439.mp3", "approval_status": "mike_text_unity_voice_v1", "public_access": "public_candidate", "narrator": "Unity", "voice": "openai_tts-1-hd_shimmer"},
+    {"id": "ch03", "collection": "unity-story", "title": "Beyond the Meter", "script": "scripts/ch03_beyond_the_meter.v1.txt", "audio": "public/assets/audio/unity-ch03-beyond-meter-1798110644.mp3", "approval_status": "mike_text_unity_voice_v1", "public_access": "public_candidate", "narrator": "Unity", "voice": "openai_tts-1-hd_shimmer"},
+    {"id": "ch04", "collection": "unity-story", "title": "The Industrial Energy Challenge", "script": "scripts/ch04_the_industrial_energy_challenge.v1.txt", "audio": "public/assets/audio/unity-ch04-industrial-challenge-1798110745.mp3", "approval_status": "mike_text_unity_voice_v1", "public_access": "public_candidate", "narrator": "Unity", "voice": "openai_tts-1-hd_shimmer"},
+    {"id": "ch05", "collection": "unity-story", "title": "The Discovery", "script": "scripts/ch05_the_discovery.v1.txt", "audio": "public/assets/audio/unity-ch05-the-discovery-1798110874.mp3", "approval_status": "mike_text_unity_voice_v1", "public_access": "public_candidate", "narrator": "Unity", "voice": "openai_tts-1-hd_shimmer"},
+    {"id": "ch05tech", "collection": "unity-story", "title": "Understanding Our Technology", "script": "scripts/ch05tech_measurement_understanding.v1.txt", "audio": "public/assets/audio/unity-ch05tech-measurement-1798110938.mp3", "approval_status": "mike_text_unity_voice_v1", "public_access": "public_candidate", "narrator": "Unity", "voice": "openai_tts-1-hd_shimmer"},
+    {"id": "ch06", "collection": "unity-story", "title": "Electrical Energy Field Tuning", "script": "scripts/ch06_electrical_energy_field_tuning.v1.txt", "audio": "public/assets/audio/unity-ch06-field-tuning-1798110987.mp3", "approval_status": "mike_text_unity_voice_v1", "public_access": "public_candidate", "narrator": "Unity", "voice": "openai_tts-1-hd_shimmer"},
+    {"id": "ch07", "collection": "unity-story", "title": "Inside Cognition Hall", "script": "scripts/ch07_inside_cognition_hall.v1.txt", "audio": "public/assets/audio/unity-ch07-cognition-hall-1798111156.mp3", "approval_status": "mike_text_unity_voice_v1", "public_access": "public_candidate", "narrator": "Unity", "voice": "openai_tts-1-hd_shimmer"},
+    {"id": "ch08", "collection": "unity-story", "title": "The Human–Agentic Partnership", "script": "scripts/ch08_human_agentic_partnership.v1.txt", "audio": "public/assets/audio/unity-ch08-human-agentic-1798111201.mp3", "approval_status": "mike_text_unity_voice_v1", "public_access": "public_candidate", "narrator": "Unity", "voice": "openai_tts-1-hd_shimmer"},
+    {"id": "ch09", "collection": "unity-story", "title": "Working with Unity", "script": "scripts/ch09_working_with_unity.v1.txt", "audio": "public/assets/audio/unity-ch09-working-with-unity-1798111267.mp3", "approval_status": "mike_text_unity_voice_v1", "public_access": "public_candidate", "narrator": "Unity", "voice": "openai_tts-1-hd_shimmer"},
+    {"id": "uc01", "collection": "understanding-cognition", "title": "Beyond the Assistant", "script": "scripts/uc01_beyond_the_assistant.v1.txt", "audio": "public/assets/audio/uc/uc01-beyond-the-assistant-1798111310.mp3", "approval_status": "mike_text_unity_voice_v1", "public_access": "public_candidate", "narrator": "Unity", "voice": "openai_tts-1-hd_shimmer"},
+    {"id": "uc02", "collection": "understanding-cognition", "title": "Understanding That Compounds", "script": "scripts/uc02_understanding_that_compounds.v1.txt", "audio": "public/assets/audio/uc/uc02-understanding-compounds-1798111356.mp3", "approval_status": "mike_text_unity_voice_v1", "public_access": "public_candidate", "narrator": "Unity", "voice": "openai_tts-1-hd_shimmer"},
+    {"id": "uc03", "collection": "understanding-cognition", "title": "The Human–Agentic Enterprise", "script": "scripts/uc03_human_agentic_enterprise.v1.txt", "audio": "public/assets/audio/uc/uc03-human-agentic-enterprise-1798111401.mp3", "approval_status": "mike_text_unity_voice_v1", "public_access": "public_candidate", "narrator": "Unity", "voice": "openai_tts-1-hd_shimmer"}
+  ],
+  "rules": [
+    "Unity narrates all chapters in both collections.",
+    "No separate voice persona for Understanding Cognition.",
+    "No extra main identity-page button for this collection.",
+    "Power factor is kW/kVA, not energy-conversion efficiency.",
+    "Do not invent performance claims or customer outcomes."
+  ]
+}

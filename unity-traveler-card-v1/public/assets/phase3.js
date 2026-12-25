@@ -1,5 +1,5 @@
 (function () {
-  const HOLD_MS = 3500;
+  const HOLD_MS = 3000; /* private long-press — not advertised publicly */
   const MOVE_PX = 12;
 
   function $(id) {
@@ -29,18 +29,21 @@
     const seals = [
       {
         id: "unitySealBtn",
-        title: "Unity Energy",
-        body: "Enterprise identity of this tCard. Unity is the dominant seal. Final U + three-phase-bar artwork pending Founder delivery — provisional mark shown.",
+        title: "Unity Energy (www.unityenergy.com)",
+        body:
+          "Unity Energy is an engineering enterprise focused on understanding how electrical energy behaves inside industrial facilities — beyond the meter, inside the load. We measure energy fields, investigate their behavior, and help enterprises improve how electrical systems operate through evidence: Measure · Manage · Exchange · Optimize.",
       },
       {
         id: "cpSealBtn",
         title: "Cognition Partner",
-        body: "Cognition Partner is the human–AI partnership product. On a public tCard this mark is subordinate to Unity and opens a short explanation only — not a private partner session.",
+        body:
+          "Cognition Partner is Unity’s human–agentic partnership model. The human remains the Traveler — curiosity, judgment, and direction. The partner helps preserve reasoning, challenge assumptions, and keep understanding continuous so discoveries compound instead of restarting from zero. Cognition Partner was used in the development of Unity Energy Behavior Intelligence. A complete tour of our journey can be found at www.cognitionpartner.ai.",
       },
       {
         id: "mxSealBtn",
-        title: "Maxwellian AI",
-        body: "Maxwellian Network mark. Subordinate capability identity under Unity on traveler cards. Final logo placement awaits Founder-supplied assets.",
+        title: "Maxwellian System",
+        body:
+          "The Maxwellian System is our Agentic Cognition Team Console with the Professor — allowing a human Traveler and partner to assume the role of Human–Agentic Team Director, allowing capability multiplication, while preserving company-critical skills, regardless of employee turnover. The Maxwellian System is an extension of Unity Energy Intelligence.",
       },
     ];
 
@@ -77,7 +80,10 @@
       timer = setTimeout(function () {
         if (!holding) return;
         clearHold();
-        if (window.__tcardNav && window.__tcardNav.showOwner) {
+        // Long-press face → Traveler Workspace (no PIN). ED via workspace button.
+        if (window.__cteWorkspace && typeof window.__cteWorkspace.open === "function") {
+          window.__cteWorkspace.open();
+        } else if (window.__tcardNav && window.__tcardNav.showOwner) {
           window.__tcardNav.showOwner();
         }
       }, HOLD_MS);

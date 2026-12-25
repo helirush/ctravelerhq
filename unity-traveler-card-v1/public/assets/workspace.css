@@ -1,0 +1,715 @@
+
+/* CTE Gate 2 — Private Traveler Workspace (Cove reference hierarchy) */
+.ws-root {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  bottom: 10px;
+  left: 10px;
+  inset: auto;
+  z-index: 80;
+  display: flex;
+  flex-direction: column;
+  background: #f3ead8;
+  color: #0f3d2c;
+  font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+  overflow: hidden;
+  box-sizing: border-box;
+  border: 1.5px solid #c7a24a;
+  border-radius: 14px;
+  width: auto;
+  height: auto;
+  margin: 0;
+  transform: none;
+}
+.ws-root[hidden] { display: none !important; }
+
+.ws-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  padding: 0.85rem 0.9rem 0.55rem;
+  border-bottom: 1px solid rgba(15, 61, 46, 0.1);
+}
+.ws-kicker {
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #1f6b4a;
+}
+.ws-title {
+  margin: 0.15rem 0 0;
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: #0f3d2e;
+  line-height: 1.2;
+}
+.ws-sub {
+  margin: 0.15rem 0 0;
+  font-size: 0.78rem;
+  color: rgba(15, 61, 46, 0.7);
+}
+.ws-icon-btn {
+  appearance: none;
+  border: 0;
+  background: transparent;
+  min-width: 48px;
+  min-height: 48px;
+  border-radius: 12px;
+  color: #1f6b4a;
+  font-size: 1.25rem;
+  font-weight: 700;
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+}
+.ws-icon-btn:active { background: rgba(31, 107, 74, 0.08); }
+
+.ws-body {
+  flex: 1;
+  overflow: auto;
+  -webkit-overflow-scrolling: touch;
+  padding: 0.75rem 0.9rem 1.25rem;
+}
+
+.ws-card {
+  background: #fffdf8;
+  border: 1px solid rgba(15, 61, 46, 0.1);
+  border-radius: 16px;
+  padding: 0.85rem 0.9rem;
+  margin-bottom: 0.7rem;
+  box-shadow: 0 6px 16px rgba(15, 40, 28, 0.06);
+}
+.ws-card h3 {
+  margin: 0 0 0.35rem;
+  font-size: 0.95rem;
+  color: #0f3d2e;
+}
+.ws-card p {
+  margin: 0;
+  font-size: 0.82rem;
+  line-height: 1.35;
+  color: rgba(15, 61, 46, 0.78);
+}
+
+.ws-actions {
+  display: grid;
+  gap: 0.55rem;
+  margin-top: 0.35rem;
+}
+.ws-btn {
+  appearance: none;
+  border: 0;
+  min-height: 48px;
+  border-radius: 14px;
+  padding: 0.7rem 0.9rem;
+  font-size: 0.92rem;
+  font-weight: 700;
+  cursor: pointer;
+  text-align: left;
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+}
+.ws-btn-primary {
+  background: #1f6b4a;
+  color: #f4efe4;
+}
+.ws-btn-secondary {
+  background: rgba(31, 107, 74, 0.1);
+  color: #0f3d2e;
+}
+.ws-btn-ghost {
+  background: transparent;
+  color: #1f6b4a;
+  border: 1px solid rgba(31, 107, 74, 0.25);
+}
+.ws-ico {
+  width: 28px;
+  height: 28px;
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  font-size: 1rem;
+}
+
+.ws-list { list-style: none; margin: 0; padding: 0; }
+.ws-list li {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  min-height: 52px;
+  padding: 0.55rem 0.35rem;
+  border-bottom: 1px solid rgba(15, 61, 46, 0.08);
+  cursor: pointer;
+}
+.ws-list li:active { background: rgba(31, 107, 74, 0.06); }
+.ws-list .meta {
+  font-size: 0.72rem;
+  color: rgba(15, 61, 46, 0.6);
+}
+
+.ws-field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  margin-bottom: 0.65rem;
+}
+.ws-field label {
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #1f6b4a;
+}
+.ws-field input,
+.ws-field textarea,
+.ws-field select {
+  min-height: 48px;
+  border-radius: 12px;
+  border: 1px solid rgba(15, 61, 46, 0.18);
+  background: #fff;
+  padding: 0.65rem 0.75rem;
+  font-size: 1rem;
+  color: #0f3d2e;
+  font-family: inherit;
+}
+.ws-field textarea {
+  min-height: 120px;
+  resize: vertical;
+  line-height: 1.35;
+}
+
+.ws-gate {
+  position: absolute;
+  inset: 0;
+  z-index: 45;
+  background: #f4efe4;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 1.25rem;
+  text-align: center;
+}
+.ws-gate[hidden] { display: none !important; }
+.ws-gate h2 {
+  margin: 0 0 0.35rem;
+  font-size: 1.15rem;
+  color: #0f3d2e;
+}
+.ws-gate p {
+  margin: 0 0 1rem;
+  font-size: 0.85rem;
+  color: rgba(15, 61, 46, 0.75);
+  max-width: 16rem;
+  line-height: 1.35;
+}
+.ws-gate-row {
+  display: flex;
+  gap: 0.5rem;
+  width: min(100%, 16rem);
+}
+.ws-gate input {
+  flex: 1;
+  min-height: 48px;
+  border-radius: 12px;
+  border: 1px solid rgba(15, 61, 46, 0.2);
+  padding: 0 0.75rem;
+  font-size: 1.15rem;
+  letter-spacing: 0.2em;
+  text-align: center;
+}
+.ws-gate .ws-err {
+  color: #8f2a22;
+  font-size: 0.8rem;
+  min-height: 1.2em;
+  margin-top: 0.5rem;
+}
+
+.ws-screen[hidden] { display: none !important; }
+
+.ws-badge {
+  display: inline-block;
+  font-size: 0.65rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  padding: 0.2rem 0.45rem;
+  border-radius: 999px;
+  background: rgba(31, 107, 74, 0.12);
+  color: #1f6b4a;
+}
+
+/* Entry from ED — private, not the long-press itself */
+.ed-ws-entry {
+  margin-top: 0.75rem;
+  width: 100%;
+  max-width: 16rem;
+}
+.ed-ws-entry .ws-btn {
+  width: 100%;
+  justify-content: center;
+  background: rgba(244, 239, 228, 0.12);
+  color: #c9b37a;
+  border: 1px solid rgba(201, 179, 122, 0.35);
+}
+
+
+/* Aligned home — Cove reference hierarchy */
+.ws-profile h3 { font-size: 1.2rem; margin: 0.2rem 0 0.15rem; }
+.ws-agent { margin-top: 0.45rem !important; font-size: 0.84rem !important; }
+.ws-assignment h3 { margin-top: 0.15rem; }
+.ws-assign-note { margin-top: 0.45rem !important; font-size: 0.78rem !important; opacity: 0.85; }
+.ws-btn-copy {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.1rem;
+  line-height: 1.2;
+}
+.ws-btn-copy strong { font-size: 0.95rem; font-weight: 800; }
+.ws-btn-copy em {
+  font-style: normal;
+  font-size: 0.72rem;
+  font-weight: 600;
+  opacity: 0.75;
+}
+.ws-btn .ws-ico { font-size: 1.05rem; }
+
+
+/* Desk close uses shared circular EXIT */
+.ws-top .ws-icon-btn.panel-exit-btn {
+  appearance: none;
+  border: 0;
+  background: transparent;
+  min-width: 2.75rem;
+  min-height: 2.75rem;
+  width: 2.75rem;
+  height: 2.75rem;
+  border-radius: 50%;
+  padding: 0;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  font-size: 0;
+  color: transparent;
+}
+.ws-top .ws-icon-btn.panel-exit-btn:active {
+  background: transparent;
+  transform: scale(0.96);
+}
+.ws-top .panel-exit-btn-img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+  pointer-events: none;
+}
+
+
+/* ===== Private Traveler Desk: match Traveler Workspace language =====
+   - Exit pinned UPPER RIGHT (kill global panel-exit left/50% bleed)
+   - Inset from gold rim like Traveler Details (not flush tight)
+   - Tan field, white cards, gold/brown edges, rich dark green type — no pink */
+.ws-root {
+  position: absolute !important;
+  /* nest INSIDE outer gold rim — match Traveler Details black-band geometry */
+  top: 10px !important;
+  right: 10px !important;
+  bottom: 10px !important;
+  left: 10px !important;
+  width: auto !important;
+  height: auto !important;
+  max-width: none !important;
+  max-height: none !important;
+  box-sizing: border-box !important;
+  inset: auto !important;
+  z-index: 70 !important;
+  display: flex !important;
+  flex-direction: column !important;
+  background: #f3ead8 !important; /* soft tan like details sheet */
+  background-image: none !important;
+  color: #0f3d2c !important;
+  border: 1.5px solid #c7a24a !important; /* brand gold rim */
+  border-radius: 14px !important;
+  box-shadow:
+    0 0 0 1px rgba(107, 90, 46, 0.16),
+    0 10px 24px rgba(15, 61, 44, 0.16) !important;
+  overflow: hidden !important;
+  font-family: var(--font-ui, system-ui, -apple-system, "Segoe UI", sans-serif) !important;
+}
+.ws-root[hidden] { display: none !important; }
+
+/* Header row: title left, EXIT absolute upper-right */
+.ws-top {
+  position: relative !important;
+  display: block !important;
+  flex: 0 0 auto !important;
+  padding: 0.75rem 3.4rem 0.65rem 0.95rem !important; /* room for exit on right */
+  margin: 0 !important;
+  border-bottom: 1.5px solid #9a7a32 !important; /* dark gold bar */
+  background: transparent !important;
+  align-items: stretch !important;
+  justify-content: flex-start !important;
+  gap: 0 !important;
+}
+.ws-top > div:first-child {
+  padding-right: 0.25rem !important;
+}
+.ws-kicker {
+  font-size: 0.68rem !important;
+  font-weight: 800 !important;
+  letter-spacing: 0.12em !important;
+  text-transform: uppercase !important;
+  color: #0f3d2c !important; /* rich dark green — not pink */
+}
+.ws-title {
+  margin: 0.2rem 0 0 !important;
+  font-size: 1.08rem !important;
+  font-weight: 800 !important;
+  color: #0f3d2c !important;
+  line-height: 1.2 !important;
+}
+.ws-sub {
+  margin: 0.2rem 0 0 !important;
+  font-size: 0.78rem !important;
+  color: rgba(15, 61, 44, 0.72) !important;
+}
+
+/* EXIT — upper right of desk shell (wins over card.css absolute left/50%) */
+.ws-root .ws-top .panel-exit-btn.ws-icon-btn,
+.ws-root .ws-top #wsLockBtn.panel-exit-btn,
+.ws-root #wsLockBtn {
+  position: absolute !important;
+  top: calc(0.55rem - 10px) !important;
+  right: 0.55rem !important;
+  left: auto !important;
+  bottom: auto !important;
+  transform: none !important;
+  width: 2.55rem !important;
+  height: 2.55rem !important;
+  min-width: 2.55rem !important;
+  min-height: 2.55rem !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  border: 0 !important;
+  border-radius: 50% !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  z-index: 5 !important;
+  display: grid !important;
+  place-items: center !important;
+}
+.ws-root .ws-top .panel-exit-btn.ws-icon-btn:active,
+.ws-root #wsLockBtn:active {
+  transform: scale(0.96) !important;
+  background: transparent !important;
+}
+.ws-root .ws-top .panel-exit-btn-img {
+  width: 100% !important;
+  height: 100% !important;
+  object-fit: contain !important;
+}
+/* Exit host: positioned hit area upper-right */
+.ws-top > div:last-child {
+  position: absolute !important;
+  top: calc(0.35rem - 10px) !important; /* was -20; down 10px */
+  right: 0.35rem !important;
+  width: auto !important;
+  height: auto !important;
+  overflow: visible !important;
+  z-index: 100 !important;
+  pointer-events: auto !important;
+}
+
+.ws-body {
+  flex: 1 1 auto !important;
+  min-height: 0 !important;
+  overflow: auto !important;
+  -webkit-overflow-scrolling: touch !important;
+  padding: 0.75rem 0.9rem 1.1rem !important;
+  scrollbar-width: thin !important;
+  scrollbar-color: #9a7a32 #f3ead8 !important;
+}
+.ws-body::-webkit-scrollbar { width: 5px !important; }
+.ws-body::-webkit-scrollbar-track { background: #f3ead8 !important; }
+.ws-body::-webkit-scrollbar-thumb {
+  background: #9a7a32 !important;
+  border-radius: 999px !important;
+  border: 1px solid #d4b86a !important;
+}
+
+/* Cards: white plates, gold edge, no pink shadow */
+.ws-card {
+  background: #ffffff !important;
+  background-image: none !important;
+  border: 1.25px solid #c7a24a !important;
+  border-radius: 14px !important;
+  padding: 0.85rem 0.9rem !important;
+  margin-bottom: 0.7rem !important;
+  box-shadow: 0 4px 12px rgba(15, 61, 44, 0.08) !important;
+  color: #0f3d2c !important;
+}
+.ws-card h3 {
+  margin: 0 0 0.3rem !important;
+  font-size: 1rem !important;
+  font-weight: 800 !important;
+  color: #0f3d2c !important;
+}
+.ws-card p {
+  margin: 0 !important;
+  font-size: 0.82rem !important;
+  line-height: 1.35 !important;
+  color: rgba(15, 61, 44, 0.78) !important;
+}
+.ws-card .ws-kicker {
+  margin-bottom: 0.15rem !important;
+  padding-bottom: 0.28rem !important;
+  border-bottom: 1px solid #c4a574 !important; /* yellowish-brown divider */
+  display: inline-block !important;
+  width: auto !important;
+  min-width: 40%;
+}
+
+/* Action pills: white + brown/gold rim (details send language) */
+.ws-actions {
+  display: grid !important;
+  gap: 0.5rem !important;
+  margin-top: 0.35rem !important;
+}
+.ws-btn {
+  appearance: none !important;
+  min-height: 3rem !important;
+  border-radius: 999px !important;
+  padding: 0.65rem 0.95rem !important;
+  font-size: 0.9rem !important;
+  font-weight: 700 !important;
+  cursor: pointer !important;
+  text-align: left !important;
+  display: flex !important;
+  align-items: center !important;
+  gap: 0.65rem !important;
+  border: 1.25px solid #6b5a2e !important;
+  background: #ffffff !important;
+  background-image: none !important;
+  color: #0f3d2c !important;
+  box-shadow:
+    0 1px 0 rgba(107, 90, 46, 0.14),
+    0 2px 6px rgba(15, 61, 44, 0.06) !important;
+  transition: transform 0.14s ease, box-shadow 0.14s ease, background 0.14s ease !important;
+}
+.ws-btn:hover,
+.ws-btn:focus-visible {
+  background: #fffdf8 !important;
+  border-color: #8a7340 !important;
+  transform: scale(1.02) !important;
+  box-shadow: 0 5px 14px rgba(15, 61, 44, 0.12) !important;
+  outline: none !important;
+}
+.ws-btn-primary {
+  background: #0f3d2c !important; /* rich dark green fill */
+  color: #f7f1e4 !important;
+  border-color: #0f3d2c !important;
+}
+.ws-btn-primary .ws-btn-copy strong,
+.ws-btn-primary .ws-btn-copy em,
+.ws-btn-primary .ws-ico {
+  color: #f7f1e4 !important;
+}
+.ws-btn-primary:hover,
+.ws-btn-primary:focus-visible {
+  background: #164a36 !important;
+  border-color: #c7a24a !important;
+  color: #fffef8 !important;
+}
+.ws-btn-secondary {
+  background: #ffffff !important;
+  color: #0f3d2c !important;
+  border-color: #6b5a2e !important;
+}
+.ws-btn-ghost {
+  background: transparent !important;
+  color: #0f3d2c !important;
+  border: 1.25px dashed #9a7a32 !important;
+  box-shadow: none !important;
+}
+.ws-btn-copy strong {
+  color: inherit !important;
+  font-size: 0.92rem !important;
+  font-weight: 800 !important;
+}
+.ws-btn-copy em {
+  color: inherit !important;
+  opacity: 0.78 !important;
+  font-size: 0.7rem !important;
+  font-weight: 600 !important;
+}
+.ws-ico {
+  color: inherit !important;
+  width: 1.5rem !important;
+  height: 1.5rem !important;
+  font-size: 1rem !important;
+}
+
+/* Lists / fields */
+.ws-list li {
+  border-bottom: 1px solid #c4a574 !important;
+  color: #0f3d2c !important;
+}
+.ws-list li:active { background: rgba(15, 61, 44, 0.05) !important; }
+.ws-list .meta { color: rgba(15, 61, 44, 0.62) !important; }
+.ws-field label {
+  color: #0f3d2c !important;
+}
+.ws-field input,
+.ws-field textarea,
+.ws-field select {
+  border: 1.25px solid #c7a24a !important;
+  background: #ffffff !important;
+  color: #0f3d2c !important;
+  border-radius: 12px !important;
+}
+.ws-badge {
+  background: rgba(15, 61, 44, 0.1) !important;
+  color: #0f3d2c !important;
+  border: 1px solid rgba(199, 162, 74, 0.45) !important;
+}
+
+/* PIN gate — same tan/gold language */
+.ws-gate {
+  background: #f3ead8 !important;
+  color: #0f3d2c !important;
+  border-radius: 14px !important;
+}
+.ws-gate h2 { color: #0f3d2c !important; }
+.ws-gate p { color: rgba(15, 61, 44, 0.75) !important; }
+.ws-gate input {
+  border: 1.25px solid #c7a24a !important;
+  background: #ffffff !important;
+  color: #0f3d2c !important;
+}
+.ws-gate .ws-err {
+  color: #6b5a2e !important; /* brown warn, not red/pink */
+}
+
+/* ===== DESK FULL-BLEED INSIDE GOLD RIM ===== */
+html body .stage .card #wsRoot.ws-root,
+html body .stage .card #wsRoot,
+.card #wsRoot.ws-root,
+#wsRoot.ws-root,
+#wsRoot {
+  position: absolute !important;
+  top: 10px !important;
+  right: 10px !important;
+  bottom: 10px !important;
+  left: 10px !important;
+  inset: auto !important;
+  width: auto !important;
+  height: auto !important;
+  max-width: none !important;
+  max-height: none !important;
+  min-width: 0 !important;
+  min-height: 0 !important;
+  margin: 0 !important;
+  box-sizing: border-box !important;
+  overflow: hidden !important;
+  transform: none !important;
+  border-radius: 14px !important;
+  border: 1.5px solid #c7a24a !important;
+  background: #f3ead8 !important;
+  z-index: 80 !important;
+  /* cover everything under the desk shell */
+  display: flex !important;
+  flex-direction: column !important;
+}
+.card #wsRoot[hidden],
+#wsRoot[hidden] {
+  display: none !important;
+}
+html body .stage .card,
+.card {
+  position: relative !important;
+  overflow: hidden !important;
+}
+.ws-root .ws-body {
+  flex: 1 1 auto !important;
+  min-height: 0 !important;
+  overflow: auto !important;
+}
+.ws-root .ws-gate {
+  position: absolute !important;
+  inset: 0 !important;
+  z-index: 2 !important;
+  border-radius: 14px !important;
+}
+
+
+/* ===== Desk EXIT 2× + always clickable + [hidden] wins ===== */
+html body .card #wsRoot[hidden],
+html body .card #wsRoot.ws-root[hidden],
+#wsRoot[hidden],
+.ws-root[hidden] {
+  display: none !important;
+  visibility: hidden !important;
+  pointer-events: none !important;
+}
+.ws-root .ws-top {
+  position: relative !important;
+  z-index: 90 !important;
+  padding-right: 4.2rem !important; /* room for 2× exit */
+}
+.ws-root #wsLockBtn.panel-exit-btn,
+.ws-root .ws-top #wsLockBtn,
+.ws-root .ws-top .panel-exit-btn.ws-icon-btn,
+html body .card #wsRoot #wsLockBtn {
+  position: absolute !important;
+  top: calc(0.35rem - 10px) !important; /* was -20; down 10px */
+  right: 0.35rem !important;
+  left: auto !important;
+  bottom: auto !important;
+  transform: none !important;
+  /* 2× prior ~2.55rem */
+  width: 5.1rem !important;
+  height: 5.1rem !important;
+  min-width: 5.1rem !important;
+  min-height: 5.1rem !important;
+  max-width: 5.1rem !important;
+  max-height: 5.1rem !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  border: 0 !important;
+  border-radius: 50% !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  z-index: 100 !important;
+  display: grid !important;
+  place-items: center !important;
+  pointer-events: auto !important;
+  cursor: pointer !important;
+  -webkit-tap-highlight-color: transparent !important;
+}
+.ws-root #wsLockBtn .panel-exit-btn-img,
+.ws-root .ws-top .panel-exit-btn-img {
+  width: 100% !important;
+  height: 100% !important;
+  object-fit: contain !important;
+  pointer-events: none !important;
+}
+.ws-root .ws-body {
+  position: relative !important;
+  z-index: 1 !important; /* below header/exit */
+}
+.ws-root .ws-gate {
+  z-index: 2 !important; /* below exit */
+}
+
+/* ws-top overflow visible for raised exit */
+.ws-root .ws-top {
+  overflow: visible !important;
+}
+.ws-root {
+  /* keep shell clip, but exit may sit near top edge inside padding */
+}

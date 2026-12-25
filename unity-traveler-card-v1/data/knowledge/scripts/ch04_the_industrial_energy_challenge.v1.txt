@@ -1,0 +1,13 @@
+Modern industrial facilities depend on increasingly complex electrical systems.
+
+Large motors, variable frequency drives, transformers, and sophisticated electronic equipment all influence the behavior of the electrical energy field.
+
+These interactions can introduce harmonic distortion, reactive power demand, and excessive electrical current.
+
+The consequences are often hidden within the infrastructure itself — increased heating, unnecessary electrical losses, reduced available capacity, and additional stress on electrical equipment.
+
+Yet many of these conditions remain largely invisible through conventional energy monitoring.
+
+At Unity Energy, we investigate these electrical behaviors collectively, examining how they interact and influence the performance of the entire system.
+
+By understanding these relationships, we can begin to identify opportunities to recover capacity, reduce electrical stress, and improve the performance of existing industrial infrastructure.

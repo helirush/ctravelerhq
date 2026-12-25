@@ -1,234 +1,795 @@
 (function () {
-  const CATALOG_URL = "/unity-traveler-card-v1/data/catalog/unity_audio_catalog.v1.json";
-  const POS_KEY = "tcard.unity.audio.pos.v1";
-
   function $(id) {
     return document.getElementById(id);
   }
 
-  function fmt(t) {
-    if (!isFinite(t) || t < 0) return "0:00";
-    const m = Math.floor(t / 60);
-    const s = Math.floor(t % 60);
+  function fmt(sec) {
+    if (!isFinite(sec) || sec < 0) return "—";
+    var m = Math.floor(sec / 60);
+    var s = Math.floor(sec % 60);
     return m + ":" + String(s).padStart(2, "0");
   }
 
-  function loadPos() {
-    try {
-      return JSON.parse(localStorage.getItem(POS_KEY) || "{}");
-    } catch (_) {
-      return {};
-    }
-  }
-
-  function savePos(id, t) {
-    const all = loadPos();
-    all[id] = t;
-    try {
-      localStorage.setItem(POS_KEY, JSON.stringify(all));
-    } catch (_) {}
-  }
-
   function openPanel(name) {
+    var speak = $("panel-speak");
+    // Leaving Discuss with Clerk → pause (keep alive), do not tear down
+    if (speak && !speak.hidden && name !== "speak") {
+      try {
+        if (typeof window.__tcardSpeakPause === "function") window.__tcardSpeakPause();
+      } catch (ePauseLeave) {}
+    }
     document.querySelectorAll(".p2-panel").forEach(function (p) {
       p.hidden = true;
     });
-    // Always clear prior Speak session before showing traveler tools
-    try { if (typeof window.__tcardSpeakReset === "function") window.__tcardSpeakReset(); } catch (e) {}
-    const el = $("panel-" + name);
+    var el = $("panel-" + name);
     if (el) el.hidden = false;
     if (name === "speak") {
-      try { if (typeof window.__tcardSpeakReset === "function") window.__tcardSpeakReset(); } catch (e2) {}
+      try {
+        if (typeof window.__tcardSpeakOnOpen === "function") window.__tcardSpeakOnOpen();
+      } catch (e2) {}
+    }
+    if (name === "listen") {
+      try {
+        if (window.__meetUnity && window.__meetUnity.closeDrawers) window.__meetUnity.closeDrawers();
+        else if (window.__meetUnity && window.__meetUnity.showIndex) window.__meetUnity.showIndex();
+      } catch (e3) {}
     }
   }
 
   function closePanels() {
+    var speak = $("panel-speak");
+    if (speak && !speak.hidden) {
+      try {
+        if (typeof window.__tcardSpeakPause === "function") window.__tcardSpeakPause();
+      } catch (ePause) {}
+    }
     document.querySelectorAll(".p2-panel").forEach(function (p) {
       p.hidden = true;
     });
-    try { if (typeof window.__tcardSpeakReset === "function") window.__tcardSpeakReset(); } catch (e) {}
+    var audio = $("unityAudio");
+    if (audio && !audio.paused) audio.pause();
   }
 
-  async function bootPhase2() {
-    const listenBtn = $("listenUnityBtn");
-    const speakBtn = $("speakClerkBtn");
-    if (!listenBtn && !speakBtn) return;
+  function bootMeetUnity() {
+    var FALLBACK_CHAPTERS = [
+      {id:"ch01",collection:"unity-story",order:1,title:"Welcome to Unity Energy",subtitle:"Who we are",audio:"/unity-traveler-card-v1/public/assets/audio/unity-ch01-welcome-1798110474.mp3",duration_sec:49.8},
+      {id:"ch02",collection:"unity-story",order:2,title:"Meet Our Founder",subtitle:"The human behind the work",audio:"/unity-traveler-card-v1/public/assets/audio/unity-ch02-meet-founder-1798141439.mp3",duration_sec:62.2},
+      {id:"ch03",collection:"unity-story",order:3,title:"Beyond the Meter",subtitle:"Why the meter is not the whole story",audio:"/unity-traveler-card-v1/public/assets/audio/unity-ch03-beyond-meter-1798110644.mp3",duration_sec:55.2},
+      {id:"ch04",collection:"unity-story",order:4,title:"The Industrial Energy Challenge",subtitle:"Hidden stress inside complex electrical systems",audio:"/unity-traveler-card-v1/public/assets/audio/unity-ch04-industrial-challenge-1798110745.mp3",duration_sec:60.8},
+      {id:"ch05",collection:"unity-story",order:5,title:"The Discovery",subtitle:"From a 2001 observation to Unity’s foundation",audio:"/unity-traveler-card-v1/public/assets/audio/unity-ch05-the-discovery-1798110874.mp3",duration_sec:58.1},
+      {id:"ch05tech",collection:"unity-story",order:6,title:"Understanding Our Technology",subtitle:"Measurement, eSTREAM, and engineering intelligence",audio:"/unity-traveler-card-v1/public/assets/audio/unity-ch05tech-measurement-1798110938.mp3",duration_sec:59.9},
+      {id:"ch06",collection:"unity-story",order:7,title:"Electrical Energy Field Tuning",subtitle:"Multiparameter tuning under real load",audio:"/unity-traveler-card-v1/public/assets/audio/unity-ch06-field-tuning-1798110987.mp3",duration_sec:59.4},
+      {id:"ch07",collection:"unity-story",order:8,title:"Inside Cognition Hall",subtitle:"Where humans and intelligence compound understanding",audio:"/unity-traveler-card-v1/public/assets/audio/unity-ch07-cognition-hall-1798111156.mp3",duration_sec:58.8},
+      {id:"ch08",collection:"unity-story",order:9,title:"The Human–Agentic Partnership",subtitle:"Traveler and Cognition Partner together",audio:"/unity-traveler-card-v1/public/assets/audio/unity-ch08-human-agentic-1798111201.mp3",duration_sec:58.9},
+      {id:"ch09",collection:"unity-story",order:10,title:"Working with Unity",subtitle:"Engineering the future of industrial energy",audio:"/unity-traveler-card-v1/public/assets/audio/unity-ch09-working-with-unity-1798111267.mp3",duration_sec:57.9},
+      {id:"uc01",collection:"understanding-cognition",order:1,local_order:1,title:"Beyond the Assistant",subtitle:"From Q&A to continuous partnership",audio:"/unity-traveler-card-v1/public/assets/audio/uc/uc01-beyond-the-assistant-1798111310.mp3",duration_sec:58.2},
+      {id:"uc02",collection:"understanding-cognition",order:2,local_order:2,title:"Understanding That Compounds",subtitle:"Preserve reasoning · reenter without reconstruction",audio:"/unity-traveler-card-v1/public/assets/audio/uc/uc02-understanding-compounds-1798111356.mp3",duration_sec:52.9},
+      {id:"uc03",collection:"understanding-cognition",order:3,local_order:3,title:"The Human–Agentic Enterprise",subtitle:"Travelers, partners, and shared investigation",audio:"/unity-traveler-card-v1/public/assets/audio/uc/uc03-human-agentic-enterprise-1798111401.mp3",duration_sec:56.5}
+    ];
 
-    const audio = $("unityAudio");
-    const topicList = $("audioTopicList");
-    const playBtn = $("audioPlayBtn");
-    const seek = $("audioSeek");
-    const timeEl = $("audioTime");
-    const titleEl = $("audioNowTitle");
-    const statusEl = $("audioStatus");
+    var allChapters = FALLBACK_CHAPTERS.slice();
 
-    let catalog = { topics: [] };
-    let current = null;
-
-    try {
-      const res = await fetch(CATALOG_URL, { cache: "no-store" });
-      if (res.ok) catalog = await res.json();
-    } catch (_) {
-      if (statusEl) statusEl.textContent = "Catalog unavailable";
+    function chapterDisplayNum(ch) {
+      if (ch.local_order != null) return String(ch.local_order).padStart(2, "0");
+      return String(ch.order || 0).padStart(2, "0");
     }
 
-    function setStatus(msg) {
-      if (statusEl) statusEl.textContent = msg || "";
-    }
-
-    function renderTopics() {
-      if (!topicList) return;
-      topicList.innerHTML = "";
-      (catalog.topics || []).forEach(function (topic) {
-        const btn = document.createElement("button");
-        btn.type = "button";
-        btn.className = "p2-topic" + (topic.available ? "" : " is-unavailable");
-        btn.textContent = topic.title + (topic.available ? "" : " · unavailable");
-        btn.disabled = !topic.available;
-        btn.title = topic.available
-          ? topic.description || topic.title
-          : "No approved recording in catalog yet";
-        if (topic.available) {
-          btn.addEventListener("click", function () {
-            selectTopic(topic);
-          });
-        }
-        topicList.appendChild(btn);
+    function pauseAllLaneAudio() {
+      document.querySelectorAll("#unityAudio, #muCogAudio").forEach(function (a) {
+        try {
+          if (!a.paused) a.pause();
+        } catch (e) {}
       });
     }
 
-    function selectTopic(topic) {
-      if (!audio || !topic || !topic.available || !topic.audio_uri) {
-        setStatus("Topic not available");
-        return;
+    function openDiscussFromStudy() {
+      pauseAllLaneAudio();
+      openPanel("speak");
+    }
+
+    /** One self-contained chapter lane (Study or Cognition) */
+    function createChapterLane(cfg) {
+      var list = $(cfg.listId);
+      var audio = $(cfg.audioId);
+      var playBtn = $(cfg.playId);
+      var seek = $(cfg.seekId);
+      var elapsed = $(cfg.elapsedId);
+      var durationEl = $(cfg.durationId);
+      var status = $(cfg.statusId);
+      var indexView = $(cfg.indexId);
+      var chapterView = $(cfg.chapterId);
+      var missing = $(cfg.missingId);
+      var lead = $(cfg.leadId);
+      var chapters = [];
+      var idx = 0;
+      var posKey = cfg.posKey;
+      var collectionId = cfg.collectionId;
+      var kickerPrefix = cfg.kickerPrefix || "";
+
+      function setStatus(msg) {
+        if (status) status.textContent = msg || "";
       }
-      // single source only
-      audio.pause();
-      current = topic;
-      if (titleEl) titleEl.textContent = topic.title;
-      audio.src = topic.audio_uri;
-      const pos = loadPos()[topic.id];
-      const onMeta = function () {
-        audio.removeEventListener("loadedmetadata", onMeta);
-        if (seek) {
-          seek.max = String(audio.duration || 0);
-          seek.value = "0";
-        }
-        if (pos && pos > 0 && pos < (audio.duration || 0) - 0.5) {
-          audio.currentTime = pos;
-          setStatus("Resumed near " + fmt(pos));
-        } else {
-          setStatus("Ready · " + fmt(audio.duration || topic.duration_sec || 0));
-        }
-        updateTime();
-      };
-      audio.addEventListener("loadedmetadata", onMeta);
-      audio.load();
-      if (playBtn) playBtn.textContent = "Play";
-    }
 
-    function updateTime() {
-      if (!audio) return;
-      const cur = audio.currentTime || 0;
-      const dur = audio.duration || (current && current.duration_sec) || 0;
-      if (timeEl) timeEl.textContent = fmt(cur) + " / " + fmt(dur);
-      if (seek && isFinite(dur) && dur > 0) {
-        seek.max = String(dur);
-        if (!seek._dragging) seek.value = String(cur);
-      }
-      if (current && !audio.paused) savePos(current.id, cur);
-    }
-
-    if (playBtn && audio) {
-      playBtn.addEventListener("click", function () {
-        if (!current) {
-          setStatus("Select an available topic");
-          return;
-        }
-        if (audio.paused) {
-          audio.play().then(function () {
-            playBtn.textContent = "Pause";
-            setStatus("Playing");
-          }).catch(function () {
-            setStatus("Playback blocked — tap Play again");
+      function filterChapters() {
+        chapters = allChapters
+          .filter(function (c) {
+            return c.collection === collectionId;
+          })
+          .slice()
+          .sort(function (a, b) {
+            return (a.order || 0) - (b.order || 0);
           });
-        } else {
-          audio.pause();
-          playBtn.textContent = "Play";
-          if (current) savePos(current.id, audio.currentTime || 0);
-          setStatus("Paused at " + fmt(audio.currentTime || 0));
-        }
-      });
-    }
+      }
 
-    if (seek && audio) {
-      seek.addEventListener("pointerdown", function () {
-        seek._dragging = true;
-      });
-      seek.addEventListener("pointerup", function () {
-        seek._dragging = false;
-      });
-      seek.addEventListener("input", function () {
-        if (!current) return;
-        const v = Number(seek.value || 0);
-        audio.currentTime = v;
-        updateTime();
-        savePos(current.id, v);
-      });
-      audio.addEventListener("timeupdate", updateTime);
-      audio.addEventListener("ended", function () {
-        if (playBtn) playBtn.textContent = "Play";
-        if (current) savePos(current.id, 0);
-        setStatus("Ended");
-      });
-      audio.addEventListener("pause", function () {
-        if (current) savePos(current.id, audio.currentTime || 0);
-      });
-    }
-
-    renderTopics();
-
-    if (listenBtn) {
-      listenBtn.addEventListener("click", function () {
-        // stop any prior audio when opening
-        openPanel("listen");
-        setStatus("Select a topic · one audio source at a time · no autoplay");
-      });
-    }
-
-    if (speakBtn) {
-      speakBtn.addEventListener("click", function () {
+      function showIndex() {
+        if (indexView) indexView.hidden = false;
+        if (chapterView) chapterView.hidden = true;
         if (audio && !audio.paused) {
           audio.pause();
           if (playBtn) playBtn.textContent = "Play";
-          if (current) savePos(current.id, audio.currentTime || 0);
         }
+      }
+
+      function showChapter(i) {
+        if (!chapters.length) return;
+        idx = Math.max(0, Math.min(chapters.length - 1, i));
+        var ch = chapters[idx];
+        if (indexView) indexView.hidden = true;
+        if (chapterView) chapterView.hidden = false;
+        var k = $(cfg.kickerId);
+        var t = $(cfg.titleId);
+        var s = $(cfg.subId);
+        if (k) k.textContent = kickerPrefix + "Chapter " + chapterDisplayNum(ch);
+        if (t) t.textContent = ch.title || "";
+        if (s) s.textContent = ch.subtitle || "";
+        var prev = $(cfg.prevId);
+        var next = $(cfg.nextId);
+        if (prev) prev.disabled = idx <= 0;
+        if (next) next.disabled = idx >= chapters.length - 1;
+
+        if (audio) {
+          audio.pause();
+          audio.removeAttribute("src");
+          audio.load();
+        }
+        if (playBtn) {
+          playBtn.textContent = "Play";
+          playBtn.disabled = !ch.audio;
+        }
+        if (seek) {
+          seek.value = "0";
+          seek.max = "0";
+          seek.disabled = !ch.audio;
+        }
+        if (elapsed) elapsed.textContent = "0:00";
+        if (durationEl) durationEl.textContent = ch.duration_sec ? fmt(ch.duration_sec) : "—";
+        if (missing) missing.hidden = !!ch.audio;
+
+        if (ch.audio && audio) {
+          audio.src = ch.audio;
+          audio.load();
+          try {
+            var store = JSON.parse(localStorage.getItem(posKey) || "{}");
+            var pos = store[ch.id];
+            if (pos && pos > 0) {
+              audio.addEventListener(
+                "loadedmetadata",
+                function once() {
+                  audio.removeEventListener("loadedmetadata", once);
+                  if (pos < (audio.duration || 0) - 0.5) audio.currentTime = pos;
+                }
+              );
+            }
+          } catch (e) {}
+        }
+      }
+
+      function savePos() {
+        if (!audio || !chapters[idx]) return;
+        try {
+          var store = JSON.parse(localStorage.getItem(posKey) || "{}");
+          store[chapters[idx].id] = audio.currentTime || 0;
+          localStorage.setItem(posKey, JSON.stringify(store));
+        } catch (e) {}
+      }
+
+      function renderIndex() {
+        list = $(cfg.listId) || list;
+        if (!list) {
+          setStatus("Chapter list missing — hard refresh");
+          return;
+        }
+        filterChapters();
+        list.innerHTML = "";
+        chapters.forEach(function (ch, i) {
+          var btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "mu-ch-btn" + (ch.audio ? " is-available" : " is-unavailable");
+          btn.setAttribute("role", "listitem");
+          btn.dataset.chapterId = ch.id || "";
+          btn.innerHTML =
+            '<span class="mu-ch-num">' +
+            chapterDisplayNum(ch) +
+            '</span><span class="mu-ch-text"><strong>' +
+            (ch.title || "") +
+            "</strong><span>" +
+            (ch.subtitle || "") +
+            (ch.audio && ch.duration_sec ? " · " + fmt(ch.duration_sec) : "") +
+            '</span></span><span class="mu-ch-flag">' +
+            (ch.audio ? "Listen" : "Soon") +
+            "</span>";
+          btn.addEventListener("click", function () {
+            showChapter(i);
+          });
+          list.appendChild(btn);
+        });
+        var nReady = chapters.filter(function (c) {
+          return c.audio;
+        }).length;
+        if (lead) {
+          lead.textContent =
+            chapters.length +
+            " chapters · " +
+            (cfg.leadLabel || "") +
+            " · missing audio marked Soon";
+        }
+        setStatus(nReady + " of " + chapters.length + " chapters have audio · no autoplay");
+      }
+
+      if (playBtn && audio) {
+        playBtn.addEventListener("click", function () {
+          if (!chapters[idx] || !chapters[idx].audio) return;
+          // pause the other lane's audio
+          pauseAllLaneAudio();
+          if (audio.paused) {
+            audio.play()
+              .then(function () {
+                playBtn.textContent = "Pause";
+              })
+              .catch(function () {
+                setStatus("Playback blocked — tap Play again");
+              });
+          } else {
+            audio.pause();
+            playBtn.textContent = "Play";
+            savePos();
+          }
+        });
+        audio.addEventListener("timeupdate", function () {
+          if (elapsed) elapsed.textContent = fmt(audio.currentTime || 0);
+          if (seek && isFinite(audio.duration)) {
+            seek.max = String(audio.duration);
+            seek.value = String(audio.currentTime || 0);
+          }
+        });
+        audio.addEventListener("loadedmetadata", function () {
+          if (durationEl) durationEl.textContent = fmt(audio.duration || 0);
+          if (seek) seek.max = String(audio.duration || 0);
+        });
+        audio.addEventListener("ended", function () {
+          if (playBtn) playBtn.textContent = "Play";
+          savePos();
+        });
+        audio.addEventListener("pause", savePos);
+      }
+      if (seek && audio) {
+        seek.addEventListener("input", function () {
+          var v = parseFloat(seek.value || "0");
+          if (isFinite(v)) audio.currentTime = v;
+        });
+      }
+      $(cfg.backId) && $(cfg.backId).addEventListener("click", showIndex);
+      $(cfg.prevId) &&
+        $(cfg.prevId).addEventListener("click", function () {
+          if (idx > 0) showChapter(idx - 1);
+        });
+      $(cfg.nextId) &&
+        $(cfg.nextId).addEventListener("click", function () {
+          if (idx < chapters.length - 1) showChapter(idx + 1);
+        });
+      (cfg.discussIds || []).forEach(function (id) {
+        var b = $(id);
+        if (b) b.addEventListener("click", openDiscussFromStudy);
+      });
+
+      return {
+        renderIndex: renderIndex,
+        showIndex: showIndex,
+        showChapter: showChapter,
+        pause: function () {
+          if (audio && !audio.paused) {
+            audio.pause();
+            if (playBtn) playBtn.textContent = "Play";
+          }
+        },
+      };
+    }
+
+    var studyLane = createChapterLane({
+      collectionId: "unity-story",
+      listId: "muChapterList",
+      audioId: "unityAudio",
+      playId: "audioPlayBtn",
+      seekId: "audioSeek",
+      elapsedId: "audioElapsed",
+      durationId: "audioDuration",
+      statusId: "audioStatus",
+      indexId: "muIndex",
+      chapterId: "muChapter",
+      missingId: "muMissing",
+      leadId: "muLead",
+      kickerId: "muChKicker",
+      titleId: "muChTitle",
+      subId: "muChSub",
+      prevId: "muPrev",
+      nextId: "muNext",
+      backId: "muBackIndex",
+      posKey: "cte.unity.story.pos.v1",
+      kickerPrefix: "Unity Story · ",
+      leadLabel: "Unity Energy Story",
+      discussIds: ["muDiscussClerkBtn", "muDiscussClerkBtnChapter"],
+    });
+
+    var cognitionLane = createChapterLane({
+      collectionId: "understanding-cognition",
+      listId: "muCogChapterList",
+      audioId: "muCogAudio",
+      playId: "muCogPlayBtn",
+      seekId: "muCogSeek",
+      elapsedId: "muCogElapsed",
+      durationId: "muCogDuration",
+      statusId: "muCogStatus",
+      indexId: "muCogIndex",
+      chapterId: "muCogChapter",
+      missingId: "muCogMissing",
+      leadId: "muCogLead",
+      kickerId: "muCogChKicker",
+      titleId: "muCogChTitle",
+      subId: "muCogChSub",
+      prevId: "muCogPrev",
+      nextId: "muCogNext",
+      backId: "muCogBackIndex",
+      posKey: "cte.unity.cognition.pos.v1",
+      kickerPrefix: "Understanding Cognition · ",
+      leadLabel: "Understanding Cognition",
+      discussIds: ["muCogDiscussClerkBtn", "muCogDiscussClerkBtnChapter"],
+    });
+
+    fetch("/unity-traveler-card-v1/data/catalog/unity_audio_catalog.v1.json", { cache: "no-store" })
+      .then(function (r) {
+        return r.ok ? r.json() : null;
+      })
+      .then(function (data) {
+        if (data && Array.isArray(data.chapters) && data.chapters.length) {
+          allChapters = data.chapters.map(function (ch) {
+            var c = Object.assign({}, ch);
+            if (!c.collection) {
+              c.collection = String(c.id || "").indexOf("uc") === 0 ? "understanding-cognition" : "unity-story";
+            }
+            // Cognition panel uses local order 1..3
+            if (c.collection === "understanding-cognition" && c.local_order != null) {
+              c.order = c.local_order;
+            } else if (c.collection === "understanding-cognition" && c.order >= 10) {
+              c.order = c.order - 9;
+              c.local_order = c.order;
+            }
+            return c;
+          });
+        } else if (data && Array.isArray(data.topics)) {
+          allChapters = data.topics.map(function (t, i) {
+            var coll = t.id && String(t.id).indexOf("uc") === 0 ? "understanding-cognition" : "unity-story";
+            return {
+              id: t.id,
+              order: t.order || i + 1,
+              title: t.title,
+              subtitle: "",
+              audio: t.available === false ? null : t.src,
+              duration_sec: t.duration_sec,
+              collection: coll,
+            };
+          });
+        }
+        if (!allChapters.length) allChapters = FALLBACK_CHAPTERS.slice();
+        studyLane.renderIndex();
+        studyLane.showIndex();
+        cognitionLane.renderIndex();
+        cognitionLane.showIndex();
+      })
+      .catch(function () {
+        allChapters = FALLBACK_CHAPTERS.slice();
+        studyLane.renderIndex();
+        studyLane.showIndex();
+        cognitionLane.renderIndex();
+        cognitionLane.showIndex();
+      });
+
+    // Home drawers
+    var panel = $("panel-listen");
+    var home = $("muHome");
+    var studyHost = $("muStudyHost");
+    var cognitionHost = $("muCognitionHost");
+    var examplesHost = $("muExamplesHost");
+    var opportunitiesHost = $("muOpportunitiesHost");
+    var investorHost = $("muInvestorHost");
+    var studyBtn = $("muStudyBtn");
+    var cognitionBtn = $("muCognitionBtn");
+    var examplesBtn = $("muExamplesBtn");
+    var opportunitiesBtn = $("muOpportunitiesBtn");
+    var investorBtn = $("muInvestorBtn");
+    var studyClose = $("muStudyClose");
+    var cognitionClose = $("muCognitionClose");
+    var examplesClose = $("muExamplesClose");
+    var opportunitiesClose = $("muOpportunitiesClose");
+    var investorClose = $("muInvestorClose");
+
+    function closeDrawers() {
+      pauseAllLaneAudio();
+      if (studyHost) studyHost.hidden = true;
+      if (cognitionHost) cognitionHost.hidden = true;
+      if (examplesHost) examplesHost.hidden = true;
+      if (opportunitiesHost) opportunitiesHost.hidden = true;
+      if (investorHost) investorHost.hidden = true;
+      if (home) home.hidden = false;
+      if (panel) {
+        panel.classList.remove("is-study-open");
+        panel.classList.remove("is-cognition-open");
+        panel.classList.remove("is-examples-open");
+        panel.classList.remove("is-opportunities-open");
+        panel.classList.remove("is-investor-open");
+      }
+      [studyBtn, cognitionBtn, examplesBtn, opportunitiesBtn, investorBtn].forEach(function (b) {
+        if (!b) return;
+        b.setAttribute("aria-expanded", "false");
+        b.classList.remove("is-active");
+      });
+      studyLane.showIndex();
+      cognitionLane.showIndex();
+    }
+
+    function openNamedDrawer(which) {
+      closeDrawers();
+      if (home) home.hidden = true;
+      if (which === "study") {
+        openStudy();
+        return;
+      }
+      if (which === "cognition") {
+        openCognition();
+        return;
+      }
+      if (which === "examples") {
+        openExamples();
+        return;
+      }
+      var host = which === "opportunities" ? opportunitiesHost : investorHost;
+      var btn = which === "opportunities" ? opportunitiesBtn : investorBtn;
+      var cls = which === "opportunities" ? "is-opportunities-open" : "is-investor-open";
+      if (host) host.hidden = false;
+      if (panel) panel.classList.add(cls);
+      if (btn) {
+        btn.setAttribute("aria-expanded", "true");
+        btn.classList.add("is-active");
+      }
+    }
+
+    function openStudy() {
+      pauseAllLaneAudio();
+      if (cognitionHost) cognitionHost.hidden = true;
+      if (examplesHost) examplesHost.hidden = true;
+      if (opportunitiesHost) opportunitiesHost.hidden = true;
+      if (investorHost) investorHost.hidden = true;
+      [cognitionBtn, examplesBtn, opportunitiesBtn, investorBtn].forEach(function (b) {
+        if (!b) return;
+        b.setAttribute("aria-expanded", "false");
+        b.classList.remove("is-active");
+      });
+      if (home) home.hidden = true;
+      if (studyHost) studyHost.hidden = false;
+      if (panel) {
+        panel.classList.add("is-study-open");
+        panel.classList.remove("is-cognition-open");
+        panel.classList.remove("is-examples-open");
+        panel.classList.remove("is-opportunities-open");
+        panel.classList.remove("is-investor-open");
+      }
+      if (studyBtn) {
+        studyBtn.setAttribute("aria-expanded", "true");
+        studyBtn.classList.add("is-active");
+      }
+      studyLane.renderIndex();
+      studyLane.showIndex();
+    }
+
+    function openCognition() {
+      pauseAllLaneAudio();
+      if (studyHost) studyHost.hidden = true;
+      if (examplesHost) examplesHost.hidden = true;
+      if (opportunitiesHost) opportunitiesHost.hidden = true;
+      if (investorHost) investorHost.hidden = true;
+      [studyBtn, examplesBtn, opportunitiesBtn, investorBtn].forEach(function (b) {
+        if (!b) return;
+        b.setAttribute("aria-expanded", "false");
+        b.classList.remove("is-active");
+      });
+      if (home) home.hidden = true;
+      if (cognitionHost) cognitionHost.hidden = false;
+      if (panel) {
+        panel.classList.add("is-cognition-open");
+        panel.classList.remove("is-study-open");
+        panel.classList.remove("is-examples-open");
+        panel.classList.remove("is-opportunities-open");
+        panel.classList.remove("is-investor-open");
+      }
+      if (cognitionBtn) {
+        cognitionBtn.setAttribute("aria-expanded", "true");
+        cognitionBtn.classList.add("is-active");
+      }
+      cognitionLane.renderIndex();
+      cognitionLane.showIndex();
+    }
+
+    function openExamples() {
+      pauseAllLaneAudio();
+      if (studyHost) studyHost.hidden = true;
+      if (cognitionHost) cognitionHost.hidden = true;
+      if (opportunitiesHost) opportunitiesHost.hidden = true;
+      if (investorHost) investorHost.hidden = true;
+      [studyBtn, cognitionBtn, opportunitiesBtn, investorBtn].forEach(function (b) {
+        if (!b) return;
+        b.setAttribute("aria-expanded", "false");
+        b.classList.remove("is-active");
+      });
+      if (home) home.hidden = true;
+      if (examplesHost) examplesHost.hidden = false;
+      if (panel) {
+        panel.classList.add("is-examples-open");
+        panel.classList.remove("is-study-open");
+        panel.classList.remove("is-cognition-open");
+        panel.classList.remove("is-opportunities-open");
+        panel.classList.remove("is-investor-open");
+      }
+      if (examplesBtn) {
+        examplesBtn.setAttribute("aria-expanded", "true");
+        examplesBtn.classList.add("is-active");
+      }
+    }
+
+    if (studyBtn)
+      studyBtn.addEventListener("click", function () {
+        if (studyHost && !studyHost.hidden) closeDrawers();
+        else openStudy();
+      });
+    if (cognitionBtn)
+      cognitionBtn.addEventListener("click", function () {
+        if (cognitionHost && !cognitionHost.hidden) closeDrawers();
+        else openCognition();
+      });
+    if (examplesBtn)
+      examplesBtn.addEventListener("click", function () {
+        if (examplesHost && !examplesHost.hidden) closeDrawers();
+        else openExamples();
+      });
+    if (studyClose) studyClose.addEventListener("click", closeDrawers);
+    if (cognitionClose) cognitionClose.addEventListener("click", closeDrawers);
+    if (examplesClose) examplesClose.addEventListener("click", closeDrawers);
+    if (opportunitiesClose) opportunitiesClose.addEventListener("click", closeDrawers);
+    if (investorClose) investorClose.addEventListener("click", closeDrawers);
+    if (opportunitiesBtn)
+      opportunitiesBtn.addEventListener("click", function () {
+        if (opportunitiesHost && !opportunitiesHost.hidden) closeDrawers();
+        else openNamedDrawer("opportunities");
+      });
+    if (investorBtn)
+      investorBtn.addEventListener("click", function () {
+        if (investorHost && !investorHost.hidden) closeDrawers();
+        else openNamedDrawer("investor");
+      });
+
+    closeDrawers();
+
+    // Review Examples gallery + viewer
+    (function bootExamplesGallery() {
+      var list = $("muExamplesList");
+      var status = $("muExamplesStatus");
+      var viewer = $("muExViewer");
+      var stage = $("muExViewerStage");
+      var titleEl = $("muExViewerTitle");
+      var noteEl = $("muExViewerNote");
+      var closeBtn = $("muExViewerClose");
+      var toggleWrap = $("muExToggle");
+      var toggleA = $("muExToggleA");
+      var toggleB = $("muExToggleB");
+      var items = [];
+      var active = null;
+      var toggleSide = "a";
+
+      var FALLBACK = [
+        {id:"energy-field-behavior-1500",title:"1,500 kVA Energy Field Behavior",kind:"gif",src:"/unity-traveler-card-v1/public/assets/examples/12moComposite_1500kva_HAD_ScrantonRVAF_221214r1.gif",thumb:"/unity-traveler-card-v1/public/assets/examples/12moComposite_1500kva_HAD_ScrantonRVAF_221214r1.gif",note:"12-month composite · verified 1,500 kVA source evidence"},
+        {id:"five-unit-showcase",title:"5-unit Showcase",kind:"video",src:"/unity-traveler-card-v1/public/assets/examples/5UnitShowcase_iPhone.mp4",thumb:"/unity-traveler-card-v1/public/assets/examples/2500tuned995.png",note:"iPhone-ready showcase video"},
+        {id:"mpts-energy-field-tuner",title:"MPTS Energy Field Tuner",kind:"image",src:"/unity-traveler-card-v1/public/assets/examples/H240isoView.png",thumb:"/unity-traveler-card-v1/public/assets/examples/H240isoView.png",note:"Isometric MPTS energy field view"},
+        {id:"tuned-untuned-fields",title:"Tuned and Untuned Energy Fields",kind:"toggle",src_a:"/unity-traveler-card-v1/public/assets/examples/2500untuned739.png",src_b:"/unity-traveler-card-v1/public/assets/examples/2500tuned995.png",label_a:"UnTuned Energy",label_b:"Tuned Energy",thumb:"/unity-traveler-card-v1/public/assets/examples/2500untuned739.png",note:"Toggle between untuned and tuned field displays"}
+      ];
+
+      function setExStatus(m) { if (status) status.textContent = m || ""; }
+
+      function stopStageMedia() {
+        if (!stage) return;
+        stage.querySelectorAll("video").forEach(function (v) {
+          try { v.pause(); } catch (e) {}
+        });
+      }
+
+      function closeViewer() {
+        stopStageMedia();
+        active = null;
+        applyLandscapeStage(false);
+        tryUnlockOrientation();
+        if (viewer) viewer.hidden = true;
+        if (list) list.hidden = false;
+        if (toggleWrap) toggleWrap.hidden = true;
+        if (stage) stage.innerHTML = "";
+        if (examplesHost) examplesHost.classList.remove("is-viewer-open");
+        if (panel) panel.classList.remove("is-ex-viewer-full");
+      }
+
+      /* No forced landscape/CSS rotate — phone orientation owns the view */
+      function isLandscapeStudy() { return false; }
+      function fitLandscapeMedia() {}
+      function applyLandscapeStage() {
+        if (!stage) return;
+        stage.classList.remove("is-landscape-forced");
+        if (viewer) viewer.classList.remove("is-landscape-study");
+        if (examplesHost) examplesHost.classList.remove("is-landscape-study");
+        if (panel) panel.classList.remove("is-landscape-study");
+      }
+      function tryLockLandscape() {}
+      function tryUnlockOrientation() {}
+
+      function paintToggle() {
+        if (!active || active.kind !== "toggle" || !stage) return;
+        var src = toggleSide === "b" ? active.src_b : active.src_a;
+        var lab = toggleSide === "b" ? (active.label_b || "Tuned") : (active.label_a || "UnTuned");
+        applyLandscapeStage();
+        stage.innerHTML =
+          '<div class="mu-ex-land-wrap"><img class="mu-ex-media" src="' + src + '" alt="' + lab + '" /></div>';
+        if (toggleA) toggleA.classList.toggle("is-on", toggleSide === "a");
+        if (toggleB) toggleB.classList.toggle("is-on", toggleSide === "b");
+        if (noteEl) noteEl.textContent = lab + (active.note ? " · " + active.note : "");
+      }
+
+      function openViewer(item) {
+        if (!item || !viewer || !stage) return;
+        stopStageMedia();
+        active = item;
+        toggleSide = "a";
+        if (list) list.hidden = true;
+        viewer.hidden = false;
+        if (examplesHost) examplesHost.classList.add("is-viewer-open");
+        if (panel) panel.classList.add("is-ex-viewer-full");
+        if (titleEl) titleEl.textContent = item.title || "Example";
+        if (toggleWrap) toggleWrap.hidden = item.kind !== "toggle";
+        if (toggleA && item.label_a) toggleA.textContent = item.label_a;
+        if (toggleB && item.label_b) toggleB.textContent = item.label_b;
+
+        applyLandscapeStage();
+
+        if (item.kind === "video") {
+          stage.innerHTML =
+            '<video class="mu-ex-media" controls playsinline webkit-playsinline preload="metadata" src="' +
+            item.src +
+            '"></video>';
+          if (noteEl) noteEl.textContent = item.note || "Video example";
+        } else if (item.kind === "toggle") {
+          paintToggle();
+        } else {
+          stage.innerHTML =
+            '<div class="mu-ex-land-wrap"><img class="mu-ex-media" src="' +
+            (item.src || item.thumb) +
+            '" alt="' +
+            (item.title || "") +
+            '" /></div>';
+          if (noteEl) noteEl.textContent = item.note || "";
+        }
+      }
+
+      function renderThumbs() {
+        if (!list) return;
+        list.innerHTML = "";
+        items.forEach(function (item) {
+          var btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "mu-thumb-card";
+          btn.setAttribute("role", "listitem");
+          var thumb = item.thumb || item.src || item.src_a || "";
+          var kind = item.kind || "image";
+          btn.innerHTML =
+            '<span class="mu-thumb-frame">' +
+            (kind === "video"
+              ? '<span class="mu-thumb-play" aria-hidden="true">▶</span>'
+              : "") +
+            '<img src="' +
+            thumb +
+            '" alt="" loading="lazy" />' +
+            "</span>" +
+            '<span class="mu-thumb-copy"><strong>' +
+            (item.title || "Example") +
+            "</strong><em>" +
+            (item.note || kind) +
+            "</em></span>";
+          btn.addEventListener("click", function () {
+            openViewer(item);
+          });
+          list.appendChild(btn);
+        });
+        setExStatus(items.length + " studies · tap to open · Exit to return");
+      }
+
+      if (closeBtn) closeBtn.addEventListener("click", closeViewer);
+      if (toggleA) toggleA.addEventListener("click", function () {
+        toggleSide = "a";
+        paintToggle();
+      });
+      if (toggleB) toggleB.addEventListener("click", function () {
+        toggleSide = "b";
+        paintToggle();
+      });
+
+      var _openExamples = openExamples;
+      openExamples = function () {
+        closeViewer();
+        _openExamples();
+      };
+      var _closeDrawers = closeDrawers;
+      closeDrawers = function () {
+        closeViewer();
+        _closeDrawers();
+      };
+      window.__meetUnity = window.__meetUnity || {};
+      window.__meetUnity.closeDrawers = closeDrawers;
+      window.__meetUnity.openExamples = openExamples;
+
+      fetch("/unity-traveler-card-v1/data/catalog/unity_examples_catalog.v1.json", { cache: "no-store" })
+        .then(function (r) { return r.ok ? r.json() : null; })
+        .then(function (data) {
+          if (data && Array.isArray(data.items) && data.items.length) items = data.items;
+          else items = FALLBACK.slice();
+          renderThumbs();
+        })
+        .catch(function () {
+          items = FALLBACK.slice();
+          renderThumbs();
+          setExStatus("Offline example list · " + items.length + " studies");
+        });
+    })();
+
+    window.__meetUnity = {
+      showIndex: studyLane.showIndex,
+      showChapter: studyLane.showChapter,
+      closeDrawers: closeDrawers,
+      openStudy: openStudy,
+      openCognition: openCognition,
+      openExamples: openExamples,
+    };
+
+  }
+
+  function bootPhase2() {
+    var listenBtn = $("listenUnityBtn");
+    var speakBtn = $("speakClerkBtn");
+    if (listenBtn) {
+      listenBtn.addEventListener("click", function () {
+        openPanel("listen");
+      });
+    }
+    if (speakBtn) {
+      speakBtn.addEventListener("click", function () {
         openPanel("speak");
       });
     }
-
     document.querySelectorAll("[data-close-panel]").forEach(function (btn) {
-      btn.addEventListener("click", function () {
-        if (audio && !audio.paused) {
-          audio.pause();
-          if (playBtn) playBtn.textContent = "Play";
-          if (current) savePos(current.id, audio.currentTime || 0);
-        }
-        closePanels();
-      });
+      btn.addEventListener("click", closePanels);
     });
-
-    // Speak shell — non-live only
-    const micBtn = $("clerkMicBtn");
-    const clerkState = $("clerkState");
-    if (micBtn) {
-      micBtn.addEventListener("click", function () {
-        if (clerkState) {
-          clerkState.textContent =
-            "Live voice not activated on tCard (P2-G0). Public Clerk requires isolated transport + Founder approval. Shell only — no microphone session started.";
-        }
-      });
-    }
+    bootMeetUnity();
   }
 
   if (document.readyState === "loading") {

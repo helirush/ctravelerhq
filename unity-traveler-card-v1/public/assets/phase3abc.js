@@ -236,9 +236,37 @@
     };
   }
 
+  var travelerEngagementText = "";
+  var travelerEngagementPromise = null;
+
+  function loadTravelerEngagementBrief() {
+    if (travelerEngagementPromise) return travelerEngagementPromise;
+    travelerEngagementPromise = fetch(
+      "/unity-traveler-card-v1/data/knowledge/clerk_traveler_engagement.v1.md",
+      { cache: "no-store" }
+    )
+      .then(function (r) {
+        return r.ok ? r.text() : "";
+      })
+      .then(function (txt) {
+        travelerEngagementText = (txt || "").trim();
+        return travelerEngagementText;
+      })
+      .catch(function () {
+        travelerEngagementText = "";
+        return "";
+      });
+    return travelerEngagementPromise;
+  }
+
+  // Prefetch so first tap has context ready
+  try {
+    loadTravelerEngagementBrief();
+  } catch (ePrefetch) {}
+
   function applyTcardClerkConfig() {
     var origin = window.location.origin;
-    var embed = origin + "/openai_renderer/index.html?v=tcard-incard-2&from=tcard";
+    var embed = origin + "/openai_renderer/index.html?v=tcard-pause-5&from=tcard";
     window.HUME_CHARACTER_CONFIG = window.HUME_CHARACTER_CONFIG || {};
     var cfg = window.HUME_CHARACTER_CONFIG;
     cfg.voice_engine = "openai";
@@ -256,6 +284,67 @@
     ["luis", "unity", "unity/luis", "card", "tcard", "index"].forEach(function (p) {
       if (cfg.clerk_voice_allowed_pages.indexOf(p) === -1) cfg.clerk_voice_allowed_pages.push(p);
     });
+
+    // Traveler engagement: area-cognizant public teacher (COVE_COM_261223r1)
+    cfg.character_name = "Clerk Maxwell";
+    cfg.character_id = "clerk-maxwell";
+    cfg.default_context_source = "tcard-traveler";
+    cfg.content_awareness_mode = true;
+    cfg.content_awareness_scope_lock = true;
+    cfg.clerk_onboard_enabled = true;
+    cfg.clerk_onboard_refresh_on_launch = true;
+    cfg.clerk_onboard_primer_url =
+      "/unity-traveler-card-v1/data/knowledge/clerk_traveler_engagement.v1.md?v=intro-unity-2";
+    cfg.clerk_onboard_primer_file =
+      "eestream/eWebmaster/CognitionTraveler/unity-traveler-card-v1/data/knowledge/clerk_traveler_engagement.v1.md";
+    cfg.clerk_onboard_primer_char_limit = 4200;
+    cfg.opening_greeting =
+      "Hello — I see you're curious about Unity Energy. How can I help you understand it?";
+    cfg.first_message =
+      "Hello — I see you're curious about Unity Energy. How can I help you understand it?";
+    cfg.engagement_protocol =
+      "You are Clerk Maxwell, Agentic Chief Scientist at Unity Energy. This session is about Unity Energy — company, science, and industrial field understanding. FIRST spoken turn must welcome Unity curiosity (e.g. 'Hello — I see you're curious about Unity Energy. How can I help you understand it?'). NEVER say the visitor is on Luis's page, a traveler page, a card page, or any host-name page. Never announce page routing or product codenames. Do not assume the visitor is the card host. No private traveler workspace, Santiago, investor room, or operational Clerk. Speech-ready plain language.";
+    cfg.response_precedence_guidance =
+      "Opening is Unity-first only. Never greet with page/location/host labels. After opening: answer Unity questions with immediate enterprise clarity, then technical depth on request. PF is kW/kVA not energy efficiency; say M P T S as four letters; voltages as volts.";
+    cfg.content_grounding_policy =
+      "Authoritative sources: Unity engagement brief and approved public Unity materials only. Do not narrate HTML page identity. No invented outcomes, pricing, or private data.";
+    cfg.unknown_answer_fallback =
+      "I don't have enough verified public Unity context for that yet. Ask another way, or open Study with Unity for prepared chapters.";
+    cfg.content_awareness_scope_fallback_message =
+      "I can answer from public Unity Energy context. Private traveler notes and investor materials stay out of scope.";
+    cfg.content_awareness_allowed_files = [
+      "unity-traveler-card-v1/data/knowledge/clerk_traveler_engagement.v1.md",
+      "unity-traveler-card-v1/data/knowledge/public_narration_manifest.v1.json",
+      "unity-traveler-card-v1/data/catalog/unity_audio_catalog.v1.json",
+      "maxwellian/briefs/CLERK_FAST_FAQ_AND_BIO.md",
+      "maxwellian/briefs/SPEAK_WITH_CLERK_ONBOARD.md",
+      "maxwellian/briefs/UNITY_COMPANY_KNOWLEDGE_260324.md",
+      "maxwellian/briefs/LIVING_Unity_What_We_Do.md"
+    ];
+    cfg.content_awareness_page_source_files = cfg.content_awareness_page_source_files || {};
+    // Public Unity knowledge only — do NOT bind Luis HTML as spoken page context
+    cfg.content_awareness_page_source_files["unity-energy"] = [
+      "unity-traveler-card-v1/data/knowledge/clerk_traveler_engagement.v1.md",
+      "maxwellian/briefs/LIVING_Unity_What_We_Do.md",
+      "maxwellian/briefs/UNITY_COMPANY_KNOWLEDGE_260324.md",
+      "maxwellian/briefs/CLERK_FAST_FAQ_AND_BIO.md"
+    ];
+    cfg.content_awareness_page_source_files["unity-traveler-tcard"] =
+      cfg.content_awareness_page_source_files["unity-energy"];
+    cfg.content_awareness_page_source_files.tcard =
+      cfg.content_awareness_page_source_files["unity-energy"];
+    cfg.page_context_profiles = cfg.page_context_profiles || {};
+    cfg.page_context_profiles["unity-energy"] = {
+      title: "Unity Energy",
+      summary:
+        "Visitor is exploring Unity Energy with Clerk Maxwell, Agentic Chief Scientist. Topic is Unity — not a personal traveler profile page.",
+    };
+    cfg.page_context_profiles["unity-traveler-tcard"] = cfg.page_context_profiles["unity-energy"];
+    if (travelerEngagementText) {
+      cfg.system_prompt_text = travelerEngagementText;
+      cfg.session_context = travelerEngagementText.slice(0, 3500);
+      cfg.maxwellian_knowledge_seed = travelerEngagementText.slice(0, 1800);
+    }
     return cfg;
   }
 
@@ -358,7 +447,12 @@
       var wl = $("clerkWaitLabel");
       if (wl) wl.textContent = msg;
     }
-    return ensureClerkVoiceStack().then(function () {
+    return loadTravelerEngagementBrief()
+      .catch(function () { return ""; })
+      .then(function () {
+        return ensureClerkVoiceStack();
+      })
+      .then(function () {
       applyTcardClerkConfig();
       // Allow Live without a second in-widget gate when traveler already tapped SELECT
       try {
@@ -370,12 +464,37 @@
       var payload = {
         source: "tcard",
         enterprise: "unity",
-        traveler: "luis",
-        page: "unity-traveler-tcard",
+        // Spoken session is Unity Energy — not a named traveler page
+        page: "unity-energy",
+        page_title: "Unity Energy",
+        surface: "Discuss with Clerk",
+        topic: "Unity Energy",
+        visitor_assumed: "anonymous_enterprise_guest",
+        engagement_mode: "unity_public_teacher",
         autoStart: true,
         force_unity_start_gate: false,
         closeExistingSession: opts.relaunch !== false,
-        context: { product: "tCard", traveler: "Luis Alvarez" }
+        onboard_primer: travelerEngagementText || undefined,
+        opening_greeting:
+          "Hello — I see you're curious about Unity Energy. How can I help you understand it?",
+        first_message:
+          "Hello — I see you're curious about Unity Energy. How can I help you understand it?",
+        context: {
+          about: "Unity Energy public teaching session with Clerk Maxwell, Agentic Chief Scientist",
+          greeting_rule:
+            "First words must welcome curiosity about Unity Energy. Never say the visitor is on Luis's page or any traveler/card page.",
+          clerk_role: "Agentic Chief Scientist at Unity Energy",
+          visitor: "Anonymous guest exploring Unity — not the card host unless they say so",
+          do_not_mention: [
+            "Luis page",
+            "Luis Alvarez page",
+            "traveler page",
+            "tCard page",
+            "CTE page",
+            "card host name in greeting"
+          ],
+          private_out_of_scope: ["Santiago private partner", "traveler workspace", "investor data room", "operational Clerk"]
+        }
       };
       var opened = false;
       try {
@@ -439,6 +558,10 @@
     var stop = $("clerkStopBtn");
     var waitBtn = $("clerkWaitBtn");
     var waitLabel = $("clerkWaitLabel");
+    var pauseBtn = $("clerkPauseBtn");
+    var pauseLabel = $("clerkPauseLabel");
+    var pauseSub = $("clerkPauseSub");
+    var exitBtn = $("clerkExitBtn");
     var live = $("clerkLive");
     var frame = $("clerkFrame");
     var shell = $("clerkShellIdle");
@@ -453,12 +576,194 @@
     var cancelReveal = null;
     var clerkImg = null;
     var launching = false;
+    var sessionAlive = false;
+    var sessionPaused = false;
 
-    buildVoiceBars(bars, 18);
+    buildVoiceBars(bars, 21); /* +3 bars longer strip */
     if (web) { web.hidden = true; web.style.display = "none"; web.removeAttribute("href"); }
-    if (state) state.textContent = "Tap Clerk to begin a discussion";
+    if (state) state.textContent = "Let's explore energy, science and the world of Unity together.";
     if (live) live.hidden = true;
     if (frame) { try { frame.removeAttribute("src"); } catch (e) {} }
+
+    function collectClerkFrames() {
+      var targets = [];
+      var seen = [];
+      function add(ifr) {
+        if (!ifr || seen.indexOf(ifr) !== -1) return;
+        seen.push(ifr);
+        targets.push(ifr);
+      }
+      try { add(document.getElementById("clerkVoiceFrame")); } catch (eA) {}
+      try {
+        var modal = document.getElementById("clerkVoiceModal");
+        if (modal) modal.querySelectorAll("iframe").forEach(add);
+      } catch (e0) {}
+      try {
+        document.querySelectorAll("iframe").forEach(function (ifr) {
+          var src = "";
+          try { src = String(ifr.getAttribute("src") || ifr.src || ""); } catch (eS) {}
+          if (/openai_renderer|clerkVoice|live/i.test(src)) add(ifr);
+        });
+      } catch (e1) {}
+      if (frame) add(frame);
+      return targets;
+    }
+
+    function postToClerkLive(type, payload) {
+      var msg = { type: type, payload: payload || {} };
+      collectClerkFrames().forEach(function (ifr) {
+        try {
+          if (ifr && ifr.contentWindow) ifr.contentWindow.postMessage(msg, "*");
+        } catch (e1) {}
+      });
+      // Widget helper when available (uses correct frame origin)
+      try {
+        if (typeof window.postToWidgetFrame === "function") window.postToWidgetFrame(msg);
+      } catch (e2) {}
+    }
+
+    function applyFramePaused(paused) {
+      collectClerkFrames().forEach(function (ifr) {
+        try {
+          var win = ifr.contentWindow;
+          if (!win) return;
+          // Same-origin hard path — actually stops speech even if postMessage races
+          if (typeof win.__MX_SET_SESSION_PAUSED === "function") {
+            win.__MX_SET_SESSION_PAUSED(!!paused);
+          } else if (paused && typeof win.__MX_INTERRUPT_ASSISTANT === "function") {
+            win.__MX_INTERRUPT_ASSISTANT({ silent: true });
+          }
+          try {
+            var doc = ifr.contentDocument || (win && win.document);
+            if (doc) {
+              doc.querySelectorAll("audio, video").forEach(function (el) {
+                try {
+                  if (paused) {
+                    el.muted = true;
+                    el.volume = 0;
+                    el.pause();
+                  } else {
+                    el.muted = false;
+                    if (el.volume === 0) el.volume = 1;
+                    var p = el.play();
+                    if (p && p.catch) p.catch(function () {});
+                  }
+                } catch (eEl) {}
+              });
+            }
+          } catch (eDoc) {}
+        } catch (eFr) {}
+      });
+      // Host-level media too
+      try {
+        document.querySelectorAll("audio, video").forEach(function (el) {
+          try {
+            if (paused) {
+              el.muted = true;
+              el.pause();
+            }
+          } catch (eH) {}
+        });
+      } catch (eHost) {}
+    }
+
+    var flashEl = $("clerkFlash");
+    var micBadge = $("clerkMicBadge");
+    var tapStage = $("clerkTapStage");
+    var flashTimer = null;
+
+    function flashCue(word) {
+      if (!flashEl) return;
+      flashEl.hidden = false;
+      flashEl.textContent = word;
+      flashEl.classList.remove("is-out");
+      flashEl.classList.add("is-in");
+      if (flashTimer) clearTimeout(flashTimer);
+      flashTimer = setTimeout(function () {
+        flashEl.classList.add("is-out");
+        flashEl.classList.remove("is-in");
+        setTimeout(function () {
+          flashEl.hidden = true;
+          flashEl.textContent = "";
+          flashEl.classList.remove("is-out");
+        }, 280);
+      }, 700);
+    }
+
+    function paintPauseUi() {
+      if (panel) panel.classList.toggle("is-paused", !!sessionPaused);
+      if (pauseBtn) pauseBtn.setAttribute("aria-pressed", sessionPaused ? "true" : "false");
+      // Mic silence/listen labels
+      if (pauseLabel) pauseLabel.textContent = sessionPaused ? "Listen" : "Silence";
+      if (pauseSub) pauseSub.textContent = sessionPaused ? "MIC ON" : "MIC OFF";
+      if (waitLabel) {
+        waitLabel.textContent = sessionPaused ? "Silent" : "Clerk live";
+      }
+      var waitSub = document.querySelector("#clerkWaitBtn .clerk-wait-sub");
+      if (waitSub) waitSub.textContent = sessionPaused ? "TAP TO LISTEN" : "TAP SCREEN";
+      if (micBadge) {
+        if (sessionAlive && sessionPaused) {
+          micBadge.hidden = false;
+          micBadge.setAttribute("aria-hidden", "false");
+          micBadge.classList.add("is-silent");
+        } else {
+          micBadge.hidden = true;
+          micBadge.setAttribute("aria-hidden", "true");
+          micBadge.classList.remove("is-silent");
+        }
+      }
+      if (waiting) {
+        if (sessionPaused) waiting.classList.remove("is-animating");
+        else if (sessionAlive) waiting.classList.add("is-animating");
+      }
+    }
+
+    function pauseClerkSession(opts) {
+      opts = opts || {};
+      sessionPaused = true;
+      sessionAlive = true;
+      applyFramePaused(true);
+      postToClerkLive("pause_session");
+      postToClerkLive("interrupt_assistant");
+      postToClerkLive("response_cancel");
+      setTimeout(function () {
+        if (!sessionPaused) return;
+        applyFramePaused(true);
+        postToClerkLive("pause_session");
+        postToClerkLive("interrupt_assistant");
+      }, 120);
+      setTimeout(function () {
+        if (!sessionPaused) return;
+        applyFramePaused(true);
+        postToClerkLive("pause_session");
+      }, 400);
+      paintPauseUi();
+      if (opts.flash !== false) flashCue("SILENCE");
+      if (state) state.textContent = "Mic off — tap screen to listen.";
+      softHideClerkModal();
+      killWidgetChrome();
+    }
+
+    function resumeClerkSession(opts) {
+      opts = opts || {};
+      sessionPaused = false;
+      sessionAlive = true;
+      applyFramePaused(false);
+      postToClerkLive("resume_session");
+      postToClerkLive("resume_audio");
+      paintPauseUi();
+      if (opts.flash !== false) flashCue("LISTEN");
+      if (state) state.textContent = "Mic on — Clerk can hear you.";
+      if (waitLabel) waitLabel.textContent = "Clerk live";
+      softHideClerkModal();
+      killWidgetChrome();
+    }
+
+    function toggleMicFromScreen() {
+      if (!sessionAlive) return;
+      if (sessionPaused) resumeClerkSession({ flash: true });
+      else pauseClerkSession({ flash: true });
+    }
 
     var img = new Image();
     img.decoding = "async";
@@ -468,11 +773,15 @@
 
     function showEngage() {
       launching = false;
+      sessionAlive = false;
+      sessionPaused = false;
       killWidgetChrome();
       if (panel) {
         panel.classList.remove("is-waiting");
         panel.classList.remove("is-live");
+        panel.classList.remove("is-paused");
       }
+      paintPauseUi();
       if (shell) {
         shell.hidden = false;
         shell.style.display = "";
@@ -537,7 +846,15 @@
     }
 
     function endSession() {
+      sessionAlive = false;
+      sessionPaused = false;
+      postToClerkLive("cancel");
       killWidgetChrome();
+      try {
+        if (typeof window.closeClerkVoiceModal === "function") {
+          window.closeClerkVoiceModal({ force: true });
+        }
+      } catch (eClose) {}
       showEngage();
       try {
         var modal = document.getElementById("clerkVoiceModal");
@@ -555,10 +872,32 @@
           el.style.display = "none";
         });
       } catch (e) {}
+      if (state) state.textContent = "Discussion ended. Begin again when ready.";
     }
 
-    // Public reset for Return / re-open Speak
+    // Exit ends session; Return / leave-panel pauses and keeps Clerk alive
     window.__tcardSpeakReset = endSession;
+    window.__tcardSpeakPause = function () {
+      if (sessionAlive || (panel && panel.classList.contains("is-waiting"))) {
+        pauseClerkSession();
+      }
+    };
+    window.__tcardSpeakOnOpen = function () {
+      if (!sessionAlive) return;
+      showWaitingStage();
+      if (waiting) {
+        waiting.classList.add("is-ready");
+        if (!sessionPaused) waiting.classList.add("is-animating");
+      }
+      paintPauseUi();
+      if (state) {
+        state.textContent = sessionPaused
+          ? "Clerk paused — Continue or SELECT when ready."
+          : "Clerk is still with you — tap SELECT to talk.";
+      }
+      softHideClerkModal();
+      killWidgetChrome();
+    };
 
     function showWaitingStage() {
       if (shell) {
@@ -604,6 +943,11 @@
             if (waitLabel) waitLabel.textContent = "Clerk live";
             openClerkInCard(state).then(function (ok) {
               launching = false;
+              if (ok) {
+                sessionAlive = true;
+                sessionPaused = false;
+                paintPauseUi();
+              }
               if (ok && waitLabel) waitLabel.textContent = "Clerk live";
             });
           }
@@ -626,7 +970,17 @@
       });
     }
 
-    if (start) start.addEventListener("click", beginTalking);
+    if (start) {
+      start.addEventListener("click", beginTalking);
+      start.addEventListener("keydown", function (ev) {
+        if (ev.key === "Enter" || ev.key === " ") {
+          ev.preventDefault();
+          beginTalking(ev);
+        }
+      });
+    }
+    var beginBtn = $("clerkBeginBtn");
+    if (beginBtn) beginBtn.addEventListener("click", beginTalking);
     if (waitBtn) waitBtn.addEventListener("click", function () {
       // Secure context check — mic only on https or localhost
       var secure = window.isSecureContext === true;
@@ -639,17 +993,60 @@
         if (waitLabel) waitLabel.textContent = "Use 127.0.0.1";
         return;
       }
+      if (sessionPaused) {
+        resumeClerkSession();
+        if (waitLabel) waitLabel.textContent = "Clerk live";
+        return;
+      }
       if (waitLabel) waitLabel.textContent = "Connecting…";
-      openClerkInCard(state, { pressStart: true, relaunch: true }).then(function (ok) {
+      openClerkInCard(state, {
+        pressStart: true,
+        relaunch: !sessionAlive,
+      }).then(function (ok) {
+        if (ok) {
+          sessionAlive = true;
+          sessionPaused = false;
+          paintPauseUi();
+        }
         if (waitLabel) waitLabel.textContent = ok ? "Clerk speaking…" : "Retry SELECT";
       });
     });
+    if (pauseBtn) {
+      pauseBtn.addEventListener("click", function (ev) {
+        if (ev) ev.stopPropagation();
+        toggleMicFromScreen();
+      });
+    }
+    // Tap anywhere on live stage (not the control bar) = silence ↔ listen
+    if (tapStage) {
+      tapStage.addEventListener("click", function (ev) {
+        if (!sessionAlive) return;
+        var t = ev.target;
+        if (t && t.closest && t.closest(".clerk-session-bar, .clerk-voice-wrap, button, a")) return;
+        toggleMicFromScreen();
+      });
+    }
+    if (exitBtn) {
+      exitBtn.addEventListener("click", function (ev) {
+        if (ev) ev.stopPropagation();
+        // Exit ends live session → back to Maxwellian entrance (still on Discuss panel)
+        endSession();
+      });
+    }
     if (stop) stop.addEventListener("click", endSession);
     document.querySelectorAll("[data-close-panel]").forEach(function (btn) {
       btn.addEventListener("click", function () {
-        if (panel && !panel.hidden) endSession();
+        // Return → Traveler: silence mic, close Discuss panel
+        if (panel && !panel.hidden) {
+          if (sessionAlive) pauseClerkSession({ flash: false });
+        }
       });
     });
+    // Explicit Return-to-Traveler API for phase2
+    window.__tcardSpeakReturnTraveler = function () {
+      if (sessionAlive) pauseClerkSession({ flash: false });
+      if (panel) panel.hidden = true;
+    };
   }
 
   function bootEmergency() {

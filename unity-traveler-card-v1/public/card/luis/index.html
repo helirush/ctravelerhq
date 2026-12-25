@@ -3,96 +3,171 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-  <title>Luis Alvarez · Unity Traveler</title>
-  <meta name="description" content="tCard — Luis Alvarez, COO, Unity Energy. Let your enterprise travel with you." />
+  <title>Luis Alvarez · Unity Energy Traveler ID · CTE</title>
+  <meta name="description" content="Traveler ID — Luis Alvarez, COO, Unity Energy. Let your enterprise travel with you." />
   <meta name="theme-color" content="#1f6b4a" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <link rel="icon" href="/unity-traveler-card-v1/public/assets/brand/unity-icon-circle-192.png" />
   <link rel="apple-touch-icon" href="/unity-traveler-card-v1/public/assets/brand/unity-icon-circle-192.png" />
   <link rel="manifest" href="/unity-traveler-card-v1/public/manifest.webmanifest" />
-  <meta property="og:title" content="Luis Alvarez · Unity Traveler tCard" />
+  <meta property="og:title" content="Luis Alvarez · Unity Energy Traveler ID" />
   <meta property="og:description" content="Chief Operating Officer — Unity Energy. Let your enterprise travel with you." />
   <meta property="og:type" content="profile" />
-  <link rel="stylesheet" href="/unity-traveler-card-v1/public/assets/card.css?v=jcmflat-1797999684" />
+  <link rel="stylesheet" href="/unity-traveler-card-v1/public/assets/workspace.css?v=exit-dn10-1798197096" />
+  <link rel="stylesheet" href="/unity-traveler-card-v1/public/assets/card.css?v=santiago-up5-1798197438" />
 </head>
 <body data-tcard="luis">
-  <main class="stage" aria-label="Unity Traveler tCard">
+  <main class="stage" aria-label="Unity Energy Traveler ID — Cognition Traveler Environment">
     <div class="card" id="card" data-face="gateway">
-      <section class="face face-gateway face-front--cover" aria-label="Gateway" id="gatewayFace" data-layer="gateway">
-        <img class="cover-art" id="gatewayArt" alt="Unity Traveler gateway — Professor James Clerk Maxwell" />
+      <!-- Front entry: Unity Traveler Hero -->
+      <section class="face face-gateway face-front--cover face-gateway--hero" aria-label="Gateway" id="gatewayFace" data-layer="gateway">
+        <img
+          class="gw-hero-art"
+          id="gatewayArt"
+          src="/unity-traveler-card-v1/public/assets/brand/UnityTravelerHero-1798191147.png?v=hero-1798191147"
+          alt="Unity Energy Traveler"
+        />
         <span id="enterpriseLabel" hidden>UNITY ENERGY</span>
-        <span id="enterpriseName" hidden>Unity Traveler</span>
+        <span id="enterpriseName" hidden>Unity Energy</span>
         <span id="tagline" hidden>Let your enterprise travel with you.</span>
         <button type="button" class="cover-hit" id="enterBtn" aria-label="Touch to enter">
-          <span class="cover-hit-label">Touch to enter</span>
+          <span class="cover-hit-label cover-hit-label--on-hero">Touch to enter</span>
         </button>
-        <button type="button" class="cover-save" data-action="save-contact">Save Contact</button>
       </section>
 
       <section class="face face-traveler" aria-label="Traveler" id="travelerFace" data-layer="traveler">
-        <div class="traveler-top">
-          <div class="eyebrow traveler-brand-label">
-            <span class="traveler-brand-line1 tcard-header-label">Unity Energy</span>
-            <span class="traveler-brand-line2">Traveler ID Information</span>
-          </div>
+        <div class="traveler-top traveler-top--seal-only">
           <button type="button" class="seal-unity-btn" id="unitySealBtn" aria-label="Unity Energy seal">
-            <img class="seal-unity" id="unitySealImg" src="/unity-traveler-card-v1/public/assets/brand/seal-unity.png" alt="Unity Energy" />
+            <img class="seal-unity" id="unitySealImg" src="/unity-traveler-card-v1/public/assets/brand/UnityEnergyDkTxt-Mark-1798158459.png?v=seals-1798160704" alt="Unity Energy" />
           </button>
         </div>
 
-        <div class="portrait-block">
+                <div class="portrait-block">
           <div class="portrait-frame">
-            <div class="portrait-stage" id="portraitStage" aria-label="Traveler portrait. Press and hold 3–4s for Emergency Department.">
+            <div class="portrait-stage" id="portraitStage" aria-label="Traveler portrait">
               <canvas class="portrait-canvas" id="travelerPortrait" width="640" height="640"></canvas>
             </div>
             <button type="button" class="corner-seal corner-seal--left" id="cpSealBtn" aria-label="Cognition Partner">
-              <img src="/unity-traveler-card-v1/public/assets/brand/seal-cognition-partner.png?v=unitygreen5" alt="Cognition Partner" />
+              <img src="/unity-traveler-card-v1/public/assets/brand/TravelerCPbutton-1798163999.png?v=seals-m10-1798164133" alt="Cognition Partner" />
             </button>
-            <button type="button" class="corner-seal corner-seal--right" id="mxSealBtn" aria-label="Maxwellian AI">
-              <img src="/unity-traveler-card-v1/public/assets/brand/seal-maxwellian.png" alt="Maxwellian" />
+            <button type="button" class="corner-seal corner-seal--right" id="mxSealBtn" aria-label="Maxwellian System">
+              <img src="/unity-traveler-card-v1/public/assets/brand/Traveler3dMXbutton-1798166456.png?v=mx3d-1798166456" alt="Maxwellian System" />
             </button>
           </div>
-          <p class="hold-hint">Hold portrait for traveler tools</p>
         </div>
 
-        <div class="person-id">
+        <div class="person-id person-id--stack">
           <h2 class="person-name" id="personName">Luis Alvarez</h2>
-          <span class="person-id-sep" aria-hidden="true">·</span>
-          <p class="person-title" id="personTitle">Chief Operating Officer</p>
+          <p class="person-title person-title--ribbon" id="personTitle">Chief Operating Officer</p>
         </div>
-        <p class="agentic-partner" id="agenticPartnerLine">Agentic Partner Santiago</p>
+        <p class="agentic-partner" id="agenticPartnerLine">Agentic Partner: Santiago</p>
         <span class="badge" id="verifyBadge" hidden></span>
 
-        <div class="traveler-scroll">
-          <ul class="contact-list" id="contactList"></ul>
-          <div class="p2-actions" aria-label="tCard Phase 2 actions">
-            <button type="button" class="p2-action" id="listenUnityBtn">Meet with Unity</button>
-            <button type="button" class="p2-action" id="speakClerkBtn">Discuss with Clerk</button>
+        <!-- contacts list host kept off-face for JS + Traveler Space hub sync -->
+        <ul class="contact-list contact-list--icons" id="contactList" hidden></ul>
+
+        <div class="traveler-actions-dock" id="travelerActionsDock">
+        <div class="traveler-details-host" id="travelerDetailsHost">
+          <button type="button" class="cta-pill traveler-details-btn traveler-action-btn--details" id="travelerDetailsBtn" aria-expanded="false" aria-controls="travelerDetailsPanel">
+            <span class="cta-pill-end-ico" aria-hidden="true">
+              <img class="cta-pill-end-img" src="/unity-traveler-card-v1/public/assets/icons/TravelerDetails-icon-1798183377.png?v=td-1798183377" alt="" width="40" height="40" decoding="async" />
+            </span>
+            <span class="cta-pill-rule" aria-hidden="true"></span>
+            <span class="cta-pill-label">Traveler Details</span>
+          </button>
+          <div class="traveler-details-panel" id="travelerDetailsPanel" hidden>
+            <div class="traveler-details-sheet traveler-details-sheet--hub">
+              <div class="traveler-details-head">
+                <div class="traveler-details-kicker">Traveler Workspace</div>
+                </div>
+              <p class="traveler-details-sub" id="travelerDetailsSub">With Agentic Partner Exchange Channel</p>
+
+              <section class="td-hub-section td-hub-contacts" aria-label="Traveler contacts">
+                <h3 class="td-hub-label">Contacts</h3>
+                <ul class="contact-list contact-list--icons contact-list--details" id="contactListHub"></ul>
+              </section>
+
+              <section class="td-hub-section td-hub-qr" aria-label="Share QR">
+                <h3 class="td-hub-label">Visitor scan</h3>
+                <p class="td-hub-hint">Let a visitor scan this QR from your phone to open the Unity Traveler card.</p>
+                <div class="td-hub-qr-stage">
+                  <div id="cardQrCode" class="qr-box td-hub-qr-box" aria-label="Scan QR code for this tCard"></div>
+                </div>
+                <p class="td-hub-qr-caption">Scan to open this tCard</p>
+                <p class="td-hub-url meta" id="cardShareUrl"></p>
+                <p class="td-hub-warn meta" id="qrUrlWarn" hidden></p>
+              </section>
+
+              <section class="td-hub-section td-hub-actions" aria-label="Share actions">
+                <h3 class="td-hub-label">Send</h3>
+                <p class="td-hub-hint">Send a contact, the full Traveler card link, or both.</p>
+                <div class="td-hub-action-row">
+                  <button type="button" class="cta-pill td-hub-btn" data-action="save-contact" id="tdSendContactBtn">
+                    <span class="cta-pill-label">Send Contact</span>
+                  </button>
+                  <button type="button" class="cta-pill td-hub-btn" id="tdSendTcardBtn">
+                    <span class="cta-pill-label">Send tCard</span>
+                  </button>
+                </div>
+                <div class="td-hub-action-row">
+                  <button type="button" class="cta-pill td-hub-btn td-hub-btn--primary" id="tdSendBothBtn">
+                    <span class="cta-pill-label">Contact + tCard</span>
+                  </button>
+                  <button type="button" class="cta-pill td-hub-btn" id="tdExchangeSaveBtn">
+                    <span class="cta-pill-label">Exchange &amp; Save</span>
+                  </button>
+                </div>
+                <button type="button" class="cta-pill td-hub-btn td-hub-btn--ghost" id="tdCopyLinkBtn">
+                  <span class="cta-pill-label">Copy Traveler link</span>
+                </button>
+              </section>
+</div>
           </div>
-          <p class="eyebrow" style="margin:0.1rem 0 0;text-align:center">Explore my world</p>
-          <div class="destinations" id="destinations"></div>
         </div>
 
-        <div class="cta">
-          <button type="button" class="secondary" data-action="save-contact">Save Contact</button>
-          <button type="button" class="secondary" id="qrDataBtn">QR data</button>
-          <button type="button" class="ghost" id="backBtn">Back to gateway</button>
+
+        <div class="traveler-primary-actions" aria-label="Traveler primary actions">
+          <button type="button" class="cta-pill traveler-action-btn traveler-action-btn--resources" id="listenUnityBtn" aria-label="Unity Resources">
+            <span class="cta-pill-end-ico" aria-hidden="true">
+              <img class="cta-pill-end-img" src="/unity-traveler-card-v1/public/assets/icons/Resource-Icon-1798182660.png?v=res-1798182660" alt="" width="40" height="30" decoding="async" />
+            </span>
+            <span class="cta-pill-rule" aria-hidden="true"></span>
+            <span class="cta-pill-label">Unity Resources</span>
+          </button>
+          <button type="button" class="cta-pill traveler-action-btn traveler-action-btn--clerk" id="speakClerkBtn" aria-label="Discuss with Clerk">
+            <span class="cta-pill-end-ico" aria-hidden="true">
+              <img class="cta-pill-end-img" src="/unity-traveler-card-v1/public/assets/icons/ClerkSpeak-icon-1798184214.png?v=clk-1798184214" alt="" width="40" height="40" decoding="async" />
+            </span>
+            <span class="cta-pill-rule" aria-hidden="true"></span>
+            <span class="cta-pill-label">Discuss with Clerk</span>
+          </button>
+        </div>
+        </div><!-- /traveler-actions-dock -->
+
+        <!-- destinations kept hidden for any legacy fill; not shown on traveler face -->
+        <div class="destinations" id="destinations" hidden></div>
+
+        <div class="cta cta--traveler-footer">
+          <button type="button" class="cta-back-link cover-hit-label--twin" id="backBtn" aria-label="Back to Gateway">
+            <span class="cta-back-label">Back to Gateway</span>
+          </button>
         </div>
       </section>
 
       <section class="face face-qr" aria-label="Card back QR" id="qrFace" data-layer="qr">
         <div class="qr-top">
           <div class="eyebrow">Back of card</div>
-          <img class="seal-unity-lg" src="/unity-traveler-card-v1/public/assets/brand/seal-unity.png" alt="Unity Energy" />
+          <img class="seal-unity-lg" src="/unity-traveler-card-v1/public/assets/brand/UnityEnergyDkTxt-Mark-1798158459.png?v=ue-mark-1798158459" alt="Unity Energy" />
         </div>
         <h2 class="qr-title" id="qrPersonName">Luis Alvarez</h2>
         <p class="qr-sub" id="qrPersonTitle">Chief Operating Officer</p>
         <div class="qr-stage">
-          <div id="cardQrCode" class="qr-box" aria-label="Scan QR code for this tCard"></div>
+          <div id="cardQrCodeLegacy" class="qr-box" aria-label="Scan QR code for this tCard"></div>
+          <p class="meta" style="text-align:center;margin:0.5rem 0 0">QR lives in Traveler details · share space</p>
         </div>
         <p class="qr-caption">Scan to open this tCard</p>
-        <p class="qr-url meta" id="cardShareUrl"></p>
-        <p class="qr-warn meta" id="qrUrlWarn" hidden></p>
+        <p class="qr-url meta" id="cardShareUrlLegacy"></p>
+        <p class="qr-warn meta" id="qrUrlWarnLegacy" hidden></p>
         <div class="cta">
           <button type="button" class="secondary" id="copyCardUrlBtn">Copy link</button>
           <button type="button" class="secondary" data-action="save-contact">Save Contact</button>
@@ -125,58 +200,242 @@
           <p class="ed-footer">Every traveler needs a little backup.</p>
         </div>
 
+        
+        <div class="ed-ws-entry">
+          <button type="button" class="ws-btn" id="wsOpenBtn">Back to Traveler Desk</button>
+        </div>
+
         <div class="ed-nav">
           <button type="button" class="ghost" id="ownerBackTravelerBtn">Back to traveler</button>
         </div>
       </section>
 
-      <aside class="p2-panel" id="panel-listen" hidden aria-label="Meet with Unity">
+            <aside class="p2-panel p2-panel-meet" id="panel-listen" hidden aria-label="Unity Resources">
         <div class="p2-panel-head">
-          <div class="eyebrow">Meet with Unity</div>
+          <div class="eyebrow tcard-header-label">UNITY RESOURCES</div>
           <button type="button" class="ghost" data-close-panel>Return</button>
         </div>
-        <p class="meta p2-tagline">Let your enterprise travel with you.</p>
-        <div id="audioTopicList" class="p2-topic-list"></div>
-        <div class="p2-player">
-          <div class="p2-now" id="audioNowTitle">Select a topic</div>
-          <audio id="unityAudio" preload="metadata"></audio>
-          <input type="range" id="audioSeek" class="p2-seek" min="0" max="0" value="0" step="0.1" aria-label="Seek" />
-          <div class="p2-player-row">
-            <button type="button" class="secondary" id="audioPlayBtn">Play</button>
-            <span class="meta" id="audioTime">0:00 / 0:00</span>
+
+        <div class="mu-home" id="muHome">
+          <p class="mu-home-lead">Three public resources. Open only what you need.</p>
+          <button type="button" class="cta-pill mu-entry-btn" id="muStudyBtn" aria-expanded="false" aria-controls="muStudyHost">
+            <span class="cta-pill-ico" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/><path d="M8 7h8"/><path d="M8 11h6"/></svg>
+            </span>
+            <span class="cta-pill-label">Study with Unity</span>
+          </button>
+          <button type="button" class="cta-pill mu-entry-btn" id="muCognitionBtn" aria-expanded="false" aria-controls="muCognitionHost">
+            <span class="cta-pill-ico" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M8.5 12.5c1.2 1.6 2.5 2.5 3.5 2.5s2.3-.9 3.5-2.5"/><path d="M9 9.2h.01"/><path d="M15 9.2h.01"/></svg>
+            </span>
+            <span class="cta-pill-label">Understanding Cognition</span>
+          </button>
+          <button type="button" class="cta-pill mu-entry-btn" id="muExamplesBtn" aria-expanded="false" aria-controls="muExamplesHost">
+            <span class="cta-pill-ico" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.2"/><rect x="14" y="3" width="7" height="7" rx="1.2"/><rect x="3" y="14" width="7" height="7" rx="1.2"/><rect x="14" y="14" width="7" height="7" rx="1.2"/></svg>
+            </span>
+            <span class="cta-pill-label">Examples &amp; References</span>
+          </button>
+          <p class="mu-home-note">Public menu: Study with Unity · Understanding Cognition · Examples &amp; References.</p>
+        </div>
+
+        <div class="mu-drawer-host" id="muStudyHost" hidden>
+          <div class="mu-drawer-sheet">
+            <div class="mu-drawer-head">
+              <div class="mu-drawer-kicker">Study with Unity</div>
+              <button type="button" class="mu-drawer-done cta-pill" id="muStudyClose">Close study</button>
+            </div>
+            <div class="mu-view" id="muIndex">
+              <p class="mu-lead" id="muLead">Nine Unity Energy Story chapters · missing audio marked Soon</p>
+              <div id="muChapterList" class="mu-chapter-list" role="list"></div>
+              <div id="audioTopicList" class="p2-topic-list" hidden aria-hidden="true"></div>
+              <p class="meta" id="audioStatus">Loading chapters…</p>
+              <div class="mu-discuss-invite">
+                <p class="mu-discuss-copy">Want to go deeper on any chapter?</p>
+                <button type="button" class="cta-pill mu-discuss-btn" id="muDiscussClerkBtn">
+                  <span class="cta-pill-label">Discuss with Clerk</span>
+                </button>
+              </div>
+            </div>
+            <div class="mu-view" id="muChapter" hidden>
+              <button type="button" class="mu-back" id="muBackIndex">← All chapters</button>
+              <div class="mu-ch-kicker" id="muChKicker">Chapter 01</div>
+              <h2 class="mu-ch-title" id="muChTitle">Welcome to Unity Energy</h2>
+              <p class="mu-ch-sub" id="muChSub"></p>
+              <div class="mu-player" id="muPlayerBlock">
+                <audio id="unityAudio" preload="metadata" playsinline></audio>
+                <input type="range" id="audioSeek" class="mu-seek" min="0" max="0" value="0" step="0.1" aria-label="Seek" />
+                <div class="mu-time"><span id="audioElapsed">0:00</span> · <span id="audioDuration">—</span></div>
+                <button type="button" class="mu-play" id="audioPlayBtn">Play</button>
+                <p class="mu-missing" id="muMissing" hidden>Audio not yet available for this chapter. Summer MP3 slot reserved.</p>
+              </div>
+              <div class="mu-nav">
+                <button type="button" class="mu-nav-btn" id="muPrev">Previous</button>
+                <button type="button" class="mu-nav-btn mu-nav-btn-primary" id="muNext">Next</button>
+              </div>
+              <div class="mu-discuss-invite mu-discuss-invite--chapter">
+                <button type="button" class="cta-pill mu-discuss-btn" id="muDiscussClerkBtnChapter">
+                  <span class="cta-pill-label">Discuss this with Clerk</span>
+                </button>
+              </div>
+            </div>
           </div>
-          <p class="meta" id="audioStatus">No autoplay · seek/resume · missing topics unavailable</p>
+        </div>
+
+        <!-- Separate panel: Understanding Cognition (3 chapters only) -->
+        <div class="mu-drawer-host" id="muCognitionHost" hidden>
+          <div class="mu-drawer-sheet">
+            <div class="mu-drawer-head">
+              <div class="mu-drawer-kicker">Understanding Cognition</div>
+              <button type="button" class="mu-drawer-done cta-pill" id="muCognitionClose">Close</button>
+            </div>
+            <div class="mu-view" id="muCogIndex">
+              <p class="mu-lead" id="muCogLead">Three chapters · Unity narrates · missing audio marked Soon</p>
+              <div id="muCogChapterList" class="mu-chapter-list" role="list"></div>
+              <p class="meta" id="muCogStatus">Loading chapters…</p>
+              <div class="mu-discuss-invite">
+                <p class="mu-discuss-copy">Want to go deeper on any chapter?</p>
+                <button type="button" class="cta-pill mu-discuss-btn" id="muCogDiscussClerkBtn">
+                  <span class="cta-pill-label">Discuss with Clerk</span>
+                </button>
+              </div>
+            </div>
+            <div class="mu-view" id="muCogChapter" hidden>
+              <button type="button" class="mu-back" id="muCogBackIndex">← All chapters</button>
+              <div class="mu-ch-kicker" id="muCogChKicker">Chapter 01</div>
+              <h2 class="mu-ch-title" id="muCogChTitle">Beyond the Assistant</h2>
+              <p class="mu-ch-sub" id="muCogChSub"></p>
+              <div class="mu-player" id="muCogPlayerBlock">
+                <audio id="muCogAudio" preload="metadata" playsinline></audio>
+                <input type="range" id="muCogSeek" class="mu-seek" min="0" max="0" value="0" step="0.1" aria-label="Seek" />
+                <div class="mu-time"><span id="muCogElapsed">0:00</span> · <span id="muCogDuration">—</span></div>
+                <button type="button" class="mu-play" id="muCogPlayBtn">Play</button>
+                <p class="mu-missing" id="muCogMissing" hidden>Audio not yet available for this chapter. Summer MP3 slot reserved.</p>
+              </div>
+              <div class="mu-nav">
+                <button type="button" class="mu-nav-btn" id="muCogPrev">Previous</button>
+                <button type="button" class="mu-nav-btn mu-nav-btn-primary" id="muCogNext">Next</button>
+              </div>
+              <div class="mu-discuss-invite mu-discuss-invite--chapter">
+                <button type="button" class="cta-pill mu-discuss-btn" id="muCogDiscussClerkBtnChapter">
+                  <span class="cta-pill-label">Discuss this with Clerk</span>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="mu-drawer-host" id="muExamplesHost" hidden>
+          <div class="mu-drawer-sheet">
+            <div class="mu-drawer-head">
+              <div class="mu-drawer-kicker">Examples &amp; References</div>
+              <button type="button" class="mu-drawer-done cta-pill" id="muExamplesClose">Close examples</button>
+            </div>
+            <p class="mu-examples-lead">Expandable reference collection · tap a study · landscape-friendly · exit anytime.</p>
+            <div class="mu-examples-scroll">
+              <div class="mu-thumb-grid" id="muExamplesList" role="list"></div>
+            </div>
+            <p class="meta" id="muExamplesStatus">Loading examples…</p>
+            <div class="mu-ex-viewer" id="muExViewer" hidden>
+              <div class="mu-ex-viewer-bar">
+                <div class="mu-ex-viewer-title" id="muExViewerTitle">Example</div>
+                <button type="button" class="panel-exit-btn mu-ex-viewer-close" id="muExViewerClose" title="Exit" aria-label="Exit">
+                  <img class="panel-exit-btn-img" src="/unity-traveler-card-v1/public/assets/brand/ExitButton-1798193288.png?v=exit-1798193288" alt="" width="40" height="40" decoding="async" />
+                </button>
+              </div>
+              <div class="mu-ex-viewer-stage" id="muExViewerStage"></div>
+              <div class="mu-ex-toggle" id="muExToggle" hidden>
+                <button type="button" class="mu-ex-toggle-btn is-on" id="muExToggleA" data-side="a">UnTuned Energy</button>
+                <button type="button" class="mu-ex-toggle-btn" id="muExToggleB" data-side="b">Tuned Energy</button>
+              </div>
+              <p class="mu-ex-viewer-note" id="muExViewerNote"></p>
+            </div>
+          </div>
+        </div>
+
+        <div class="mu-drawer-host" id="muOpportunitiesHost" hidden>
+          <div class="mu-drawer-sheet">
+            <div class="mu-drawer-head">
+              <div class="mu-drawer-kicker">Explore Opportunities</div>
+              <button type="button" class="mu-drawer-done cta-pill" id="muOpportunitiesClose">Close</button>
+            </div>
+            <p class="mu-examples-lead">Ways to engage with Unity Energy — roles, pilots, and partnership paths.</p>
+            <ul class="mu-examples-list" id="muOpportunitiesList">
+              <li class="mu-ex-card is-soon">
+                <strong>Field pilot opportunities</strong>
+                <span>Site measurement &amp; MPTS engagement paths · details soon</span>
+              </li>
+              <li class="mu-ex-card is-soon">
+                <strong>Enterprise partnership</strong>
+                <span>How operators and integrators work with Unity</span>
+              </li>
+              <li class="mu-ex-card is-soon">
+                <strong>Careers &amp; collaborators</strong>
+                <span>People who measure, build, and teach with us</span>
+              </li>
+            </ul>
+            <p class="meta" id="muOpportunitiesStatus">More detail arrives as engagements open.</p>
+          </div>
+        </div>
+
+        <div class="mu-drawer-host" id="muInvestorHost" hidden>
+          <div class="mu-drawer-sheet">
+            <div class="mu-drawer-head">
+              <div class="mu-drawer-kicker">Investor Resources</div>
+              <button type="button" class="mu-drawer-done cta-pill" id="muInvestorClose">Close</button>
+            </div>
+            <p class="mu-examples-lead">Investor materials are invitation-only and separate from public traveler resources.</p>
+            <ul class="mu-examples-list" id="muInvestorList">
+              <li class="mu-ex-card is-soon">
+                <strong>Investor brief</strong>
+                <span>Company overview for qualified conversations</span>
+              </li>
+              <li class="mu-ex-card is-soon">
+                <strong>Data room index</strong>
+                <span>Controlled documents · access by invitation</span>
+              </li>
+              <li class="mu-ex-card is-soon">
+                <strong>Capital conversations</strong>
+                <span>Route through Luis / Founder channels</span>
+              </li>
+            </ul>
+            <p class="meta" id="muInvestorStatus">Public card shows structure only · no private traveler data here.</p>
+          </div>
         </div>
       </aside>
 
       <aside class="p2-panel p2-panel-speak" id="panel-speak" hidden aria-label="Discuss with Clerk">
         <div class="p2-panel-head">
-          <div class="eyebrow speak-eyebrow tcard-header-label">SPEAK TO CLERK</div>
-          <button type="button" class="ghost" data-close-panel id="clerkReturnBtn">Return</button>
+          <div class="eyebrow speak-eyebrow tcard-header-label">DISCUSS WITH CLERK</div>
+          <button type="button" class="ghost" data-close-panel id="clerkReturnBtn" data-return-traveler="1">Return</button>
         </div>
 
-        <!-- Stage A: JCM entrance oval — tap to begin discussion -->
-        <div class="clerk-engage clerk-engage--jcm" id="clerkShellIdle">
-          <button type="button" class="clerk-jcm-entrance" id="clerkStartBtn" aria-label="Tap Clerk to begin a discussion">
+        <!-- Stage A: Maxwellian Entrance — large art, name, principle, small Touch to enter -->
+        <div class="clerk-engage clerk-engage--maxwell-entrance" id="clerkShellIdle">
+          <div class="mx-entrance-stack">
             <img
-              src="/unity-traveler-card-v1/public/assets/brand/UnityTravelerID_JCM-entrance-web.png?v=jcmflat-1797999684"
-              alt="James Clerk Maxwell — June 13, 1831 to November 5, 1879"
-              class="clerk-jcm-entrance-img"
-              width="543"
-              height="724"
+              class="mx-entrance-art"
+              id="clerkStartBtn"
+              src="/unity-traveler-card-v1/public/assets/brand/UnityTraveler-Pg1Maxwell-1798053131.png?v=mx-entrance-1798145553"
+              alt="Professor Maxwell"
+              role="button"
+              tabindex="0"
+              aria-label="Touch to enter Clerk’s office"
             />
-          </button>
-          <p class="clerk-state clerk-state--jcm" id="clerkState">Tap Clerk to begin a discussion</p>
-          <blockquote class="clerk-principle" id="clerkPrinciple">
-            <p class="clerk-principle-quote">Understanding begins where<br />measurement meets Energy</p>
-            <footer class="clerk-principle-attr">— A MAXWELLIAN PRINCIPLE —</footer>
-          </blockquote>
+            <p class="mx-entrance-id">Professor Maxwell</p>
+            <blockquote class="mx-entrance-principle">
+              <p class="mx-entrance-quote">Understanding begins<br />where measurement<br />meets curiosity.</p>
+              <footer class="mx-entrance-attr">— A MAXWELLIAN PRINCIPLE —</footer>
+            </blockquote>
+            <p class="clerk-invite-line" id="clerkState" hidden>Let&rsquo;s explore energy, science and the world of Unity together.</p>
+          </div>
+          <button type="button" class="mx-touch-enter" id="clerkBeginBtn">TOUCH TO ENTER</button>
           <a class="btn secondary" id="clerkWebsiteLink" hidden href="#" style="display:none">Website fallback</a>
         </div>
 
-        <!-- Stage B: Clerk emerges small→large (forward), then live controls -->
+        <!-- Stage B: Clerk live — tap screen = silence/listen; Exit = Maxwell entrance -->
         <div class="clerk-waiting" id="clerkWaiting" hidden>
-          <div class="clerk-waiting-stage clerk-waiting-stage--emerge">
+          <div class="clerk-waiting-stage clerk-waiting-stage--emerge" id="clerkTapStage">
             <div class="clerk-emerge-frame" id="clerkEmergeFrame" aria-hidden="true">
               <img
                 id="clerkSpeakPortrait"
@@ -188,15 +447,31 @@
                 draggable="false"
               />
               <canvas id="clerkSpeakBuildCanvas" class="clerk-speak-build-canvas" width="900" height="950" aria-hidden="true"></canvas>
-              <!-- keep canvas for API compatibility; unused visually -->
               <canvas id="clerkRevealCanvas" class="clerk-reveal-canvas" width="8" height="8" hidden aria-hidden="true"></canvas>
             </div>
+            <div class="clerk-mic-badge" id="clerkMicBadge" aria-hidden="true" hidden>
+              <span class="clerk-mic-ico" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2a3 3 0 0 1 3 3v6a3 3 0 0 1-6 0V5a3 3 0 0 1 3-3z"/><path d="M19 10v1a7 7 0 0 1-14 0v-1"/><line x1="12" y1="19" x2="12" y2="22"/></svg>
+              </span>
+              <span class="clerk-mic-x" aria-hidden="true">×</span>
+            </div>
+            <div class="clerk-flash" id="clerkFlash" hidden aria-live="polite"></div>
             <div class="clerk-voice-wrap clerk-voice-wrap--over">
               <div class="clerk-voice-bars" id="clerkVoiceBars" aria-hidden="true"></div>
-              <button type="button" class="clerk-wait-btn" id="clerkWaitBtn">
-                <span id="clerkWaitLabel">Clerk live</span>
-                <span class="clerk-wait-sub">SELECT</span>
-              </button>
+              <div class="clerk-session-bar" role="group" aria-label="Clerk session controls">
+                <button type="button" class="clerk-session-side" id="clerkPauseBtn" aria-pressed="false">
+                  <span id="clerkPauseLabel">Silence</span>
+                  <span class="clerk-session-side-sub" id="clerkPauseSub">MIC</span>
+                </button>
+                <button type="button" class="clerk-wait-btn" id="clerkWaitBtn">
+                  <span id="clerkWaitLabel">Clerk live</span>
+                  <span class="clerk-wait-sub">TAP SCREEN</span>
+                </button>
+                <button type="button" class="clerk-session-side clerk-session-side--exit" id="clerkExitBtn">
+                  <span>Exit</span>
+                  <span class="clerk-session-side-sub">END</span>
+                </button>
+              </div>
             </div>
           </div>
         </div>
@@ -206,18 +481,152 @@
         </div>
       </aside>
 
+      
+      <!-- CTE Gate 2: Private Traveler Desk (COVE_COM_261224r1) -->
+      <div class="ws-root" id="wsRoot" hidden aria-label="Private Traveler Desk">
+        <div class="ws-gate" id="wsGate" hidden></div>
+
+        <div class="ws-top">
+          <div>
+            <div class="ws-kicker">Private Traveler Desk</div>
+            <div class="ws-title" id="wsTitle">Traveler Desk</div>
+            <div class="ws-sub" id="wsSub">Luis Alvarez · Santiago A.</div>
+          </div>
+          <div style="display:flex;gap:0.15rem">
+            <button type="button" class="panel-exit-btn ws-icon-btn" id="wsLockBtn" title="Exit desk" aria-label="Exit desk">
+              <img class="panel-exit-btn-img" src="/unity-traveler-card-v1/public/assets/brand/ExitButton-1798193288.png?v=exit-1798193288" alt="" width="40" height="40" decoding="async" />
+            </button>
+          </div>
+        </div>
+
+        <div class="ws-body">
+          <div class="ws-screen" id="wsHome">
+            <div class="ws-card ws-profile">
+              <div class="ws-kicker">Authenticated session</div>
+              <h3 id="wsProfileName">Luis Alvarez</h3>
+              <p id="wsProfileRole">COO · Unity Energy</p>
+              <p class="ws-agent">Agentic partner · <strong id="wsAgentName">Santiago A.</strong></p>
+            </div>
+
+            <div class="ws-card ws-assignment">
+              <div class="ws-kicker">Current Activities</div>
+              <h3 id="wsAssignTitle">CES 2027</h3>
+              <p id="wsAssignMeta">Las Vegas · January 6–9, 2027</p>
+              <p class="ws-assign-note">Private destinations, notes, and team guidance — not on the public card.</p>
+            </div>
+
+            <div class="ws-actions">
+              <button type="button" class="ws-btn ws-btn-primary" id="wsGoActivity">
+                <span class="ws-ico">◇</span>
+                <span class="ws-btn-copy"><strong>Open CES 2027</strong><em id="wsDestCount">Destinations</em></span>
+              </button>
+              <button type="button" class="ws-btn ws-btn-secondary" id="wsRefreshIntel">
+                <span class="ws-ico">↻</span>
+                <span class="ws-btn-copy"><strong>Refresh destinations</strong><em id="wsRefreshMeta">Import CES shortlist</em></span>
+              </button>
+              <button type="button" class="ws-btn ws-btn-secondary" id="wsAddDest">
+                <span class="ws-ico">+</span>
+                <span class="ws-btn-copy"><strong>Add unplanned destination</strong><em>Company not on list</em></span>
+              </button>
+              <button type="button" class="ws-btn ws-btn-ghost" id="wsGoEmergency">
+                <span class="ws-ico">☎</span>
+                <span class="ws-btn-copy"><strong>Emergency Department</strong><em>Call Mike &amp; Cove</em></span>
+              </button>
+            </div>
+            <p class="ws-sub" id="wsStatus" style="margin-top:0.85rem"></p>
+          </div>
+
+          <div class="ws-screen" id="wsActivity" hidden>
+            <button type="button" class="ws-btn ws-btn-ghost" id="wsBackHome">← Desk home</button>
+            <div class="ws-card" style="margin-top:0.45rem">
+              <div class="ws-kicker">Activity</div>
+              <h3 id="wsActivityTitle">CES 2027</h3>
+              <p id="wsActivityMeta" class="ws-sub">Destinations · notes · guidance</p>
+            </div>
+            <div class="ws-actions" style="margin-top:0.55rem">
+              <button type="button" class="ws-btn ws-btn-secondary" id="wsGoGuidance">
+                <span class="ws-ico">✎</span>
+                <span class="ws-btn-copy"><strong>Team Guidance</strong><em id="wsGuidanceCount">Private updates</em></span>
+              </button>
+            </div>
+            <ul class="ws-list" id="wsDestList"></ul>
+          </div>
+
+          <div class="ws-screen" id="wsDest" hidden>
+            <button type="button" class="ws-btn ws-btn-ghost" id="wsBackActivity">← Activity</button>
+            <div class="ws-card" style="margin-top:0.45rem">
+              <div class="ws-kicker">Destination</div>
+              <h3 id="wsDestName">Company</h3>
+              <p id="wsDestMeta" class="ws-sub"></p>
+              <p id="wsDestWhy" class="ws-assign-note"></p>
+            </div>
+            <div class="ws-actions" style="margin-top:0.55rem">
+              <button type="button" class="ws-btn ws-btn-primary" id="wsNewNote">
+                <span class="ws-ico">✎</span>
+                <span class="ws-btn-copy"><strong>New conversation note</strong><em id="wsNoteCount">0 notes</em></span>
+              </button>
+            </div>
+            <ul class="ws-list" id="wsNoteList"></ul>
+          </div>
+
+          <div class="ws-screen" id="wsNoteForm" hidden>
+            <button type="button" class="ws-btn ws-btn-ghost" id="wsBackDest">← Destination</button>
+            <div class="ws-field"><label for="wsNoteCompany">Company</label><input id="wsNoteCompany" readonly /></div>
+            <div class="ws-field"><label for="wsNoteContact">Contact name (optional)</label><input id="wsNoteContact" autocomplete="name" /></div>
+            <div class="ws-field">
+              <label for="wsNoteBody">Note · phone mic dictation OK</label>
+              <textarea id="wsNoteBody" placeholder="Observation / conversation · use keyboard mic"></textarea>
+            </div>
+            <div class="ws-field">
+              <label>Opportunity classifications (any combination)</label>
+              <div class="ws-check-row">
+                <label class="ws-check"><input type="checkbox" id="wsClassCustomer" /> Customer</label>
+                <label class="ws-check"><input type="checkbox" id="wsClassPartner" /> Partner</label>
+                <label class="ws-check"><input type="checkbox" id="wsClassInvestor" /> Investor</label>
+              </div>
+            </div>
+            <button type="button" class="ws-btn ws-btn-primary" id="wsSaveNote">Save note</button>
+            <p class="ws-sub" id="wsNoteStatus" style="margin-top:0.55rem"></p>
+          </div>
+
+          <div class="ws-screen" id="wsAddDestForm" hidden>
+            <button type="button" class="ws-btn ws-btn-ghost" id="wsBackHomeFromAdd">← Desk home</button>
+            <div class="ws-field"><label for="wsNewDestName">Company name</label><input id="wsNewDestName" /></div>
+            <div class="ws-field"><label for="wsNewDestBooth">Booth / hall (optional)</label><input id="wsNewDestBooth" /></div>
+            <div class="ws-field"><label for="wsNewDestNotes">Why / instructions</label><textarea id="wsNewDestNotes"></textarea></div>
+            <button type="button" class="ws-btn ws-btn-primary" id="wsSaveDest">Add destination</button>
+          </div>
+
+          <div class="ws-screen" id="wsGuidance" hidden>
+            <button type="button" class="ws-btn ws-btn-ghost" id="wsBackActivityFromG">← Activity</button>
+            <div class="ws-card" style="margin-top:0.45rem">
+              <div class="ws-kicker">Team Guidance</div>
+              <p class="ws-assign-note">Attributed private updates for this activity. Separate from destination notes.</p>
+            </div>
+            <div class="ws-field"><label for="wsGuidanceAuthor">Author</label><input id="wsGuidanceAuthor" placeholder="Name" /></div>
+            <div class="ws-field"><label for="wsGuidanceBody">Guidance</label><textarea id="wsGuidanceBody" placeholder="Team update for Luis"></textarea></div>
+            <div class="ws-field"><label for="wsGuidanceDest">Optional destination ID</label><input id="wsGuidanceDest" placeholder="ces-meatec" /></div>
+            <button type="button" class="ws-btn ws-btn-primary" id="wsSaveGuidance">Add guidance</button>
+            <ul class="ws-list" id="wsGuidanceList" style="margin-top:0.55rem"></ul>
+          </div>
+        </div>
+      </div>
+
       <aside class="seal-explain" id="sealExplain" hidden>
         <div class="eyebrow" id="sealExplainTitle">Identity</div>
         <p class="meta" id="sealExplainBody"></p>
-        <button type="button" class="secondary" id="sealExplainClose">Close</button>
+        <button type="button" class="panel-exit-btn" id="sealExplainClose" title="Exit" aria-label="Exit">
+          <img class="panel-exit-btn-img" src="/unity-traveler-card-v1/public/assets/brand/ExitButton-1798193288.png?v=exit-1798193288" alt="" width="40" height="40" decoding="async" />
+        </button>
       </aside>
     </div>
   </main>
   <script src="/unity-traveler-card-v1/public/assets/qrcode.min.js"></script>
-  <script src="/unity-traveler-card-v1/public/assets/card.js?v=luis3s-1797965032"></script>
-  <script src="/unity-traveler-card-v1/public/assets/phase2.js?v=speakreset-1797964046"></script>
-  <script src="/unity-traveler-card-v1/public/assets/phase3.js?v=edface-1797934119"></script>
-  <script src="/unity-traveler-card-v1/public/assets/phase3abc.js?v=softend-1797998132"></script>
+  <script src="/unity-traveler-card-v1/public/assets/card.js?v=hub-fix-1798196190"></script>
+  <script src="/unity-traveler-card-v1/public/assets/phase2.js?v=ex-no-rot-1798141528"></script>
+  <script src="/unity-traveler-card-v1/public/assets/phase3.js?v=mx-seal-1798105136"></script>
+  <script src="/unity-traveler-card-v1/public/assets/phase3abc.js?v=mic-tap-1798148350"></script>
+  <script src="/unity-traveler-card-v1/public/assets/workspace.js?v=exit2x-1798196924"></script>
   <script>
     UnityTravelerCard.bootRecipient("luis").catch(function (err) {
       document.body.innerHTML = "<p style='color:#f4efe3;font-family:sans-serif;padding:2rem'>Card load error: " + String(err.message || err) + "</p>";

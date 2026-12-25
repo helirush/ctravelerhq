@@ -5,24 +5,32 @@
   "slug": "luis",
   "display_name": "Luis Alvarez",
   "title": "Chief Operating Officer",
-  "approved_photo": "/unity-traveler-card-v1/public/assets/profiles/LuisAlvarez.png",
+  "approved_photo": "/unity-traveler-card-v1/public/assets/profiles/LuisAlvarez-1798052489.png?v=luis-1798052489",
   "photo_status": "founder_supplied_pending_traveler_verify",
   "public_contact": {
     "phone": "+1 321 431 5322",
     "email": "luis@unityenergy.com",
     "linkedin": "https://www.linkedin.com/in/luis-alvarez-183559",
-    "website": ""
+    "website": "",
+    "x": "",
+    "x_status": "pending_traveler_or_unity_handle",
+    "exchange": "mailto:luis@unityenergy.com",
+    "exchange_label": "Exchange",
+    "exchange_status": "inquiry_copy_paste_v1",
+    "exchange_email": "luis@unityenergy.com",
+    "exchange_to_label": "Luis Alvarez & Agentic Partner Santiago"
   },
   "show_website_link": false,
   "agentic_partner": {
     "name": "Santiago",
-    "label": "Agentic Partner Santiago",
-    "role": "Cognition Partner"
+    "label": "Agentic Partner: Santiago",
+    "role": "Cognition Partner",
+    "exchange_note": "Inquiry routes to Luis with Santiago as Cognition Partner on the exchange."
   },
   "contact_status": "hihello_reference_unverified",
   "brand_assets": {
-    "gateway_art": "/unity-traveler-card-v1/public/assets/brand/eCard-Cover.png",
-    "gateway_mode": "full_bleed",
+    "gateway_art": "/unity-traveler-card-v1/public/assets/brand/UnityTravelerHero-1798191147.png?v=hero-1798191147",
+    "gateway_mode": "hero_fullbleed",
     "icon_192": "/unity-traveler-card-v1/public/assets/brand/unity-icon-circle-192.png",
     "icon_512": "/unity-traveler-card-v1/public/assets/brand/unity-icon-circle-512.png",
     "enterprise_name": "Unity Traveler",
@@ -51,5 +59,8 @@
     "label": "Meet Clerk",
     "note": "Public demo agent omitted until safe separate stack is authorized"
   },
-  "notes": "Gateway: Maxwellian eCard Cover (full bleed). Portrait: LuisAlvarez.png from Traveler folder. Contact still HiHello-seeded pending Luis verify."
+  "notes": "Gateway: UnityTravelerHero full bleed. Maxwell principle art lives on Discuss-with-Clerk entrance. Portrait: LuisAlvarez. Contact still HiHello-seeded pending Luis verify.",
+  "brand": {
+    "gateway_art": "/unity-traveler-card-v1/public/assets/brand/UnityTravelerHero-1798191147.png?v=hero-1798191147"
+  }
 }

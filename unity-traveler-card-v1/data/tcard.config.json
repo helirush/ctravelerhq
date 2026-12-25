@@ -1,8 +1,8 @@
 {
   "version": "1.0",
-  "product": "tCard",
+  "product": "CTE",
   "tagline": "Let your enterprise travel with you.",
-  "public_base_url": "https://cognitiontraveler.com",
+  "public_base_url": "",
   "public_base_url_note": "Set to canonical HTTPS origin (e.g. https://cognitiontraveler.com) for release QR \u2014 never localhost for visitor phones.",
   "stable_paths": {
     "enterprise_index": "/unity/",
@@ -18,20 +18,45 @@
   "emergency_call_tel": "tel:+15612120822",
   "emergency_call_tel_note": "Founder-approved Mike mobile for Luis ED face. Cove is joke partner on label only \u2014 single dial endpoint.",
   "seals": {
-    "unity": "/unity-traveler-card-v1/public/assets/brand/seal-unity.png",
-    "cognition_partner": "/unity-traveler-card-v1/public/assets/brand/seal-cognition-partner.png",
-    "maxwellian": "/unity-traveler-card-v1/public/assets/brand/seal-maxwellian.png",
-    "status": "founder_vector_logos_from_eLogos",
+    "unity": "/unity-traveler-card-v1/public/assets/brand/UnityEnergyDkTxt-Mark-1798158459.png",
+    "cognition_partner": "/unity-traveler-card-v1/public/assets/brand/CognitionPartner-Mark-1798163999.png",
+    "maxwellian": "/unity-traveler-card-v1/public/assets/brand/Traveler3dMXbutton-1798166456.png",
+    "status": "founder_marks_refreshed_cp_mx",
     "placement": {
       "unity": "traveler upper right + QR prominent",
       "cognition_partner": "lower left under portrait corner",
       "maxwellian": "lower right under portrait corner"
     },
     "sources": {
-      "unity": "eLogos/UnityEnergy/from_site_active/UnityLogo_Vector.png",
-      "cognition_partner": "eLogos/CognitionPartner/from_site_active/CPlogo_Vector.png",
-      "maxwellian": "eLogos/Maxwellian/from_site_active/MaxLOGO_vector.png"
+      "unity": "CognitionTraveler/LOGOs/UnityEnergyDkTxt-Mark.png",
+      "cognition_partner": "CognitionTraveler/LOGOs/CognitionPartner-Mark.png",
+      "maxwellian": "CognitionTraveler/assets/Images/Traveler3dMXbutton.png"
     }
   },
-  "website_clerk_protocol": "https"
+  "website_clerk_protocol": "https",
+  "product_full": "Cognition Traveler Environment",
+  "product_legacy_alias": "tCard",
+  "product_note": "Public product name is Cognition Traveler Environment (CTE). Legacy tCard identifiers and /unity/luis routes preserved until compatibility migration tested. Per COVE_INSTRUCT_261223r1 Gate 1.",
+  "cte_phase": "1",
+  "cte_gate": "2_private_workspace",
+  "workspace": {
+    "enabled": true,
+    "traveler_id": "luis",
+    "gate_mode": "long_press_face",
+    "gate_note": "No PIN. Long-press portrait opens workspace (Founder direction).",
+    "gate_pin": "",
+    "session_minutes": 60,
+    "vendors_url": "/unity-traveler-card-v1/data/workspace/luis_vendors.v1.json",
+    "storage_key": "cte_desk_luis_v1",
+    "display_name": "Luis Alvarez",
+    "display_role": "Chief Operating Officer \u00b7 Unity Energy",
+    "agentic_partner": "Santiago A.",
+    "active_assignment": {
+      "id": "ces-2027",
+      "title": "CES 2027",
+      "location": "Las Vegas",
+      "dates": "January 6\u20139, 2027"
+    },
+    "desk_note": "Private Traveler Desk per COVE_COM_261224r1. Durable write = localStorage (+ optional desk_write_url)."
+  }
 }
