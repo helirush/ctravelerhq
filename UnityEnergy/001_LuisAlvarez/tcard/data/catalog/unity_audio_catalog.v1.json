@@ -1,9 +1,11 @@
 {
-  "version": "3.0",
-  "updated": "2026-12-24",
+  "version": "3.1",
+  "updated": "2026-12-26",
   "product": "CTE",
   "surface": "Meet with Unity",
   "instruct": [
+    "COVE_COM_261223r0_CLERK_Traveler_Engagement_Mode.md",
+    "COVE_COM_261225r0_CLERK_Unity_Traveler_Engagement_and_Knowledge.md",
     "COVE_INSTRUCT_261223r3_CLERK_Meet_with_Unity_Voice_Library.md",
     "COVE_COM_261223r1_CLERK_Understanding_Cognition.md"
   ],
@@ -12,7 +14,8 @@
     "Primary Unity Story chapters always listed; Soon if no audio. Never blank.",
     "Secondary collection: Understanding Cognition (Unity narrates; Summer MP3 attach when ready).",
     "Investor welcome excluded from public list.",
-    "Draft narration scripts live under data/knowledge/scripts/; only approved status may enter Clerk public startup context."
+    "Draft narration scripts live under data/knowledge/scripts/; only approved status may enter Clerk public startup context.",
+    "2026-12-26 inventory: 13 public chapters (10 Unity Story + 3 Understanding Cognition); all have paired script+MP3 under data/knowledge/scripts and public/assets/audio. Investor welcome remains excluded."
   ],
   "collections": [
     {
@@ -374,5 +377,24 @@
       "title": "Investor Welcome",
       "src": "/unity-traveler-card-v1/public/assets/audio/unity-investor-welcome.mp3"
     }
-  ]
+  ],
+  "enterprise_library": {
+    "primary_catalog": "data/catalog/unity_audio_catalog.v1.json",
+    "narration_manifest": "data/knowledge/public_narration_manifest.v1.json",
+    "clerk_engagement_policy": "data/knowledge/clerk_traveler_engagement.v1.md",
+    "script_root": "data/knowledge/scripts/",
+    "audio_root": "public/assets/audio/",
+    "chapter_count_public": 13,
+    "collections": [
+      "unity-story",
+      "understanding-cognition"
+    ],
+    "status": "staging_candidates_mike_text_unity_voice_v1",
+    "gaps": [
+      "Meet Our Team knowledge card not yet published (confirm names/roles with Mike)",
+      "Website narration reconciliation still open (flag contradictions for founder)",
+      "Canonical enterprise library promotion beyond tCard package pending Founder acceptance",
+      "script_approval labels are mike_text_unity_voice_v1 candidates \u2014 not final public VO lock"
+    ]
+  }
 }

@@ -1,0 +1,43 @@
+# C Traveler HQ — layout (mobile Traveler package)
+
+**GitHub:** https://github.com/helirush/ctravelerhq
+**SoT develop:** `eestream/eWebmaster/CognitionTraveler/`
+**Public host:** cognitiontraveler.com (GitHub Pages)
+
+## Top level
+
+| Path | Role |
+|------|------|
+| `unity-traveler-card-v1/` | Canonical mobile Traveler / tCard package (sync target from SoT) |
+| `unity/luis/` | Stable short URL redirect to package Luis card |
+| `UnityEnergy/001_LuisAlvarez/tcard/` | Mirror of package for Luis-named HQ path (keep in sync) |
+| `LINKS.md` | Founder access links |
+| `docs/HQ_LAYOUT.md` | This map |
+| `index.html` / `CNAME` / `.nojekyll` | Pages root |
+
+## Inside `unity-traveler-card-v1/`
+
+| Path | Role |
+|------|------|
+| `public/card/luis/` | Luis public tCard |
+| `public/assets/` | card.js/css, phase*.js, brand, audio, icons |
+| `data/catalog/` | Audio/examples catalogs (versioned JSON) |
+| `data/knowledge/` | Engagement policy, narration manifest, chapter scripts |
+| `data/profiles/` | Traveler profile JSON |
+| `exchange/` | Clerk-Cove packet copies for this package |
+| `docs/` | G0/architecture notes |
+| `scripts/` | Package helpers |
+
+## Sync rule
+
+1. Edit only in eWebmaster SoT.
+2. rsync package to ctravelerhq/unity-traveler-card-v1/ and Luis tcard mirror.
+3. Commit and git push origin main on ctravelerhq.
+4. Never commit _local_archive/, bak files, secrets, or private desk workspace dumps.
+
+## Depth lanes (keep separate)
+
+- Public educator (Professor Maxwell / Discuss): data/knowledge + phase3abc.js
+- Unity narration: data/catalog + public/assets/audio + data/knowledge/scripts
+- Private Traveler Desk: future private paths; not mixed into public knowledge
+- Exchange traffic: Drive Communication + package exchange/ mirrors

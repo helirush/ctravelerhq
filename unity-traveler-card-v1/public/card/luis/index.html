@@ -14,7 +14,7 @@
   <meta property="og:description" content="Chief Operating Officer — Unity Energy. Let your enterprise travel with you." />
   <meta property="og:type" content="profile" />
   <link rel="stylesheet" href="/unity-traveler-card-v1/public/assets/workspace.css?v=exit-dn10-1798197096" />
-  <link rel="stylesheet" href="/unity-traveler-card-v1/public/assets/card.css?v=santiago-up5-1798197438" />
+  <link rel="stylesheet" href="/unity-traveler-card-v1/public/assets/card.css?v=clerk-ui-1798256713" />
 </head>
 <body data-tcard="luis">
   <main class="stage" aria-label="Unity Energy Traveler ID — Cognition Traveler Environment">
@@ -449,7 +449,7 @@
               <canvas id="clerkSpeakBuildCanvas" class="clerk-speak-build-canvas" width="900" height="950" aria-hidden="true"></canvas>
               <canvas id="clerkRevealCanvas" class="clerk-reveal-canvas" width="8" height="8" hidden aria-hidden="true"></canvas>
             </div>
-            <div class="clerk-mic-badge" id="clerkMicBadge" aria-hidden="true" hidden>
+            <div class="clerk-mic-badge" id="clerkMicBadge" aria-hidden="true" hidden style="display:none!important">
               <span class="clerk-mic-ico" aria-hidden="true">
                 <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2a3 3 0 0 1 3 3v6a3 3 0 0 1-6 0V5a3 3 0 0 1 3-3z"/><path d="M19 10v1a7 7 0 0 1-14 0v-1"/><line x1="12" y1="19" x2="12" y2="22"/></svg>
               </span>
@@ -464,7 +464,7 @@
                   <span class="clerk-session-side-sub" id="clerkPauseSub">MIC</span>
                 </button>
                 <button type="button" class="clerk-wait-btn" id="clerkWaitBtn">
-                  <span id="clerkWaitLabel">Clerk live</span>
+                  <span id="clerkWaitLabel">Notify Clerk</span>
                   <span class="clerk-wait-sub">TAP SCREEN</span>
                 </button>
                 <button type="button" class="clerk-session-side clerk-session-side--exit" id="clerkExitBtn">
@@ -472,6 +472,7 @@
                   <span class="clerk-session-side-sub">END</span>
                 </button>
               </div>
+              <p class="clerk-tap-hint" id="clerkTapHint">Tap screen to mute and unmute</p>
             </div>
           </div>
         </div>
@@ -625,7 +626,7 @@
   <script src="/unity-traveler-card-v1/public/assets/card.js?v=hub-fix-1798196190"></script>
   <script src="/unity-traveler-card-v1/public/assets/phase2.js?v=ex-no-rot-1798141528"></script>
   <script src="/unity-traveler-card-v1/public/assets/phase3.js?v=mx-seal-1798105136"></script>
-  <script src="/unity-traveler-card-v1/public/assets/phase3abc.js?v=mic-tap-1798148350"></script>
+  <script src="/unity-traveler-card-v1/public/assets/phase3abc.js?v=doorway-1798256978"></script>
   <script src="/unity-traveler-card-v1/public/assets/workspace.js?v=exit2x-1798196924"></script>
   <script>
     UnityTravelerCard.bootRecipient("luis").catch(function (err) {

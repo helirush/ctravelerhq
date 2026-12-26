@@ -7703,3 +7703,81 @@ body {
   position: relative !important;
   z-index: 6 !important;
 }
+
+
+/* ===== Discuss Clerk live UI: kill right stripe, hide red mic, center controls, tap hint ===== */
+.p2-panel-speak .clerk-waiting-stage,
+.p2-panel-speak .clerk-waiting-stage--emerge {
+  /* no side band / no offset frame */
+  box-shadow: none !important;
+  border: 0 !important;
+  outline: none !important;
+  background: transparent !important;
+  overflow: visible !important;
+}
+.p2-panel-speak .clerk-emerge-frame,
+.p2-panel-speak .clerk-speak-portrait,
+.p2-panel-speak #clerkSpeakPortrait {
+  box-shadow: none !important;
+  border: 0 !important;
+  outline: none !important;
+  /* kill any right-edge vertical artifact */
+  background-clip: padding-box !important;
+}
+/* Center voice meters + session bar (remove prior +18/+20px right drift that made a side stripe) */
+.p2-panel-speak .clerk-voice-bars {
+  left: 0 !important;
+  margin-left: auto !important;
+  margin-right: auto !important;
+  position: relative !important;
+}
+.p2-panel-speak .clerk-session-bar {
+  left: 0 !important;
+  margin-left: auto !important;
+  margin-right: auto !important;
+  position: relative !important;
+  max-width: 20.5rem !important;
+}
+.p2-panel-speak .clerk-voice-wrap,
+.p2-panel-speak .clerk-voice-wrap--over {
+  left: 50% !important;
+  transform: translateX(-50%) !important;
+  width: min(92%, 21rem) !important;
+  right: auto !important;
+}
+/* Red mic badge gone — screen tap handles mute */
+.p2-panel-speak .clerk-mic-badge,
+.p2-panel-speak #clerkMicBadge,
+.p2-panel-speak .clerk-mic-badge.is-silent,
+.p2-panel-speak.is-paused .clerk-mic-badge {
+  display: none !important;
+  visibility: hidden !important;
+  pointer-events: none !important;
+  opacity: 0 !important;
+  width: 0 !important;
+  height: 0 !important;
+  overflow: hidden !important;
+}
+/* Small caption under bottom controls */
+.p2-panel-speak .clerk-tap-hint,
+.p2-panel-speak #clerkTapHint {
+  display: block !important;
+  margin: 0.35rem 0 0 !important;
+  padding: 0 0.5rem !important;
+  text-align: center !important;
+  font-family: var(--font-ui), system-ui, -apple-system, "Segoe UI", sans-serif !important;
+  font-size: 0.62rem !important;
+  font-weight: 600 !important;
+  letter-spacing: 0.04em !important;
+  line-height: 1.25 !important;
+  color: rgba(15, 61, 44, 0.62) !important;
+  pointer-events: none !important;
+}
+/* Keep session bar above portrait; no full-bleed right rail */
+.p2-panel-speak .clerk-waiting-stage::after,
+.p2-panel-speak .clerk-waiting-stage::before,
+.p2-panel-speak .clerk-waiting::after,
+.p2-panel-speak .clerk-waiting::before {
+  content: none !important;
+  display: none !important;
+}

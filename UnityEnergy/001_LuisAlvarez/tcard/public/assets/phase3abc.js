@@ -285,7 +285,7 @@
       if (cfg.clerk_voice_allowed_pages.indexOf(p) === -1) cfg.clerk_voice_allowed_pages.push(p);
     });
 
-    // Traveler engagement: area-cognizant public teacher (COVE_COM_261223r1)
+    // Traveler engagement: Luis doorway -> Unity subject (COVE_COM_261225r0 + Founder)
     cfg.character_name = "Clerk Maxwell";
     cfg.character_id = "clerk-maxwell";
     cfg.default_context_source = "tcard-traveler";
@@ -294,16 +294,16 @@
     cfg.clerk_onboard_enabled = true;
     cfg.clerk_onboard_refresh_on_launch = true;
     cfg.clerk_onboard_primer_url =
-      "/unity-traveler-card-v1/data/knowledge/clerk_traveler_engagement.v1.md?v=intro-unity-2";
+      "/unity-traveler-card-v1/data/knowledge/clerk_traveler_engagement.v1.md?v=doorway-1798256978";
     cfg.clerk_onboard_primer_file =
       "eestream/eWebmaster/CognitionTraveler/unity-traveler-card-v1/data/knowledge/clerk_traveler_engagement.v1.md";
     cfg.clerk_onboard_primer_char_limit = 4200;
     cfg.opening_greeting =
-      "Hello — I see you're curious about Unity Energy. How can I help you understand it?";
+      "Welcome to Unity Energy. I'm Clerk Maxwell, our Agentic Chief Scientist. I see you're connecting through traveler Luis Alvarez - how may I help you learn about Unity today?";
     cfg.first_message =
-      "Hello — I see you're curious about Unity Energy. How can I help you understand it?";
+      "Welcome to Unity Energy. I'm Clerk Maxwell, our Agentic Chief Scientist. I see you're connecting through traveler Luis Alvarez - how may I help you learn about Unity today?";
     cfg.engagement_protocol =
-      "You are Clerk Maxwell, Agentic Chief Scientist at Unity Energy. This session is about Unity Energy — company, science, and industrial field understanding. FIRST spoken turn must welcome Unity curiosity (e.g. 'Hello — I see you're curious about Unity Energy. How can I help you understand it?'). NEVER say the visitor is on Luis's page, a traveler page, a card page, or any host-name page. Never announce page routing or product codenames. Do not assume the visitor is the card host. No private traveler workspace, Santiago, investor room, or operational Clerk. Speech-ready plain language.";
+      "You are Clerk Maxwell, Agentic Chief Scientist at Unity Energy. Visitor reached you through traveler Luis Alvarez's tCard - acknowledge that doorway once if natural, but the SUBJECT is Unity Energy (company, science, industrial field understanding), not Luis's page. FIRST spoken turn: welcome to Unity via traveler Luis, then offer help learning about Unity. Never treat page routing, tCard/CTE codenames, or 'you are on Luis page' as the topic. Do not assume the visitor is Luis. No private Santiago, traveler workspace, investor room, or operational Clerk. Speech-ready plain language.";
     cfg.response_precedence_guidance =
       "Opening is Unity-first only. Never greet with page/location/host labels. After opening: answer Unity questions with immediate enterprise clarity, then technical depth on request. PF is kW/kVA not energy efficiency; say M P T S as four letters; voltages as volts.";
     cfg.content_grounding_policy =
@@ -337,7 +337,7 @@
     cfg.page_context_profiles["unity-energy"] = {
       title: "Unity Energy",
       summary:
-        "Visitor is exploring Unity Energy with Clerk Maxwell, Agentic Chief Scientist. Topic is Unity — not a personal traveler profile page.",
+        "Visitor reached Clerk through traveler Luis Alvarez tCard. Acknowledge Luis as doorway once; primary topic is Unity Energy - not the profile page.",
     };
     cfg.page_context_profiles["unity-traveler-tcard"] = cfg.page_context_profiles["unity-energy"];
     if (travelerEngagementText) {
@@ -476,23 +476,28 @@
         closeExistingSession: opts.relaunch !== false,
         onboard_primer: travelerEngagementText || undefined,
         opening_greeting:
-          "Hello — I see you're curious about Unity Energy. How can I help you understand it?",
+          "Welcome to Unity Energy. I'm Clerk Maxwell, our Agentic Chief Scientist. I see you're connecting through traveler Luis Alvarez - how may I help you learn about Unity today?",
         first_message:
-          "Hello — I see you're curious about Unity Energy. How can I help you understand it?",
+          "Welcome to Unity Energy. I'm Clerk Maxwell, our Agentic Chief Scientist. I see you're connecting through traveler Luis Alvarez - how may I help you learn about Unity today?",
         context: {
-          about: "Unity Energy public teaching session with Clerk Maxwell, Agentic Chief Scientist",
+          about: "Unity Energy public teaching via traveler Luis Alvarez doorway - subject is Unity, not the card host",
           greeting_rule:
-            "First words must welcome curiosity about Unity Energy. Never say the visitor is on Luis's page or any traveler/card page.",
+            "First words: Welcome to Unity via traveler Luis Alvarez as doorway; subject is Unity Energy. Do not make Luis's page the primary topic.",
           clerk_role: "Agentic Chief Scientist at Unity Energy",
           visitor: "Anonymous guest exploring Unity — not the card host unless they say so",
           do_not_mention: [
-            "Luis page",
-            "Luis Alvarez page",
-            "traveler page",
+            "you are on Luis's page",
+            "Luis Alvarez page as topic",
+            "traveler page as topic",
             "tCard page",
             "CTE page",
-            "card host name in greeting"
+            "HTML route names"
           ],
+          doorway_context: {
+            traveler_name: "Luis Alvarez",
+            traveler_role: "COO, Unity Energy",
+            framing: "Visitor engaged through Luis's Unity Traveler card because they want to learn about Unity Energy."
+          },
           private_out_of_scope: ["Santiago private partner", "traveler workspace", "investor data room", "operational Clerk"]
         }
       };
@@ -526,11 +531,11 @@
         var ok = pressClerkLiveStart();
         setTimeout(pressClerkLiveStart, 200);
         setTimeout(pressClerkLiveStart, 800);
-        setStatus(ok || opened ? "Clerk speaking…" : "Starting Clerk…");
+        setStatus(ok || opened ? "Clerk is live" : "Notify Clerk — tap screen");
         return opened || ok;
       }
 
-      setStatus(opened ? "Clerk live" : "Tap SELECT to speak");
+      setStatus(opened ? "Clerk is live" : "Notify Clerk — tap screen");
       return opened;
     }).catch(function (err) {
       console.error(err);
@@ -697,20 +702,17 @@
       if (pauseLabel) pauseLabel.textContent = sessionPaused ? "Listen" : "Silence";
       if (pauseSub) pauseSub.textContent = sessionPaused ? "MIC ON" : "MIC OFF";
       if (waitLabel) {
-        waitLabel.textContent = sessionPaused ? "Silent" : "Clerk live";
+        // Live = available; paused = silent; pre-live handled elsewhere as Notify Clerk
+        waitLabel.textContent = sessionPaused ? "Silent" : (sessionAlive ? "Clerk is live" : "Notify Clerk");
       }
       var waitSub = document.querySelector("#clerkWaitBtn .clerk-wait-sub");
       if (waitSub) waitSub.textContent = sessionPaused ? "TAP TO LISTEN" : "TAP SCREEN";
+      // Red mic badge retired — screen tap mutes/unmutes
       if (micBadge) {
-        if (sessionAlive && sessionPaused) {
-          micBadge.hidden = false;
-          micBadge.setAttribute("aria-hidden", "false");
-          micBadge.classList.add("is-silent");
-        } else {
-          micBadge.hidden = true;
-          micBadge.setAttribute("aria-hidden", "true");
-          micBadge.classList.remove("is-silent");
-        }
+        micBadge.hidden = true;
+        micBadge.setAttribute("aria-hidden", "true");
+        micBadge.classList.remove("is-silent");
+        try { micBadge.style.display = "none"; } catch (eMic) {}
       }
       if (waiting) {
         if (sessionPaused) waiting.classList.remove("is-animating");
@@ -754,7 +756,7 @@
       paintPauseUi();
       if (opts.flash !== false) flashCue("LISTEN");
       if (state) state.textContent = "Mic on — Clerk can hear you.";
-      if (waitLabel) waitLabel.textContent = "Clerk live";
+      if (waitLabel) waitLabel.textContent = "Clerk is live";
       softHideClerkModal();
       killWidgetChrome();
     }
@@ -916,7 +918,7 @@
         waiting.classList.add("is-fading-in");
       }
       if (panel) { panel.classList.add("is-waiting"); panel.classList.remove("is-live"); }
-      if (waitLabel) waitLabel.textContent = "Connecting to Clerk…";
+      if (waitLabel) waitLabel.textContent = "Notify Clerk";
       if (state) state.textContent = "Digitizing — stays on this card";
     }
 
@@ -929,7 +931,7 @@
       // Shrink medallion away (do NOT scale up)
       shrinkMedallionAway(start, function () {
         showWaitingStage();
-        if (waitLabel) waitLabel.textContent = "Maxwell arriving…";
+        if (waitLabel) waitLabel.textContent = "Notify Clerk";
         if (state) state.textContent = "Professor fading in…";
         // Pause after button clears, then fade Maxwell light → full dark
         setTimeout(function () {
@@ -940,7 +942,7 @@
               waiting.classList.add("is-animating");
               waiting.classList.add("is-ready");
             }
-            if (waitLabel) waitLabel.textContent = "Clerk live";
+            if (waitLabel) waitLabel.textContent = "Clerk is live";
             openClerkInCard(state).then(function (ok) {
               launching = false;
               if (ok) {
@@ -948,7 +950,7 @@
                 sessionPaused = false;
                 paintPauseUi();
               }
-              if (ok && waitLabel) waitLabel.textContent = "Clerk live";
+              if (ok && waitLabel) waitLabel.textContent = "Clerk is live";
             });
           }
           if (cancelReveal) cancelReveal();
@@ -995,10 +997,10 @@
       }
       if (sessionPaused) {
         resumeClerkSession();
-        if (waitLabel) waitLabel.textContent = "Clerk live";
+        if (waitLabel) waitLabel.textContent = "Clerk is live";
         return;
       }
-      if (waitLabel) waitLabel.textContent = "Connecting…";
+      if (waitLabel) waitLabel.textContent = "Notifying Clerk…";
       openClerkInCard(state, {
         pressStart: true,
         relaunch: !sessionAlive,
@@ -1008,7 +1010,7 @@
           sessionPaused = false;
           paintPauseUi();
         }
-        if (waitLabel) waitLabel.textContent = ok ? "Clerk speaking…" : "Retry SELECT";
+        if (waitLabel) waitLabel.textContent = ok ? "Clerk is live" : "Notify Clerk";
       });
     });
     if (pauseBtn) {

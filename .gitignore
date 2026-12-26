@@ -3,3 +3,13 @@
 *.log
 .idea/
 .vscode/
+
+# local / private noise
+_local_archive/
+**/*.bak
+**/*.bak-*
+**/*truncated*
+.DS_Store
+**/data/workspace/
+**/.env
+**/*.env
