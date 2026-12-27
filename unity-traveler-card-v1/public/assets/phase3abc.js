@@ -774,6 +774,59 @@ voiceReady = loadScript("/public_release_flags.js?v=tcard-4")
     hostMicArmPromise = null;
   }
 
+  /** Visible coach line on the live Discuss stage (entrance #clerkState is hidden). */
+  function setDiscussCoach(msg, opts) {
+    opts = opts || {};
+    var text = String(msg || "").trim();
+    var hint = document.getElementById("clerkTapHint");
+    var state = document.getElementById("clerkState");
+    var nbStatus = document.getElementById("clerkNotebooksStatus");
+    if (hint) {
+      hint.hidden = false;
+      hint.removeAttribute("hidden");
+      hint.textContent = text;
+      hint.classList.toggle("is-coach-alert", !!opts.alert);
+    }
+    if (state) state.textContent = text;
+    if (opts.alsoNotebooks && nbStatus) {
+      nbStatus.hidden = false;
+      nbStatus.removeAttribute("hidden");
+      nbStatus.textContent = text;
+    }
+  }
+
+  function micPermissionHelpText(err) {
+    var host = (location && location.hostname) || "this site";
+    var isIOS = false;
+    try {
+      isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent || "") ||
+        (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+    } catch (eI) {}
+    var name = "";
+    try { name = err && (err.name || err.message) ? String(err.name || err.message) : ""; } catch (eN) {}
+    if (/NotAllowed|Permission|denied|Dismissed/i.test(name) || !name) {
+      if (isIOS) {
+        return (
+          "iPhone needs microphone permission. When Safari asks, tap Allow. " +
+          "If no popup: tap aA left of the address bar → Website Settings → Microphone → Allow, " +
+          "then tap Notify Clerk again. (Site: " + host + ")"
+        );
+      }
+      return (
+        "Microphone is blocked for " + host + ". Tap Allow on the browser prompt. " +
+        "If you already denied it, open the lock/tune icon in the address bar → Microphone → Allow, " +
+        "then tap Notify Clerk again."
+      );
+    }
+    if (/NotFound|DevicesNotFound/i.test(name)) {
+      return "No microphone found on this device.";
+    }
+    if (/NotReadable|TrackStart|Abort/i.test(name)) {
+      return "Microphone is busy in another app. Close other calls, then tap Notify Clerk again.";
+    }
+    return "Could not open the microphone (" + name + "). Tap Notify Clerk again after allowing access.";
+  }
+
   /** Programmatic + gesture: press widget Start so Live getUserMedia is allowed */
   function pressClerkLiveStart() {
     reviveClerkVoiceModalShell();
@@ -2144,7 +2197,9 @@ function postToTcardLive(type, payload) {
       shrinkMedallionAway(start, function () {
         showWaitingStage();
         if (waitLabel) waitLabel.textContent = "Notify Clerk";
-        if (state) state.textContent = "Professor is ready — tap Notify Clerk to open the microphone.";
+        var waitSub0 = document.querySelector("#clerkWaitBtn .clerk-wait-sub");
+        if (waitSub0) waitSub0.textContent = "TAP TO START";
+        setDiscussCoach("Tap Notify Clerk. Safari will ask for your microphone — choose Allow to talk with Professor Maxwell.");
 
         // Prefetch voice stack + COS quietly (no getUserMedia)
         ensureClerkVoiceStack().catch(function () {});
@@ -2163,9 +2218,9 @@ function postToTcardLive(type, payload) {
               waiting.classList.add("is-ready");
             }
             if (waitLabel) waitLabel.textContent = "Notify Clerk";
-            if (state) {
-              state.textContent = "Tap Notify Clerk to speak with Professor Maxwell.";
-            }
+            var waitSub1 = document.querySelector("#clerkWaitBtn .clerk-wait-sub");
+            if (waitSub1) waitSub1.textContent = "TAP TO START";
+            setDiscussCoach("Ready. Tap Notify Clerk → when Safari asks for Microphone, tap Allow → Professor speaks first.");
             paintPauseUi();
             // Do NOT open Live modal on enter — that starts iframe races.
             // Notify Clerk (step 2) opens shell + mic + Live in one gesture.
@@ -2205,21 +2260,23 @@ function postToTcardLive(type, payload) {
       var host = location.hostname || "";
       var isLocal = host === "localhost" || host === "127.0.0.1";
       if (!secure && !isLocal) {
-        if (state) {
-          state.textContent = "Mic needs https or 127.0.0.1 — open http://127.0.0.1:8802/unity/luis/";
-        }
-        if (waitLabel) waitLabel.textContent = "Use 127.0.0.1";
+        if (waitLabel) waitLabel.textContent = "Need HTTPS";
+        setDiscussCoach(
+          "Microphone only works on a secure page (https). Open https://cognitiontraveler.com/unity/luis/ in Safari.",
+          { alert: true }
+        );
         return;
       }
       if (sessionPaused) {
         resumeClerkSession();
         if (waitLabel) waitLabel.textContent = "Clerk is live";
+        setDiscussCoach("Professor is listening — speak when ready.");
         return;
       }
       // Already connected — nudge greeting only, do not restart Live (kills mic)
       if (sessionAlive && (tcardDirectLive.started || tcardLiveLaunchDone)) {
         if (waitLabel) waitLabel.textContent = "Clerk is live";
-        if (state) state.textContent = "Professor is with you — speak when ready.";
+        setDiscussCoach("Professor is with you — speak when ready.");
         try {
           postToTcardLive("unlock_audio", {});
           postToTcardLive("force_greeting", {});
@@ -2227,22 +2284,31 @@ function postToTcardLive(type, payload) {
         return;
       }
 
-      if (waitLabel) waitLabel.textContent = "Allow mic…";
-      if (state) state.textContent = "Allow the microphone, then Professor will greet you.";
+      if (waitLabel) waitLabel.textContent = "Safari: Allow";
+      var waitSub = document.querySelector("#clerkWaitBtn .clerk-wait-sub");
+      if (waitSub) waitSub.textContent = "SYSTEM PROMPT";
+      setDiscussCoach(
+        "Safari will ask for the microphone — tap Allow on the system popup. Professor greets you next.",
+        { alert: false }
+      );
 
       // STEP 2: Notify Clerk gesture → mic permission + DIRECT Live in #clerkFrame (no widget modal).
+      var micErr = null;
       armHostMicrophone()
-        .catch(function () { return null; })
+        .catch(function (err) {
+          micErr = err || new Error("NotAllowedError");
+          return null;
+        })
         .then(function (granted) {
           if (!granted) {
-            if (waitLabel) waitLabel.textContent = "Allow mic";
-            if (state) {
-              state.textContent =
-                "Microphone blocked — Allow for 127.0.0.1, then tap Notify Clerk again.";
-            }
+            if (waitLabel) waitLabel.textContent = "Tap Allow";
+            if (waitSub) waitSub.textContent = "THEN RETRY";
+            setDiscussCoach(micPermissionHelpText(micErr), { alert: true });
             return;
           }
           if (waitLabel) waitLabel.textContent = "Connecting…";
+          if (waitSub) waitSub.textContent = "STARTING";
+          setDiscussCoach("Microphone allowed — starting Professor Maxwell…");
           // Do not use clerk_voice_widget modal — it reloads/cancels and kills the mic LED.
           return startTcardDirectLive(state).then(function (ok) {
             if (ok) {
@@ -2251,11 +2317,12 @@ function postToTcardLive(type, payload) {
               paintPauseUi();
             }
             if (waitLabel) waitLabel.textContent = ok ? "Connecting…" : "Notify Clerk";
-            if (state) {
-              state.textContent = ok
-                ? "Mic granted — starting Professor…"
-                : "Tap Notify Clerk again.";
-            }
+            if (waitSub) waitSub.textContent = ok ? "STARTING" : "TAP TO START";
+            setDiscussCoach(
+              ok
+                ? "Connected — Professor will speak first. You can talk after he greets you."
+                : "Connection stalled — tap Notify Clerk once more."
+            );
           });
         });
     });
