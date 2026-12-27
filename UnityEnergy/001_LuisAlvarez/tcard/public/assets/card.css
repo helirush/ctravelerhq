@@ -17508,3 +17508,44 @@ body[data-tcard="luis"] #panel-speak #clerkLoadMemoryBtn {
   border-radius: 10px;
   padding: 0.55rem 0.7rem;
 }
+
+/* ===== Discuss coach message: white on dark chip (readable) ===== */
+.p2-panel-speak .clerk-tap-hint,
+.p2-panel-speak #clerkTapHint,
+.p2-panel-speak.is-waiting .clerk-tap-hint,
+.p2-panel-speak.is-waiting #clerkTapHint,
+.p2-panel-speak .clerk-tap-hint.is-coach-alert,
+.p2-panel-speak #clerkTapHint.is-coach-alert {
+  display: block !important;
+  visibility: visible !important;
+  opacity: 1 !important;
+  color: #ffffff !important;
+  -webkit-text-fill-color: #ffffff !important;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.55) !important;
+  background: rgba(8, 18, 14, 0.88) !important;
+  border: 1px solid rgba(226, 200, 120, 0.55) !important;
+  border-radius: 12px !important;
+  padding: 0.55rem 0.7rem !important;
+  margin: 0.4rem 0 0.15rem !important;
+  font-size: 0.72rem !important;
+  font-weight: 650 !important;
+  letter-spacing: 0.02em !important;
+  line-height: 1.35 !important;
+  max-width: 100% !important;
+  box-sizing: border-box !important;
+  z-index: 12 !important;
+}
+.p2-panel-speak .clerk-tap-hint strong,
+.p2-panel-speak #clerkTapHint strong {
+  color: #e2c878 !important;
+  -webkit-text-fill-color: #e2c878 !important;
+  font-weight: 800 !important;
+}
+.p2-panel-speak .clerk-notebooks-status,
+.p2-panel-speak #clerkNotebooksStatus {
+  color: #ffffff !important;
+  -webkit-text-fill-color: #ffffff !important;
+  background: rgba(8, 18, 14, 0.82) !important;
+  border-radius: 8px !important;
+  padding: 0.35rem 0.5rem !important;
+}
