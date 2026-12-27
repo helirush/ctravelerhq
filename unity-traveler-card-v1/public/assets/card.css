@@ -17549,3 +17549,15 @@ body[data-tcard="luis"] #panel-speak #clerkLoadMemoryBtn {
   border-radius: 8px !important;
   padding: 0.35rem 0.5rem !important;
 }
+
+/* Save COM pill */
+.p2-panel-speak .clerk-vol-pill--com,
+.p2-panel-speak #clerkSaveComBtn {
+  border-color: rgba(226, 200, 120, 0.75) !important;
+  color: #e2c878 !important;
+}
+.p2-panel-speak .clerk-notebooks-vols {
+  flex-wrap: wrap !important;
+  justify-content: center !important;
+  gap: 0.35rem !important;
+}

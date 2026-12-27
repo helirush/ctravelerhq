@@ -882,6 +882,238 @@ voiceReady = loadScript("/public_release_flags.js?v=tcard-4")
     bound: false,
   };
 
+  /* ===== Mobile Professor session memory (CES recall + COM export) =====
+   * On-device only (localStorage). Durable Maxwellian file = export COM then
+   * file under CognitionTraveler/MobileProfessor/Communication/ (not Director Hall).
+   */
+  var tcardPmMemory = {
+    storageKey: "tcard_pm_memory_v1",
+    maxPacks: 12,
+    maxTurnsPerPack: 80,
+    maxRecallChars: 3200,
+    active: null
+  };
+
+  function pmNowIso() {
+    try { return new Date().toISOString(); } catch (e) { return ""; }
+  }
+
+  function pmStampSlug() {
+    var d = new Date();
+    function z(n) { return (n < 10 ? "0" : "") + n; }
+    var y = String(d.getUTCFullYear()).slice(2);
+    return y + z(d.getUTCMonth() + 1) + z(d.getUTCDate());
+  }
+
+  function pmLoadStore() {
+    try {
+      var raw = localStorage.getItem(tcardPmMemory.storageKey);
+      if (!raw) return { version: 1, packs: [] };
+      var o = JSON.parse(raw);
+      if (!o || !Array.isArray(o.packs)) return { version: 1, packs: [] };
+      return o;
+    } catch (e) {
+      return { version: 1, packs: [] };
+    }
+  }
+
+  function pmSaveStore(store) {
+    try {
+      localStorage.setItem(tcardPmMemory.storageKey, JSON.stringify(store));
+      return true;
+    } catch (e) {
+      console.warn("[tCard] pm memory save failed", e);
+      return false;
+    }
+  }
+
+  function pmStartActiveSession() {
+    if (tcardPmMemory.active && tcardPmMemory.active.turns && tcardPmMemory.active.turns.length) {
+      return tcardPmMemory.active;
+    }
+    tcardPmMemory.active = {
+      id: "pm-" + Date.now(),
+      started_at: pmNowIso(),
+      ended_at: "",
+      surface: "tcard-mobile-professor",
+      host: (location && location.host) || "",
+      traveler: "luis",
+      turns: [],
+      summary: ""
+    };
+    return tcardPmMemory.active;
+  }
+
+  function pmRecordTurn(role, text) {
+    var body = String(text || "").replace(/\s+/g, " ").trim();
+    if (!body) return;
+    var r = String(role || "unknown").toLowerCase();
+    if (r !== "user" && r !== "assistant") r = "other";
+    var sess = pmStartActiveSession();
+    var last = sess.turns.length ? sess.turns[sess.turns.length - 1] : null;
+    if (last && last.role === r && last.text === body) return;
+    sess.turns.push({ t: pmNowIso(), role: r, text: body.slice(0, 4000) });
+    if (sess.turns.length > tcardPmMemory.maxTurnsPerPack) {
+      sess.turns = sess.turns.slice(-tcardPmMemory.maxTurnsPerPack);
+    }
+  }
+
+  function pmBuildSummary(sess) {
+    sess = sess || tcardPmMemory.active;
+    if (!sess || !sess.turns || !sess.turns.length) return "No spoken turns captured in this Discuss session.";
+    var userQs = [];
+    var asstBits = [];
+    sess.turns.forEach(function (tr) {
+      if (tr.role === "user") userQs.push(tr.text);
+      else if (tr.role === "assistant") asstBits.push(tr.text);
+    });
+    var lines = [];
+    lines.push("Discuss turns: " + sess.turns.length + " (visitor " + userQs.length + " · professor " + asstBits.length + ").");
+    if (userQs.length) {
+      lines.push("Visitor topics:");
+      userQs.slice(-8).forEach(function (q, i) {
+        lines.push("  " + (i + 1) + ". " + q.slice(0, 220));
+      });
+    }
+    if (asstBits.length) {
+      lines.push("Professor highlights:");
+      asstBits.slice(-6).forEach(function (a, i) {
+        lines.push("  " + (i + 1) + ". " + a.slice(0, 220));
+      });
+    }
+    lines.push("CES recall: keep these topics ready without re-briefing the full conversation.");
+    return lines.join("\n");
+  }
+
+  function pmFinalizeActive(opts) {
+    opts = opts || {};
+    var sess = tcardPmMemory.active;
+    if (!sess) return null;
+    if (!sess.turns || !sess.turns.length) {
+      if (!opts.keepEmpty) {
+        tcardPmMemory.active = null;
+        return null;
+      }
+    }
+    sess.ended_at = pmNowIso();
+    sess.summary = pmBuildSummary(sess);
+    var store = pmLoadStore();
+    store.packs = store.packs.filter(function (p) { return p && p.id !== sess.id; });
+    store.packs.unshift(sess);
+    if (store.packs.length > tcardPmMemory.maxPacks) store.packs = store.packs.slice(0, tcardPmMemory.maxPacks);
+    pmSaveStore(store);
+    tcardPmMemory.active = null;
+    return sess;
+  }
+
+  function pmRecallBlock() {
+    var store = pmLoadStore();
+    if (!store.packs || !store.packs.length) return "";
+    var parts = [];
+    parts.push("# PRIOR MOBILE PROFESSOR DISCUSS (same-device CES recall)");
+    parts.push("Use as continuity for this visitor/operator on this device. Do not invent sessions that are not listed. Prefer newest packs.");
+    var used = 0;
+    for (var i = 0; i < store.packs.length && i < 5; i++) {
+      var pk = store.packs[i];
+      if (!pk) continue;
+      var block = "## Pack " + (i + 1) + " · " + (pk.started_at || "") + "\n" + (pk.summary || "(no summary)");
+      if (used + block.length > tcardPmMemory.maxRecallChars) break;
+      parts.push(block);
+      used += block.length;
+    }
+    return parts.join("\n\n").trim();
+  }
+
+  function pmBuildComMarkdown(sess) {
+    sess = sess || null;
+    if (!sess) {
+      var store = pmLoadStore();
+      sess = store.packs && store.packs[0];
+    }
+    if (!sess) return "";
+    var stamp = pmStampSlug();
+    var title = "Mike_Field_Discuss";
+    var lines = [];
+    lines.push("# PROFESSOR_MOBILE_COM_" + stamp + "r0_" + title);
+    lines.push("");
+    lines.push("**FROM:** PROFESSOR MAXWELL (Mobile Traveler)");
+    lines.push("**TO:** MIKE · COVE (field continuity)");
+    lines.push("**DATE:** " + (sess.ended_at || sess.started_at || pmNowIso()));
+    lines.push("**SURFACE:** tCard Discuss · " + (sess.host || ""));
+    lines.push("**TRAVELER_DOOR:** " + (sess.traveler || "luis"));
+    lines.push("**SESSION_ID:** " + (sess.id || ""));
+    lines.push("**LANE:** CognitionTraveler/MobileProfessor/Communication/");
+    lines.push("**NOT:** Maxwellian/DirectorLibrary (Hall) — different professor surface");
+    lines.push("");
+    lines.push("## Summary");
+    lines.push("");
+    lines.push(sess.summary || pmBuildSummary(sess));
+    lines.push("");
+    lines.push("## Transcript (captured)");
+    lines.push("");
+    (sess.turns || []).forEach(function (tr) {
+      var who = tr.role === "user" ? "VISITOR" : (tr.role === "assistant" ? "PROFESSOR" : String(tr.role || "").toUpperCase());
+      lines.push("**" + who + "** · " + (tr.t || ""));
+      lines.push(tr.text || "");
+      lines.push("");
+    });
+    lines.push("## Filing");
+    lines.push("");
+    lines.push("Save this file to:");
+    lines.push("`eestream/eWebmaster/CognitionTraveler/MobileProfessor/Communication/`");
+    lines.push("");
+    lines.push("On-device recall key: `tcard_pm_memory_v1`");
+    lines.push("");
+    return lines.join("\n");
+  }
+
+  function pmDownloadCom(sess) {
+    var md = pmBuildComMarkdown(sess);
+    if (!md) {
+      setDiscussCoach("No discussion captured yet — talk with Professor first, then Save COM.", { alert: true });
+      return false;
+    }
+    var stamp = pmStampSlug();
+    var name = "PROFESSOR_MOBILE_COM_" + stamp + "r0_Mike_Field_Discuss.md";
+    try {
+      var blob = new Blob([md], { type: "text/markdown;charset=utf-8" });
+      var url = URL.createObjectURL(blob);
+      var a = document.createElement("a");
+      a.href = url;
+      a.download = name;
+      document.body.appendChild(a);
+      a.click();
+      setTimeout(function () {
+        try { URL.revokeObjectURL(url); } catch (e0) {}
+        try { a.remove(); } catch (e1) {}
+      }, 800);
+      setDiscussCoach("COM downloaded: " + name + " — file under MobileProfessor/Communication/ for Maxwellian keep.");
+      return true;
+    } catch (e) {
+      console.warn("[tCard] COM download failed", e);
+      setDiscussCoach("Could not download COM on this browser — copy from console if needed.", { alert: true });
+      return false;
+    }
+  }
+
+  function pmInjectRecallIntoCfg(cfg) {
+    if (!cfg) return cfg;
+    var recall = pmRecallBlock();
+    if (!recall) return cfg;
+    var add = "\n\n" + recall;
+    function appendField(key, cap) {
+      if (typeof cfg[key] !== "string") return;
+      var next = (cfg[key] || "") + add;
+      if (cap && next.length > cap) next = next.slice(0, cap - 1) + "…";
+      cfg[key] = next;
+    }
+    appendField("system_prompt_text", 6000);
+    appendField("instructions", 6000);
+    cfg.mobile_professor_recall_chars = recall.length;
+    return cfg;
+  }
+
+
   function getTcardLiveFrame() {
     var live = document.getElementById("clerkLive");
     var frame = document.getElementById("clerkFrame");
@@ -1218,6 +1450,7 @@ voiceReady = loadScript("/public_release_flags.js?v=tcard-4")
     cfg.session_context = "";
     cfg.maxwellian_knowledge_seed = "";
     cfg.instructions = mintInstructions;
+    try { pmInjectRecallIntoCfg(cfg); mintInstructions = cfg.system_prompt_text || cfg.instructions || mintInstructions; } catch (ePmI) {}
     cfg.knowledge_threshold_mint = KNOWLEDGE_THRESHOLDS.mintHardCap;
     cfg.knowledge_digest_chars = digest ? digest.length : 0;
 
@@ -1246,6 +1479,7 @@ voiceReady = loadScript("/public_release_flags.js?v=tcard-4")
       session_context: "",
       maxwellian_knowledge_seed: ""
     };
+    try { pmInjectRecallIntoCfg(connectConfig); } catch (ePmC) {}
 
     var launchSession = {
       characterId: "clerk-maxwell",
@@ -1340,6 +1574,7 @@ function postToTcardLive(type, payload) {
             : "Professor is welcoming you…";
         }
         if (typ === "session_started") {
+          try { pmStartActiveSession(); } catch (ePm0) {}
           // Live owns mic now — release host arm tracks so only one owner
           try { releaseHostMicAfterLiveOwns(); } catch (eRel) {}
           try { releaseHostMicrophoneArm(); } catch (eRel2) {}
@@ -1374,7 +1609,10 @@ function postToTcardLive(type, payload) {
       }
       if (typ === "transcript_message") {
         var role = "";
+        var ttext = "";
         try { role = String((d.payload && d.payload.role) || "").toLowerCase(); } catch (eR) {}
+        try { ttext = String((d.payload && (d.payload.text || d.payload.transcript || d.payload.content)) || ""); } catch (eT) {}
+        try { pmRecordTurn(role, ttext); } catch (eRec) {}
         if (role === "user") {
           var wlU = document.getElementById("clerkWaitLabel");
           if (wlU) wlU.textContent = "Working…";
@@ -2110,6 +2348,8 @@ function postToTcardLive(type, payload) {
       sessionAlive = false;
       sessionPaused = false;
       micMuted = false;
+      var closedPack = null;
+      try { closedPack = pmFinalizeActive(); } catch (ePmF) { closedPack = null; }
       try { tcardLiveLaunchDone = false; tcardLiveLaunchInFlight = false; } catch (eFlags) {}
       try { hideTcardLiveFrame(); } catch (eHide) {}
       try { releaseHostMicrophoneArm(); } catch (eArm) {}
@@ -2138,6 +2378,14 @@ function postToTcardLive(type, payload) {
         });
       } catch (e) {}
       if (state) state.textContent = "Discussion ended. Begin again when ready.";
+      if (closedPack) {
+        try {
+          setDiscussCoach(
+            "Session saved on this device (" + (closedPack.turns ? closedPack.turns.length : 0) +
+            " turns). Tap Save COM to download Maxwellian COM, or Notify Clerk later — he will recall this pack."
+          );
+        } catch (eCoach) {}
+      }
     }
 
     // Exit ends session; Return / leave-panel pauses and keeps Clerk alive
@@ -2357,6 +2605,30 @@ function postToTcardLive(type, payload) {
     }
     bindNotebookVol("clerkVol1Btn", 1);
     bindNotebookVol("clerkVol2Btn", 2);
+    var saveComBtn = $("clerkSaveComBtn");
+    if (saveComBtn && !saveComBtn.__tcardBound) {
+      saveComBtn.__tcardBound = true;
+      saveComBtn.addEventListener("click", function (ev) {
+        if (ev) {
+          try { ev.preventDefault(); ev.stopPropagation(); } catch (_e) {}
+        }
+        var pack = null;
+        try {
+          if (tcardPmMemory.active && tcardPmMemory.active.turns && tcardPmMemory.active.turns.length) {
+            // snapshot without clearing active mid-call
+            pack = JSON.parse(JSON.stringify(tcardPmMemory.active));
+            pack.ended_at = pmNowIso();
+            pack.summary = pmBuildSummary(pack);
+            var store = pmLoadStore();
+            store.packs = store.packs.filter(function (x) { return x && x.id !== pack.id; });
+            store.packs.unshift(pack);
+            if (store.packs.length > tcardPmMemory.maxPacks) store.packs = store.packs.slice(0, tcardPmMemory.maxPacks);
+            pmSaveStore(store);
+          }
+        } catch (eSnap) {}
+        pmDownloadCom(pack || null);
+      });
+    }
     // Tap stage (not controls) = pause / resume Clerk speaking
     if (tapStage) {
       tapStage.addEventListener("click", function (ev) {
