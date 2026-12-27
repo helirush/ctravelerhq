@@ -17277,3 +17277,223 @@ body[data-tcard="luis"] #panel-speak .clerk-memory-row,
 body[data-tcard="luis"] #panel-speak #clerkLoadMemoryBtn {
   display: none !important;
 }
+
+
+/* ===== Info Hero Close FINAL LOCK (About / CP / Unity / Maxwellian share #aboutTravelerClose)
+   Cause of jump: older absolute seat rules + mixed transform/translateY/hover thrash.
+   Contract: fixed seat; hover/focus/active = scale(1.25) ONLY. No translate. No top/right change.
+*/
+.face-traveler .about-traveler-sheet--hero .about-traveler-head--over,
+.face-traveler .about-traveler-head.about-traveler-head--over,
+.face-traveler #aboutTravelerPanel .about-traveler-head {
+  display: grid !important;
+  grid-template-columns: 1fr auto !important;
+  align-items: start !important;
+  column-gap: 0.35rem !important;
+  position: relative !important;
+  /* keep overlays on hero; do not center-flex the disc away */
+  min-height: 2.7rem !important;
+  padding: 0.35rem 0.35rem 0.25rem 0.35rem !important;
+  box-sizing: border-box !important;
+  pointer-events: none !important; /* title inert; close re-enables */
+}
+.face-traveler .about-traveler-sheet--hero .about-traveler-kicker,
+.face-traveler .about-traveler-sheet--hero #aboutTravelerTitle {
+  grid-column: 1 !important;
+  justify-self: center !important;
+  width: 100% !important;
+  pointer-events: none !important;
+}
+.face-traveler .about-traveler-sheet--hero #aboutTravelerClose.td-close-simple,
+.face-traveler .about-traveler-sheet--hero #aboutTravelerClose.about-traveler-close,
+.face-traveler .about-traveler-sheet--hero button#aboutTravelerClose,
+.face-traveler #aboutTravelerClose.td-close-simple,
+.face-traveler #aboutTravelerClose.about-traveler-close,
+.face-traveler button#aboutTravelerClose,
+#aboutTravelerClose.td-close-simple,
+#aboutTravelerClose {
+  appearance: none !important;
+  -webkit-appearance: none !important;
+  grid-column: 2 !important;
+  justify-self: end !important;
+  align-self: start !important;
+  /* NOT absolute — grid seat kills translateY/top thrash */
+  position: relative !important;
+  top: 0 !important;
+  right: 0 !important;
+  left: auto !important;
+  bottom: auto !important;
+  inset: auto !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  width: 2.55rem !important;
+  height: 2.55rem !important;
+  min-width: 2.55rem !important;
+  min-height: 2.55rem !important;
+  max-width: 2.55rem !important;
+  max-height: 2.55rem !important;
+  border-radius: 50% !important;
+  border: 1.5px solid #c7a24a !important;
+  background: #ffffff !important;
+  background-image: none !important;
+  box-shadow:
+    0 0 0 0.5px rgba(154, 122, 50, 0.2),
+    inset 0 0.5px 0 rgba(255, 255, 255, 1) !important;
+  display: grid !important;
+  place-items: center !important;
+  cursor: pointer !important;
+  pointer-events: auto !important;
+  z-index: 8 !important;
+  overflow: visible !important;
+  transform: none !important;
+  transform-origin: center center !important;
+  -webkit-transform-origin: center center !important;
+  transition: transform 0.16s ease, border-color 0.16s ease, box-shadow 0.16s ease !important;
+  filter: none !important;
+  will-change: transform !important;
+}
+.face-traveler .about-traveler-sheet--hero #aboutTravelerClose.td-close-simple:hover,
+.face-traveler .about-traveler-sheet--hero #aboutTravelerClose.td-close-simple:focus-visible,
+.face-traveler .about-traveler-sheet--hero #aboutTravelerClose.td-close-simple:active,
+.face-traveler .about-traveler-sheet--hero #aboutTravelerClose.about-traveler-close:hover,
+.face-traveler .about-traveler-sheet--hero #aboutTravelerClose.about-traveler-close:focus-visible,
+.face-traveler .about-traveler-sheet--hero #aboutTravelerClose.about-traveler-close:active,
+.face-traveler .about-traveler-sheet--hero button#aboutTravelerClose:hover,
+.face-traveler .about-traveler-sheet--hero button#aboutTravelerClose:focus-visible,
+.face-traveler .about-traveler-sheet--hero button#aboutTravelerClose:active,
+.face-traveler #aboutTravelerClose.td-close-simple:hover,
+.face-traveler #aboutTravelerClose.td-close-simple:focus-visible,
+.face-traveler #aboutTravelerClose.td-close-simple:active,
+.face-traveler #aboutTravelerClose:hover,
+.face-traveler #aboutTravelerClose:focus-visible,
+.face-traveler #aboutTravelerClose:active,
+#aboutTravelerClose.td-close-simple:hover,
+#aboutTravelerClose.td-close-simple:focus-visible,
+#aboutTravelerClose.td-close-simple:active,
+#aboutTravelerClose:hover,
+#aboutTravelerClose:focus-visible,
+#aboutTravelerClose:active {
+  /* seat unchanged */
+  position: relative !important;
+  top: 0 !important;
+  right: 0 !important;
+  left: auto !important;
+  bottom: auto !important;
+  margin: 0 !important;
+  width: 2.55rem !important;
+  height: 2.55rem !important;
+  min-width: 2.55rem !important;
+  min-height: 2.55rem !important;
+  max-width: 2.55rem !important;
+  max-height: 2.55rem !important;
+  /* ONLY scale 25% */
+  transform: scale(1.25) !important;
+  transform-origin: center center !important;
+  -webkit-transform-origin: center center !important;
+  background: #ffffff !important;
+  background-image: none !important;
+  border-color: #0f3d2c !important;
+  box-shadow: none !important;
+  filter: none !important;
+}
+.face-traveler #aboutTravelerClose .td-close-label,
+#aboutTravelerClose .td-close-label {
+  display: block !important;
+  pointer-events: none !important;
+  transform: none !important;
+  position: static !important;
+  font-size: 0.58rem !important;
+  font-weight: 750 !important;
+  color: #3d2f12 !important;
+  line-height: 1 !important;
+}
+
+/* Neutralize any leftover absolute/translateY About-close seats */
+.face-traveler .about-traveler-close.td-close-pad,
+.face-traveler #aboutTravelerClose.td-close-pad {
+  position: relative !important;
+  top: 0 !important;
+  transform: none !important;
+}
+.face-traveler .about-traveler-close.td-close-pad:hover,
+.face-traveler #aboutTravelerClose.td-close-pad:hover {
+  transform: scale(1.25) !important;
+  top: 0 !important;
+}
+
+
+/* ===== Info Hero title: true center over gold bar + down 4px (all 4 panels share #aboutTravelerTitle) ===== */
+.face-traveler .about-traveler-sheet--hero .about-traveler-head--over,
+.face-traveler .about-traveler-head.about-traveler-head--over,
+.face-traveler #aboutTravelerPanel .about-traveler-head {
+  display: block !important; /* not grid — title centers on full panel width */
+  position: relative !important;
+  min-height: 2.7rem !important;
+  padding: 0.45rem 2.9rem 0.3rem 2.9rem !important; /* symmetric side room for Close */
+  box-sizing: border-box !important;
+  pointer-events: none !important;
+}
+.face-traveler .about-traveler-sheet--hero .about-traveler-kicker,
+.face-traveler .about-traveler-sheet--hero #aboutTravelerTitle,
+.face-traveler #aboutTravelerPanel #aboutTravelerTitle,
+.face-traveler #aboutTravelerTitle {
+  position: relative !important;
+  display: block !important;
+  width: 100% !important;
+  max-width: 100% !important;
+  margin: 0 auto !important;
+  padding: 0 0 0.15rem !important;
+  /* down ~4px toward gold bar */
+  top: 4px !important;
+  left: 0 !important;
+  right: 0 !important;
+  transform: none !important;
+  text-align: center !important;
+  justify-self: stretch !important;
+  grid-column: auto !important;
+  pointer-events: none !important;
+  box-sizing: border-box !important;
+}
+/* Close stays upper-right; does not steal title centering */
+.face-traveler .about-traveler-sheet--hero #aboutTravelerClose.td-close-simple,
+.face-traveler .about-traveler-sheet--hero #aboutTravelerClose.about-traveler-close,
+.face-traveler .about-traveler-sheet--hero button#aboutTravelerClose,
+.face-traveler #aboutTravelerClose.td-close-simple,
+.face-traveler #aboutTravelerClose {
+  position: absolute !important;
+  top: 0.35rem !important;
+  right: 0.35rem !important;
+  left: auto !important;
+  bottom: auto !important;
+  grid-column: auto !important;
+  justify-self: auto !important;
+  align-self: auto !important;
+  margin: 0 !important;
+  /* seat fixed; hover still scale-only from prior lock */
+  transform: none !important;
+  transform-origin: center center !important;
+  pointer-events: auto !important;
+  z-index: 8 !important;
+}
+.face-traveler .about-traveler-sheet--hero #aboutTravelerClose:hover,
+.face-traveler .about-traveler-sheet--hero #aboutTravelerClose:focus-visible,
+.face-traveler .about-traveler-sheet--hero #aboutTravelerClose:active,
+.face-traveler #aboutTravelerClose:hover,
+.face-traveler #aboutTravelerClose:focus-visible,
+.face-traveler #aboutTravelerClose:active,
+#aboutTravelerClose:hover,
+#aboutTravelerClose:focus-visible,
+#aboutTravelerClose:active {
+  position: absolute !important;
+  top: 0.35rem !important;
+  right: 0.35rem !important;
+  left: auto !important;
+  bottom: auto !important;
+  margin: 0 !important;
+  width: 2.55rem !important;
+  height: 2.55rem !important;
+  transform: scale(1.25) !important;
+  transform-origin: center center !important;
+  -webkit-transform-origin: center center !important;
+  filter: none !important;
+}
