@@ -34,8 +34,12 @@
 
 1. Edit only in eWebmaster SoT.
 2. rsync package to ctravelerhq/unity-traveler-card-v1/ and Luis tcard mirror.
-3. Commit and git push origin main on ctravelerhq.
-4. Never commit _local_archive/, bak files, secrets, or private desk workspace dumps.
+3. **Always ship real files (not symlinks) for Live deps at HQ root:**
+   - `openai_renderer/` from `eWebmaster/UnityEnergy/openai_renderer/` (exclude `*.bak*`)
+   - `maxwellian/briefs/` from UnityEnergy briefs (materialize; CT path is often symlink-only)
+4. Commit and git push origin main on ctravelerhq.
+5. Live mint CORS must include `https://cognitiontraveler.com` in `eestream/infrastructure/openai-live-session-worker` (redeploy Worker after origin changes).
+6. Never commit _local_archive/, bak files, secrets, or private desk workspace dumps.
 
 ## Depth lanes (keep separate)
 
