@@ -14,6 +14,8 @@
 | `LINKS.md` | Founder access links |
 | `docs/HQ_LAYOUT.md` | This map |
 | `index.html` / `CNAME` / `.nojekyll` | Pages root |
+| `openai_renderer/` | Clerk Live WebRTC iframe (required for Discuss on public site) |
+| `maxwellian/briefs/` | Compact Unity knowledge briefs for Live mint |
 
 ## Inside `unity-traveler-card-v1/`
 
