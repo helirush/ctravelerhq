@@ -269,10 +269,11 @@
     var files = [
       "/unity-traveler-card-v1/data/knowledge/professor_maxwell_cos/PM_BASE_COS.v0.1.md",
       "/unity-traveler-card-v1/data/knowledge/professor_maxwell_cos/PM_DOMAIN_mobile_traveler.v0.1.md",
-      "/unity-traveler-card-v1/data/knowledge/professor_maxwell_cos/PM_PERSONA_AND_VOICE_SPEC.v0.1.md"
+      "/unity-traveler-card-v1/data/knowledge/professor_maxwell_cos/PM_PERSONA_AND_VOICE_SPEC.v0.1.md",
+      "/unity-traveler-card-v1/data/knowledge/professor_maxwell_cos/luis_traveler_partner_brief.md"
     ];
     professorCosComposePromise = Promise.all(files.map(fetchTextNoStore)).then(function (parts) {
-      var labels = ["PM_BASE_COS", "PM_DOMAIN_mobile_traveler", "PM_PERSONA_AND_VOICE_SPEC"];
+      var labels = ["PM_BASE_COS", "PM_DOMAIN_mobile_traveler", "PM_PERSONA_AND_VOICE_SPEC", "LUIS_TRAVELER_PARTNER"];
       var blocks = [];
       parts.forEach(function (txt, i) {
         if (!txt) return;
@@ -1113,6 +1114,110 @@ voiceReady = loadScript("/public_release_flags.js?v=tcard-4")
     return cfg;
   }
 
+  function pmBuildFieldComMarkdown(sess, meta) {
+    meta = meta || {};
+    sess = sess || null;
+    if (!sess) {
+      var store = pmLoadStore();
+      sess = (tcardPmMemory.active && tcardPmMemory.active.turns && tcardPmMemory.active.turns.length)
+        ? tcardPmMemory.active
+        : (store.packs && store.packs[0]);
+    }
+    if (!sess) return "";
+    var stamp = pmStampSlug();
+    var title = meta.title || "CES_Field_Note";
+    var lines = [];
+    lines.push("# PROFESSOR_MOBILE_COM_" + stamp + "r0_" + title);
+    lines.push("");
+    lines.push("**FROM:** PROFESSOR MAXWELL (Mobile Traveler · assigned to Luis Alvarez)");
+    lines.push("**TO:** MIKE · COVE · (optional route via Santiago desk)");
+    lines.push("**DATE:** " + (sess.ended_at || pmNowIso()));
+    lines.push("**TRAVELER:** Luis Alvarez (COO) · Unity Energy");
+    lines.push("**SURFACE:** tCard field Discuss");
+    lines.push("**LANE:** CognitionTraveler/MobileProfessor/Communication/");
+    lines.push("**TYPE:** Field note / vendor-show capture");
+    lines.push("");
+    lines.push("## Assignment");
+    lines.push("Professor Maxwell is the Unity field cognition partner on Luis’s traveler card. Santiago remains private desk/ops; this COM is the Professor knowledge/field lane.");
+    lines.push("");
+    lines.push("## Field context");
+    lines.push("- Event / place: " + (meta.place || "CES / field (fill if known)"));
+    lines.push("- Company / vendor: " + (meta.company || "(from discussion — see transcript)"));
+    lines.push("- People met: " + (meta.people || "(from discussion)"));
+    lines.push("- Unity candidate hypothesis: " + (meta.candidate || "Review transcript — label as hypothesis only, not a deal."));
+    lines.push("");
+    lines.push("## Summary");
+    lines.push(sess.summary || pmBuildSummary(sess));
+    lines.push("");
+    lines.push("## Recommended next questions (Unity band)");
+    lines.push("1. Where is their industrial energy field measured today (beyond the utility meter)?");
+    lines.push("2. What reactive / distortion / thermal symptoms show up in operations?");
+    lines.push("3. Who owns power quality vs production uptime decisions?");
+    lines.push("4. What would a short measurement learning engagement look like for them?");
+    lines.push("");
+    lines.push("## Transcript excerpt");
+    lines.push("");
+    (sess.turns || []).slice(-40).forEach(function (tr) {
+      var who = tr.role === "user" ? "TRAVELER/OPERATOR" : (tr.role === "assistant" ? "PROFESSOR" : String(tr.role || "").toUpperCase());
+      lines.push("**" + who + "** · " + (tr.t || ""));
+      lines.push(tr.text || "");
+      lines.push("");
+    });
+    lines.push("## Filing");
+    lines.push("Place under `eestream/eWebmaster/CognitionTraveler/MobileProfessor/Communication/`.");
+    lines.push("Do not file in DirectorLibrary/Hall unless Cove redirects.");
+    lines.push("");
+    return lines.join("\n");
+  }
+
+  function pmDownloadFieldCom(meta) {
+    var sess = null;
+    try {
+      if (tcardPmMemory.active && tcardPmMemory.active.turns && tcardPmMemory.active.turns.length) {
+        sess = JSON.parse(JSON.stringify(tcardPmMemory.active));
+        sess.ended_at = pmNowIso();
+        sess.summary = pmBuildSummary(sess);
+        var store = pmLoadStore();
+        store.packs = store.packs.filter(function (x) { return x && x.id !== sess.id; });
+        store.packs.unshift(sess);
+        if (store.packs.length > tcardPmMemory.maxPacks) store.packs = store.packs.slice(0, tcardPmMemory.maxPacks);
+        pmSaveStore(store);
+      }
+    } catch (e0) {}
+    var md = pmBuildFieldComMarkdown(sess, meta || {});
+    if (!md) {
+      setDiscussCoach("No field discussion captured yet — talk first, then Field Note / Save COM.", { alert: true });
+      return false;
+    }
+    var stamp = pmStampSlug();
+    var name = "PROFESSOR_MOBILE_COM_" + stamp + "r0_CES_Field_Note.md";
+    try {
+      var blob = new Blob([md], { type: "text/markdown;charset=utf-8" });
+      var url = URL.createObjectURL(blob);
+      var a = document.createElement("a");
+      a.href = url;
+      a.download = name;
+      document.body.appendChild(a);
+      a.click();
+      setTimeout(function () {
+        try { URL.revokeObjectURL(url); } catch (e1) {}
+        try { a.remove(); } catch (e2) {}
+      }, 800);
+      setDiscussCoach("Field COM ready: " + name + " — file in MobileProfessor/Communication/ (Luis partner lane).");
+      return true;
+    } catch (e) {
+      setDiscussCoach("Field COM download failed on this browser.", { alert: true });
+      return false;
+    }
+  }
+
+  function pmDetectFieldComIntent(text) {
+    var s = String(text || "").toLowerCase();
+    if (!s) return false;
+    return /(record (that|this|it)|send (a |the )?com|file (that|this|a )?(note|com)|save (a |the )?(com|note)|write (a |the )?com|vendor .+ (record|note)|booth walk|field note)/i.test(s);
+  }
+
+
 
   function getTcardLiveFrame() {
     var live = document.getElementById("clerkLive");
@@ -1394,7 +1499,7 @@ voiceReady = loadScript("/public_release_flags.js?v=tcard-4")
       "You are Professor Maxwell (Clerk Maxwell), Agentic Chief Scientist at Unity Energy.",
       "DOMAIN_ID: mobile-unity-traveler. Surface: Luis Alvarez Unity Traveler card.",
       "CRITICAL: SPEAK FIRST the moment the microphone is live. Do NOT wait for the visitor to say hello.",
-      "Doorway: visitor reached you through traveler Luis Alvarez — one brief doorway nod is enough if natural.",
+      "You are assigned to traveler Luis Alvarez (COO, Unity). Public visitors: Luis is doorway, Unity is subject. Field/operator mode: Luis is your traveler partner — help capture Unity field notes and COMs. Santiago is desk/ops; you are Professor/knowledge.",
       "SUBJECT: Unity Energy. Not Luis page/UI. Do not assume visitor is Luis.",
       "No private desk/Santiago/investor secrets. Public write OFF.",
       "Office welcome (speak this first, then listen):",
@@ -1613,6 +1718,12 @@ function postToTcardLive(type, payload) {
         try { role = String((d.payload && d.payload.role) || "").toLowerCase(); } catch (eR) {}
         try { ttext = String((d.payload && (d.payload.text || d.payload.transcript || d.payload.content)) || ""); } catch (eT) {}
         try { pmRecordTurn(role, ttext); } catch (eRec) {}
+        try {
+          if (role === "user" && pmDetectFieldComIntent(ttext)) {
+            setDiscussCoach("Heard a record/COM request — tap FIELD NOTE or SAVE COM to export Professor Mobile COM for Luis → Mike/Cove.");
+            try { postToTcardLive("force_greeting", { reason: "field_com_ack" }); } catch (eFg) {}
+          }
+        } catch (eIntent) {}
         if (role === "user") {
           var wlU = document.getElementById("clerkWaitLabel");
           if (wlU) wlU.textContent = "Working…";
@@ -2627,6 +2738,16 @@ function postToTcardLive(type, payload) {
           }
         } catch (eSnap) {}
         pmDownloadCom(pack || null);
+      });
+    }
+    var fieldNoteBtn = $("clerkFieldNoteBtn");
+    if (fieldNoteBtn && !fieldNoteBtn.__tcardBound) {
+      fieldNoteBtn.__tcardBound = true;
+      fieldNoteBtn.addEventListener("click", function (ev) {
+        if (ev) {
+          try { ev.preventDefault(); ev.stopPropagation(); } catch (_e) {}
+        }
+        pmDownloadFieldCom({ title: "CES_Field_Note", place: "CES / field" });
       });
     }
     // Tap stage (not controls) = pause / resume Clerk speaking

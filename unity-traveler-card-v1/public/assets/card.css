@@ -17561,3 +17561,9 @@ body[data-tcard="luis"] #panel-speak #clerkLoadMemoryBtn {
   justify-content: center !important;
   gap: 0.35rem !important;
 }
+
+.p2-panel-speak .clerk-vol-pill--field,
+.p2-panel-speak #clerkFieldNoteBtn {
+  border-color: rgba(31, 107, 74, 0.65) !important;
+  color: #d8efe4 !important;
+}
