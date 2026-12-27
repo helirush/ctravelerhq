@@ -74,9 +74,10 @@
       return String(ch.order || 0).padStart(2, "0");
     }
 
-    function pauseAllLaneAudio() {
+    function pauseAllLaneAudio(exceptEl) {
       document.querySelectorAll("#unityAudio, #muCogAudio").forEach(function (a) {
         try {
+          if (exceptEl && a === exceptEl) return;
           if (!a.paused) a.pause();
         } catch (e) {}
       });
@@ -121,9 +122,25 @@
           });
       }
 
+      function sheetRoot() {
+        if (!chapterView) return null;
+        return chapterView.closest(".mu-drawer-sheet") || chapterView.closest(".mu-drawer-host");
+      }
+      function setChapterMode(on) {
+        var sheet = sheetRoot();
+        if (sheet) sheet.classList.toggle("is-chapter-open", !!on);
+        if (indexView) {
+          indexView.hidden = !!on;
+          indexView.setAttribute("aria-hidden", on ? "true" : "false");
+        }
+        if (chapterView) {
+          chapterView.hidden = !on;
+          chapterView.setAttribute("aria-hidden", on ? "false" : "true");
+        }
+      }
+
       function showIndex() {
-        if (indexView) indexView.hidden = false;
-        if (chapterView) chapterView.hidden = true;
+        setChapterMode(false);
         if (audio && !audio.paused) {
           audio.pause();
           if (playBtn) playBtn.textContent = "Play";
@@ -134,8 +151,7 @@
         if (!chapters.length) return;
         idx = Math.max(0, Math.min(chapters.length - 1, i));
         var ch = chapters[idx];
-        if (indexView) indexView.hidden = true;
-        if (chapterView) chapterView.hidden = false;
+        setChapterMode(true);
         var k = $(cfg.kickerId);
         var t = $(cfg.titleId);
         var s = $(cfg.subId);
@@ -153,9 +169,12 @@
           audio.load();
         }
         if (playBtn) {
-          playBtn.textContent = "Play";
           playBtn.disabled = !ch.audio;
+          playBtn.textContent = "Play";
+          playBtn.setAttribute("aria-pressed", "false");
         }
+        var stopB = cfg.stopId ? $(cfg.stopId) : null;
+        if (stopB) stopB.disabled = !ch.audio;
         if (seek) {
           seek.value = "0";
           seek.max = "0";
@@ -227,32 +246,64 @@
           return c.audio;
         }).length;
         if (lead) {
-          lead.textContent =
-            chapters.length +
-            " chapters · " +
-            (cfg.leadLabel || "") +
-            " · missing audio marked Soon";
+          if (nReady >= chapters.length && chapters.length) {
+            lead.textContent =
+              chapters.length + " audio chapters · " + (cfg.leadLabel || "Listen with Unity");
+          } else {
+            lead.textContent =
+              chapters.length +
+              " chapters · " +
+              (cfg.leadLabel || "") +
+              " · missing audio marked Soon";
+          }
         }
-        setStatus(nReady + " of " + chapters.length + " chapters have audio · no autoplay");
+        setStatus("");
+      }
+
+      function syncPlayLabel() {
+        if (!playBtn || !audio) return;
+        if (!audio.paused) {
+          playBtn.textContent = "Pause";
+          playBtn.setAttribute("aria-pressed", "true");
+        } else if ((audio.currentTime || 0) > 0.35 && isFinite(audio.duration) && audio.currentTime < audio.duration - 0.25) {
+          playBtn.textContent = "Resume";
+          playBtn.setAttribute("aria-pressed", "false");
+        } else {
+          playBtn.textContent = "Play";
+          playBtn.setAttribute("aria-pressed", "false");
+        }
+      }
+
+      function stopPlayback() {
+        if (!audio) return;
+        try {
+          audio.pause();
+          audio.currentTime = 0;
+        } catch (e) {}
+        if (seek) seek.value = "0";
+        if (elapsed) elapsed.textContent = "0:00";
+        savePos();
+        syncPlayLabel();
       }
 
       if (playBtn && audio) {
         playBtn.addEventListener("click", function () {
           if (!chapters[idx] || !chapters[idx].audio) return;
-          // pause the other lane's audio
-          pauseAllLaneAudio();
+          // pause the other lane only — never re-trigger this lane
+          pauseAllLaneAudio(audio);
           if (audio.paused) {
             audio.play()
               .then(function () {
-                playBtn.textContent = "Pause";
+                syncPlayLabel();
               })
               .catch(function () {
                 setStatus("Playback blocked — tap Play again");
+                syncPlayLabel();
               });
           } else {
             audio.pause();
-            playBtn.textContent = "Play";
             savePos();
+            syncPlayLabel();
           }
         });
         audio.addEventListener("timeupdate", function () {
@@ -261,16 +312,30 @@
             seek.max = String(audio.duration);
             seek.value = String(audio.currentTime || 0);
           }
+          if (!audio.paused) syncPlayLabel();
         });
         audio.addEventListener("loadedmetadata", function () {
           if (durationEl) durationEl.textContent = fmt(audio.duration || 0);
           if (seek) seek.max = String(audio.duration || 0);
+          syncPlayLabel();
         });
+        audio.addEventListener("play", syncPlayLabel);
+        audio.addEventListener("playing", syncPlayLabel);
         audio.addEventListener("ended", function () {
-          if (playBtn) playBtn.textContent = "Play";
           savePos();
+          syncPlayLabel();
         });
-        audio.addEventListener("pause", savePos);
+        audio.addEventListener("pause", function () {
+          savePos();
+          syncPlayLabel();
+        });
+      }
+      var stopBtn = cfg.stopId ? $(cfg.stopId) : null;
+      if (stopBtn) {
+        stopBtn.addEventListener("click", function () {
+          if (!chapters[idx] || !chapters[idx].audio) return;
+          stopPlayback();
+        });
       }
       if (seek && audio) {
         seek.addEventListener("input", function () {
@@ -299,9 +364,11 @@
         pause: function () {
           if (audio && !audio.paused) {
             audio.pause();
-            if (playBtn) playBtn.textContent = "Play";
+            savePos();
+            syncPlayLabel();
           }
         },
+        stop: stopPlayback,
       };
     }
 
@@ -310,6 +377,7 @@
       listId: "muChapterList",
       audioId: "unityAudio",
       playId: "audioPlayBtn",
+      stopId: "audioStopBtn",
       seekId: "audioSeek",
       elapsedId: "audioElapsed",
       durationId: "audioDuration",
@@ -325,8 +393,8 @@
       nextId: "muNext",
       backId: "muBackIndex",
       posKey: "cte.unity.story.pos.v1",
-      kickerPrefix: "Unity Story · ",
-      leadLabel: "Unity Energy Story",
+      kickerPrefix: "Listen · ",
+      leadLabel: "Listen with Unity",
       discussIds: ["muDiscussClerkBtn", "muDiscussClerkBtnChapter"],
     });
 
@@ -335,6 +403,7 @@
       listId: "muCogChapterList",
       audioId: "muCogAudio",
       playId: "muCogPlayBtn",
+      stopId: "muCogStopBtn",
       seekId: "muCogSeek",
       elapsedId: "muCogElapsed",
       durationId: "muCogDuration",

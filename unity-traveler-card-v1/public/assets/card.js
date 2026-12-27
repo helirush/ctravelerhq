@@ -174,8 +174,22 @@
     setText("enterpriseLabel", brand.enterprise_label || "UNITY ENERGY");
     setText("enterpriseName", brand.enterprise_name || "Unity Traveler");
     setText("tagline", brand.tagline || "");
-    setText("personName", profile.display_name || "");
+    setText("personNameText", profile.display_name || "");
+    setText("personName", profile.display_name || ""); // fallback if text span missing
+    var nameText = document.getElementById("personNameText");
+    if (nameText) nameText.textContent = profile.display_name || "";
     setText("personTitle", profile.title || "");
+    var aboutLead = document.getElementById("aboutTravelerLead");
+    if (aboutLead) aboutLead.textContent = profile.display_name || "Traveler";
+    var aboutRole = document.getElementById("aboutTravelerRole");
+    if (aboutRole) {
+      var ent = (profile.brand_assets && profile.brand_assets.enterprise_label) || "Unity Energy";
+      aboutRole.textContent = (profile.title || "Traveler") + " · " + ent.replace(/_/g, " ");
+    }
+    var aboutCopy = document.getElementById("aboutTravelerCopy");
+    if (aboutCopy && (profile.about_traveler || profile.about || profile.bio)) {
+      aboutCopy.textContent = profile.about_traveler || profile.about || profile.bio;
+    }
 
     const partner = profile.agentic_partner || {};
     const partnerLine = document.getElementById("agenticPartnerLine");
@@ -195,7 +209,10 @@
         partnerLine.textContent = "";
       }
       var detSub = document.getElementById("travelerDetailsSub");
-      if (detSub) detSub.textContent = "With Agentic Partner Exchange Channel";
+      if (detSub) {
+        detSub.hidden = true;
+        detSub.textContent = "";
+      }
     }
 
     const gateway = document.getElementById("gatewayArt");
@@ -245,7 +262,8 @@
         email: '<svg viewBox="0 0 24 24" width="' + ICO + '" height="' + ICO + '" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>',
         linkedin: '<svg viewBox="0 0 24 24" width="' + ICO + '" height="' + ICO + '" fill="currentColor" aria-hidden="true"><path d="M4.98 3.5C4.98 4.88 3.86 6 2.5 6S0 4.88 0 3.5 1.12 1 2.5 1s2.48 1.12 2.48 2.5zM.5 8.5h4V23h-4V8.5zM8.5 8.5h3.8v2h.05c.53-1 1.82-2.05 3.75-2.05 4.01 0 4.75 2.64 4.75 6.07V23h-4v-5.9c0-1.41-.03-3.22-1.96-3.22-1.96 0-2.26 1.53-2.26 3.12V23h-4V8.5z"/></svg>',
         x: '<svg viewBox="0 0 24 24" width="' + ICO + '" height="' + ICO + '" fill="currentColor" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-4.714-6.231-5.401 6.231H2.74l7.727-8.835L1.254 2.25H8.08l4.253 5.622L18.244 2.25zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>',
-        exchange: '<svg viewBox="0 0 24 24" width="' + ICO + '" height="' + ICO + '" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" aria-hidden="true"><line x1="5" y1="6.5" x2="19" y2="6.5"/><line x1="5" y1="12" x2="19" y2="12"/><line x1="5" y1="17.5" x2="19" y2="17.5"/></svg>',
+        /* Longer/thicker/more-separated bars; pad size stays peer-matched via CSS */
+        exchange: '<svg viewBox="0 0 24 24" width="' + ICO + '" height="' + ICO + '" fill="none" stroke="currentColor" stroke-width="2.35" stroke-linecap="round" aria-hidden="true"><line x1="3.25" y1="5.5" x2="20.75" y2="5.5"/><line x1="3.25" y1="12" x2="20.75" y2="12"/><line x1="3.25" y1="18.5" x2="20.75" y2="18.5"/></svg>',
       };
       function appendContact(item) {
         const li = document.createElement("li");
@@ -360,15 +378,19 @@
 
     function resolveShareUrl(cfg) {
       const localPath = pathCardUrl();
-      const base = (cfg && cfg.public_base_url || "").trim().replace(/\/$/, "");
+      if (!cfg) return localPath;
+      // Prefer explicit public share URL (Luis traveler on Unity website)
+      var explicit = (cfg.public_share_url_luis || "").trim();
+      if (explicit && /^https:\/\//i.test(explicit)) {
+        return explicit.replace(/\/?$/, "/");
+      }
+      var base = (cfg.public_base_url || "").trim().replace(/\/$/, "");
+      var stable = (cfg.stable_paths && cfg.stable_paths.luis_tcard) || "/unity/luis/";
       if (base && /^https:\/\//i.test(base)) {
-        // Map local card path under workspace onto public origin
-        try {
-          const u = new URL(localPath);
-          return base + u.pathname + (u.search || "");
-        } catch (_) {
-          return base + "/card/luis/";
-        }
+        // Canonical traveler path on public origin — never encode localhost for visitor QR
+        var path = String(stable).charAt(0) === "/" ? stable : "/" + stable;
+        if (path.slice(-1) !== "/") path += "/";
+        return base + path;
       }
       return localPath;
     }
@@ -378,18 +400,23 @@
       setText("qrPersonName", profile.display_name || "");
       setText("qrPersonTitle", profile.title || "");
       if (cardShareUrlEl) cardShareUrlEl.textContent = shareUrl;
+      var leg = document.getElementById("cardShareUrlLegacy");
+      if (leg) leg.textContent = shareUrl;
       if (qrUrlWarn) {
-        const isLocal = /localhost|127\.0\.0\.1/i.test(shareUrl) || !(cfg && cfg.public_base_url);
+        const isLocal = /localhost|127\.0\.0\.1/i.test(shareUrl);
         if (isLocal) {
           qrUrlWarn.hidden = false;
           qrUrlWarn.textContent =
             "Provisional QR encodes this device origin. Set data/tcard.config.json public_base_url to canonical HTTPS before visitor phones scan.";
         } else {
           qrUrlWarn.hidden = true;
+          qrUrlWarn.textContent = "";
         }
       }
       qrBuilt = false;
       if (cardQrHost) cardQrHost.innerHTML = "";
+      // Rebuild if panel already open / QR host visible
+      try { ensureCardQr(); } catch (_) {}
     }
 
     // Load config then set QR target
@@ -576,6 +603,14 @@
         toggleDetails();
       });
     }
+    var travelerDetailsExit = document.getElementById("travelerDetailsExit");
+    if (travelerDetailsExit) {
+      travelerDetailsExit.addEventListener("click", function (ev) {
+        ev.preventDefault();
+        ev.stopPropagation();
+        setDetailsOpen(false);
+      });
+    }
     // Prefer hub over legacy QR face when showQr is called
     var _showQrFace = showQr;
     showQr = function () {
@@ -641,10 +676,14 @@
       });
     }
     if (tdExchangeSaveBtn) {
-      tdExchangeSaveBtn.addEventListener("click", function () {
-        downloadVCard(profile);
+      tdExchangeSaveBtn.addEventListener("click", function (ev) {
+        // Dev notice only — do not download vCard / open OS share-download sheet (double-activate)
+        if (ev) {
+          ev.preventDefault();
+          ev.stopPropagation();
+        }
         if (typeof window.__tcardExchangeDevPopup === "function") window.__tcardExchangeDevPopup();
-        else alert("Exchange channel is currently under development.");
+        else alert("The Agentic Partner Exchange channel is currently under development.");
       });
     }
     if (tdCopyLinkBtn) tdCopyLinkBtn.addEventListener("click", function () { copyTravelerLink(tdCopyLinkBtn); });
@@ -655,6 +694,179 @@
       _setFace(face);
     };
     if (window.__tcardNav) window.__tcardNav.setFace = setFace;
+
+
+
+    
+    // —— Info hero panel (About traveler + seal icons share master) ——
+    var aboutHit = document.getElementById("aboutTravelerHit");
+    var aboutPanel = document.getElementById("aboutTravelerPanel");
+    var aboutClose = document.getElementById("aboutTravelerClose");
+    var aboutTitleEl = document.getElementById("aboutTravelerTitle");
+    var aboutStack = document.getElementById("aboutTravelerCopyStack");
+    var aboutWeb = document.getElementById("aboutTravelerWeb");
+    var INFO_HERO = {
+      traveler: {
+        title: "About the traveler",
+        paragraphs: [
+          "Luis has spent decades building expertise across telecommunications, national security and large-scale enterprise operations, including work with AT&T and the National Security Agency.",
+          "Today, as COO of Unity Energy, he brings that experience to an enterprise focused on advancing industrial electrical energy and operational performance.",
+          "Working with Santiago, his Agentic Partner, Luis combines real-world judgment with persistent human-agentic reasoning to drive results and new discovery."
+        ],
+        web: ""
+      },
+      cognition: {
+        title: "Cognition Partner",
+        paragraphs: [
+          "Cognition Partner is Unity’s human–agentic partnership model. The human remains the Traveler — curiosity, judgment, and direction.",
+          "The partner helps preserve reasoning, challenge assumptions, and keep understanding continuous so discoveries compound instead of restarting from zero.",
+          "Cognition Partner was used in the development of Unity Energy Behavior Intelligence."
+        ],
+        web: "www.cognitionpartner.ai"
+      },
+      unity: {
+        title: "Unity Energy",
+        paragraphs: [
+          "Unity Energy is an engineering enterprise focused on understanding how electrical energy behaves inside industrial facilities — beyond the meter, inside the load.",
+          "We measure energy fields, investigate their behavior, and help enterprises improve how electrical systems operate through evidence: Measure · Manage · Exchange · Optimize.",
+          "Our public home on the web is where visitors can explore the work and the enterprise behind this Traveler card."
+        ],
+        web: "www.unityenergy.com"
+      },
+      maxwellian: {
+        title: "Maxwellian Systems",
+        paragraphs: [
+          "Maxwellian Systems is our Agentic Cognition Team Console with the Professor — the Cognition Hall where a human Traveler and partner work as a Human–Agentic Team Director.",
+          "It multiplies capability while preserving company-critical skills, even as people and roles change over time.",
+          "Maxwellian Systems extends Unity Energy Intelligence into how agentic teams think, direct, and remember together."
+        ],
+        web: ""
+      }
+    };
+    function fillInfoHero(key) {
+      var cfg = INFO_HERO[key] || INFO_HERO.traveler;
+      if (aboutTitleEl) aboutTitleEl.textContent = cfg.title || "";
+      if (aboutStack) {
+        aboutStack.innerHTML = "";
+        (cfg.paragraphs || []).forEach(function (t) {
+          var p = document.createElement("p");
+          p.className = "about-traveler-copy";
+          p.textContent = t;
+          aboutStack.appendChild(p);
+        });
+      }
+      if (aboutWeb) {
+        var w = (cfg.web || "").trim();
+        if (w) {
+          aboutWeb.hidden = false;
+          aboutWeb.textContent = w;
+          // make tappable if it looks like a host
+          aboutWeb.setAttribute("data-web", w);
+          aboutWeb.setAttribute("role", "link");
+          aboutWeb.tabIndex = 0;
+        } else {
+          aboutWeb.hidden = true;
+          aboutWeb.textContent = "";
+          aboutWeb.removeAttribute("data-web");
+          aboutWeb.removeAttribute("role");
+          aboutWeb.removeAttribute("tabindex");
+        }
+      }
+      if (aboutClose) aboutClose.setAttribute("aria-label", "Close " + (cfg.title || "panel"));
+      if (aboutPanel) aboutPanel.setAttribute("data-info-key", key || "traveler");
+    }
+    function setAboutOpen(open, key) {
+      var face = document.getElementById("travelerFace");
+      var panel = document.getElementById("aboutTravelerPanel");
+      var hit = document.getElementById("aboutTravelerHit");
+      if (!face || !panel) return;
+      if (open) {
+        try {
+          face.classList.remove("is-details-open");
+          var host = document.getElementById("travelerDetailsHost");
+          var det = document.getElementById("travelerDetailsPanel");
+          var detBtn = document.getElementById("travelerDetailsBtn");
+          if (host) host.classList.remove("is-open");
+          if (det) det.hidden = true;
+          if (detBtn) {
+            detBtn.classList.remove("is-active");
+            detBtn.setAttribute("aria-expanded", "false");
+          }
+        } catch (e) {}
+        fillInfoHero(key || "traveler");
+        face.classList.add("is-about-open");
+        panel.hidden = false;
+        panel.removeAttribute("hidden");
+        panel.classList.add("is-open");
+        if (hit) hit.setAttribute("aria-expanded", key === "traveler" || !key ? "true" : "false");
+      } else {
+        face.classList.remove("is-about-open");
+        panel.hidden = true;
+        panel.setAttribute("hidden", "");
+        panel.classList.remove("is-open");
+        if (hit) hit.setAttribute("aria-expanded", "false");
+      }
+    }
+    window.__tcardInfoHero = {
+      open: function (key) { setAboutOpen(true, key || "traveler"); },
+      close: function () { setAboutOpen(false); },
+      isOpen: function () {
+        var face = document.getElementById("travelerFace");
+        return !!(face && face.classList.contains("is-about-open"));
+      }
+    };
+    // Website line tap → open https
+    if (aboutWeb) {
+      aboutWeb.addEventListener("click", function () {
+        var w = (aboutWeb.getAttribute("data-web") || aboutWeb.textContent || "").trim();
+        if (!w) return;
+        var href = w.indexOf("http") === 0 ? w : "https://" + w.replace(/^\/\//, "");
+        try { window.open(href, "_blank", "noopener,noreferrer"); } catch (e) {}
+      });
+    }
+    // Capture-phase so dock/overlays cannot swallow the name tap
+    document.addEventListener(
+      "click",
+      function (ev) {
+        var t = ev.target;
+        if (!t || !t.closest) return;
+        if (t.closest("#aboutTravelerClose") || t.closest(".about-traveler-close")) {
+          ev.preventDefault();
+          ev.stopPropagation();
+          setAboutOpen(false);
+          return;
+        }
+        if (t.closest("#aboutTravelerHit") || t.closest(".person-name-hit")) {
+          ev.preventDefault();
+          ev.stopPropagation();
+          var face = document.getElementById("travelerFace");
+          var open = !(face && face.classList.contains("is-about-open") && (aboutPanel && aboutPanel.getAttribute("data-info-key") === "traveler"));
+          if (face && face.classList.contains("is-about-open") && aboutPanel && aboutPanel.getAttribute("data-info-key") !== "traveler") {
+            setAboutOpen(true, "traveler");
+            return;
+          }
+          setAboutOpen(open, "traveler");
+          return;
+        }
+      },
+      true
+    );
+    // When opening details, close about
+    if (typeof setDetailsOpen === "function") {
+      var _setDetailsOpenAbout = setDetailsOpen;
+      setDetailsOpen = function (open) {
+        if (open) setAboutOpen(false);
+        _setDetailsOpenAbout(open);
+      };
+    }
+    if (typeof setFace === "function") {
+      var _setFaceAbout2 = setFace;
+      setFace = function (face) {
+        if (face !== "traveler") setAboutOpen(false);
+        _setFaceAbout2(face);
+      };
+      if (window.__tcardNav) window.__tcardNav.setFace = setFace;
+    }
 
     window.__tcardExchangeDevPopup = function () {
       var existing = document.querySelector(".exchange-dev-popup");

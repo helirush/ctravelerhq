@@ -1,0 +1,50 @@
+{
+  "version": "0.1-draft",
+  "updated": "2026-12-26",
+  "persona_id": "professor-maxwell",
+  "persona_spec": "data/knowledge/professor_maxwell_cos/PM_PERSONA_AND_VOICE_SPEC.v0.1.md",
+  "persona_revision": "v0.1-draft",
+  "base_cos": "data/knowledge/professor_maxwell_cos/PM_BASE_COS.v0.1.md",
+  "base_cos_revision": "v0.1-draft",
+  "domains": {
+    "mobile-unity-traveler": {
+      "file": "data/knowledge/professor_maxwell_cos/PM_DOMAIN_mobile_traveler.v0.1.md",
+      "revision": "v0.1-draft",
+      "surface_ids": ["tcard", "unity-traveler-card-v1", "unity/luis", "discuss-with-clerk"],
+      "operational_primer": "data/knowledge/clerk_traveler_engagement.v1.md",
+      "knowledge_projection": "data/catalog/unity_audio_catalog.v1.json",
+      "public_write": false
+    },
+    "unity-energy-website": {
+      "file": "data/knowledge/professor_maxwell_cos/PM_DOMAIN_unity_website.v0.1.md",
+      "revision": "v0.1-draft",
+      "surface_ids": ["unityenergy", "speak-with-clerk"],
+      "operational_primer": "maxwellian/briefs/SPEAK_WITH_CLERK_ONBOARD.md",
+      "public_write": false
+    },
+    "cognition-hall": {
+      "file": "data/knowledge/professor_maxwell_cos/PM_DOMAIN_cognition_hall.v0.1.md",
+      "revision": "v0.1-draft",
+      "surface_ids": ["cognition-hall", "maxwellian-hall"],
+      "note": "Respect existing Professor James / Director COS; do not replace wholesale",
+      "public_write": false
+    },
+    "cognition-partner-demo": {
+      "file": "data/knowledge/professor_maxwell_cos/PM_DOMAIN_cognition_partner_demo.v0.1.md",
+      "revision": "v0.1-draft",
+      "surface_ids": ["cognitionpartner-demo"],
+      "public_write": false
+    }
+  },
+  "change_control": "Mike final · Cove direction · Clerk engineering · no runtime self-write",
+  "voice_audition": {
+    "status": "plan_only",
+    "requires_founder_go_before_paid_tests": true,
+    "preserve_working_mobile_transport": true
+  },
+  "authority": [
+    "COVE_COM_261226r0_CLERK_Professor_Maxwell_Shared_COS_and_Domain_Voice.md",
+    "SUMMER_COM_261226r0_COVE_Professor_Maxwell_Shared_COS_and_GPT_Live_Voice.md",
+    "CLERK_REPLY_261226r1_COVE_Professor_Maxwell_Mobile_Traveler_COS_and_Capability.md"
+  ]
+}

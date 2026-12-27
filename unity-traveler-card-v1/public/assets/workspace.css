@@ -384,7 +384,7 @@
 .ws-root .ws-top #wsLockBtn.panel-exit-btn,
 .ws-root #wsLockBtn {
   position: absolute !important;
-  top: calc(0.55rem - 10px) !important;
+  top: calc(0.55rem - 5px) !important; /* was -10; down 5px */
   right: 0.55rem !important;
   left: auto !important;
   bottom: auto !important;
@@ -416,7 +416,7 @@
 /* Exit host: positioned hit area upper-right */
 .ws-top > div:last-child {
   position: absolute !important;
-  top: calc(0.35rem - 10px) !important; /* was -20; down 10px */
+  top: calc(0.35rem - 5px) !important; /* was -10; down 5px more */
   right: 0.35rem !important;
   width: auto !important;
   height: auto !important;
@@ -666,7 +666,7 @@ html body .card #wsRoot.ws-root[hidden],
 .ws-root .ws-top .panel-exit-btn.ws-icon-btn,
 html body .card #wsRoot #wsLockBtn {
   position: absolute !important;
-  top: calc(0.35rem - 10px) !important; /* was -20; down 10px */
+  top: calc(0.35rem - 5px) !important; /* was -10; down 5px more */
   right: 0.35rem !important;
   left: auto !important;
   bottom: auto !important;

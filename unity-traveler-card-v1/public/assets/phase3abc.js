@@ -238,37 +238,233 @@
 
   var travelerEngagementText = "";
   var travelerEngagementPromise = null;
+  var professorCosComposeText = "";
+  var professorCosComposePromise = null;
+  var PROFESSOR_COS_MANIFEST = {
+    persona_id: "professor-maxwell",
+    persona_revision: "v0.1-draft",
+    base_cos_revision: "v0.1-draft",
+    domain_id: "mobile-unity-traveler",
+    domain_revision: "v0.1-draft",
+    knowledge_projection: "unity_audio_catalog.v1.json"
+  };
+
+  var mobileUnityKnowledgeText = "";
+  var mobileUnityKnowledgePromise = null;
+  var unityAiAgenticBriefText = "";
+  var unityAiAgenticBriefPromise = null;
+  var deepMemoryPackText = "";
+  var deepMemoryPackPromise = null;
+  var KNOWLEDGE_BUST = "know-ai-1798351001";
+
+  function fetchTextNoStore(url) {
+    return fetch(url + (url.indexOf("?") >= 0 ? "&" : "?") + "v=" + KNOWLEDGE_BUST, { cache: "no-store" })
+      .then(function (r) { return r.ok ? r.text() : ""; })
+      .catch(function () { return ""; });
+  }
+
+  function loadProfessorCosCompose() {
+    if (professorCosComposePromise) return professorCosComposePromise;
+    // Mobile commission stack (manifest order): Base + Domain mobile + Persona
+    var files = [
+      "/unity-traveler-card-v1/data/knowledge/professor_maxwell_cos/PM_BASE_COS.v0.1.md",
+      "/unity-traveler-card-v1/data/knowledge/professor_maxwell_cos/PM_DOMAIN_mobile_traveler.v0.1.md",
+      "/unity-traveler-card-v1/data/knowledge/professor_maxwell_cos/PM_PERSONA_AND_VOICE_SPEC.v0.1.md"
+    ];
+    professorCosComposePromise = Promise.all(files.map(fetchTextNoStore)).then(function (parts) {
+      var labels = ["PM_BASE_COS", "PM_DOMAIN_mobile_traveler", "PM_PERSONA_AND_VOICE_SPEC"];
+      var blocks = [];
+      parts.forEach(function (txt, i) {
+        if (!txt) return;
+        blocks.push("### " + labels[i] + "\n" + String(txt).trim());
+      });
+      professorCosComposeText = blocks.join("\n\n---\n\n").trim();
+      return professorCosComposeText;
+    });
+    return professorCosComposePromise;
+  }
 
   function loadTravelerEngagementBrief() {
     if (travelerEngagementPromise) return travelerEngagementPromise;
-    travelerEngagementPromise = fetch(
-      "/unity-traveler-card-v1/data/knowledge/clerk_traveler_engagement.v1.md",
-      { cache: "no-store" }
-    )
-      .then(function (r) {
-        return r.ok ? r.text() : "";
-      })
-      .then(function (txt) {
-        travelerEngagementText = (txt || "").trim();
-        return travelerEngagementText;
-      })
-      .catch(function () {
-        travelerEngagementText = "";
-        return "";
-      });
+    travelerEngagementPromise = fetchTextNoStore(
+      "/unity-traveler-card-v1/data/knowledge/clerk_traveler_engagement.v1.md"
+    ).then(function (txt) {
+      travelerEngagementText = (txt || "").trim();
+      return travelerEngagementText;
+    });
     return travelerEngagementPromise;
   }
 
-  // Prefetch so first tap has context ready
+  /** Always-on boot brief: "How does Unity use AI?" / cognition partner / agentic teaming. */
+  function loadUnityAiAgenticBrief() {
+    if (unityAiAgenticBriefPromise) return unityAiAgenticBriefPromise;
+    unityAiAgenticBriefPromise = fetchTextNoStore(
+      "/unity-traveler-card-v1/data/knowledge/professor_maxwell_cos/unity_ai_agentic_brief.md"
+    ).then(function (txt) {
+      unityAiAgenticBriefText = (txt || "").trim();
+      if (!unityAiAgenticBriefText) {
+        unityAiAgenticBriefText =
+          "Unity uses AI as a Cognition Partner: humans keep field truth and judgment; " +
+          "AI compresses measurement to pattern to explanation to action. Agentic teaming " +
+          "(Professor Maxwell, Santiago, Cove/Oliver/eMemory) makes energy intelligence " +
+          "economically available — not a chatbot bolt-on.";
+      }
+      return unityAiAgenticBriefText;
+    });
+    return unityAiAgenticBriefPromise;
+  }
+
+  function FALLBACK_UNITY_AI_BRIEF() {
+    return (
+      "Unity uses AI as a Cognition Partner, not a chatbot bolt-on. " +
+      "Humans stay accountable for field truth, safety, and commercial judgment. " +
+      "AI compresses measurement → pattern → explanation → next action. " +
+      "That partner model is how Unity makes advanced energy intelligence economically available. " +
+      "Agentic teaming: Professor Maxwell (teaching voice), Santiago A. (traveler ops), " +
+      "Cove/Oliver/eMemory (continuity off public card). Agents do not replace people; " +
+      "they shorten data-to-decision. Prefer cognition partner / agentic teaming wording."
+    );
+  }
+
+  /** Approved Unity public knowledge for mobile Discuss (read-only projection). */
+  /** Approved Unity public knowledge — COMPACT for Live mint (full library is too large). */
+  function trimBlock(text, maxChars) {
+    var s = String(text || "").replace(/\r/g, "").trim();
+    if (!s) return "";
+    if (s.length <= maxChars) return s;
+    return s.slice(0, maxChars - 1).trim() + "…";
+  }
+
+  function loadMobileUnityKnowledgePack() {
+    if (mobileUnityKnowledgePromise) return mobileUnityKnowledgePromise;
+    // Core briefs only in mint (not SPEAK onboard dump, not full JSON manifest)
+    var briefFiles = [
+      ["/maxwellian/briefs/LIVING_Unity_What_We_Do.md", "LIVING_Unity_What_We_Do", 3600],
+      ["/maxwellian/briefs/UNITY_COMPANY_KNOWLEDGE_260324.md", "UNITY_COMPANY_KNOWLEDGE", 3200],
+      ["/maxwellian/briefs/CLERK_FAST_FAQ_AND_BIO.md", "CLERK_FAST_FAQ_AND_BIO", 2600]
+    ];
+    // Scripts: first ~450 chars each = digest, not full 12k dump
+    var scriptFiles = [
+      "ch01_welcome_to_unity_energy.v1.txt",
+      "ch02_meet_our_founder.v1.txt",
+      "ch03_beyond_the_meter.v1.txt",
+      "ch04_the_industrial_energy_challenge.v1.txt",
+      "ch05_the_discovery.v1.txt",
+      "ch05tech_measurement_understanding.v1.txt",
+      "ch06_electrical_energy_field_tuning.v1.txt",
+      "ch07_inside_cognition_hall.v1.txt",
+      "ch08_human_agentic_partnership.v1.txt",
+      "ch09_working_with_unity.v1.txt",
+      "uc01_beyond_the_assistant.v1.txt",
+      "uc02_understanding_that_compounds.v1.txt",
+      "uc03_human_agentic_enterprise.v1.txt"
+    ];
+    mobileUnityKnowledgePromise = Promise.all([
+      Promise.all(briefFiles.map(function (row) {
+        return fetchTextNoStore(row[0]).then(function (txt) {
+          return { label: row[1], text: trimBlock(txt, row[2]) };
+        });
+      })),
+      Promise.all(scriptFiles.map(function (name) {
+        var url = "/unity-traveler-card-v1/data/knowledge/scripts/" + name;
+        return fetchTextNoStore(url).then(function (txt) {
+          return { label: name.replace(/\.v1\.txt$/, ""), text: trimBlock(txt, 560) };
+        });
+      }))
+    ]).then(function (results) {
+      var briefs = results[0] || [];
+      var scripts = results[1] || [];
+      var out = [];
+      out.push("# UNITY PUBLIC KNOWLEDGE (compact projection for Live)");
+      out.push("Answer from this evidence first. If not covered, say you do not have verified public detail yet and offer Unity Resources chapters.");
+      briefs.forEach(function (b) {
+        if (!b.text) return;
+        out.push("\n## " + b.label + "\n" + b.text);
+      });
+      out.push("\n## CHAPTER DIGESTS (13 scripts — condensed)");
+      scripts.forEach(function (s) {
+        if (!s.text) return;
+        out.push("\n### " + s.label + "\n" + s.text);
+      });
+      mobileUnityKnowledgeText = out.join("\n").trim();
+      return mobileUnityKnowledgeText;
+    }).catch(function (err) {
+      console.warn("[tCard] knowledge pack load failed", err);
+      mobileUnityKnowledgeText = "";
+      return "";
+    });
+    return mobileUnityKnowledgePromise;
+  }
+
+    function composeMobileSessionInstructions(opts) {
+    opts = opts || {};
+    // CRITICAL: Live mint fails / mic dies if instructions are huge.
+    // Mint = COS + engagement only. Knowledge is separate compact digest.
+    var LIVE_CAP = opts.forMint === false ? 12000 : 5500;
+    var parts = [];
+    parts.push("# PROFESSOR MAXWELL — MOBILE UNITY TRAVELER");
+    parts.push("DOMAIN_ID: mobile-unity-traveler");
+    parts.push("SURFACE: tCard Discuss · Luis traveler card");
+    parts.push("COS authority: Base + Mobile Domain + Persona. Public write OFF. No private desk.");
+    parts.push("DOORWAY: Luis Alvarez once if natural. SUBJECT: Unity Energy.");
+    parts.push("SPEAK FIRST with the opening greeting, then listen. Short answers. Depth on request.");
+    parts.push("Say M P T S as four letters. PF is kW/kVA (not energy-conversion efficiency).");
+    if (professorCosComposeText) {
+      parts.push("\n# COS STACK\n" + trimBlock(professorCosComposeText, opts.forMint === false ? 7000 : 3200));
+    }
+    if (travelerEngagementText) {
+      parts.push("\n# ENGAGEMENT\n" + trimBlock(travelerEngagementText, opts.forMint === false ? 3200 : 1800));
+    }
+    var aiBrief = unityAiAgenticBriefText || FALLBACK_UNITY_AI_BRIEF();
+    parts.push("\n# UNITY AI / COGNITION PARTNER (answer fast)\n" + trimBlock(aiBrief, opts.forMint === false ? 1400 : 900));
+    if (opts.includeKnowledge && mobileUnityKnowledgeText) {
+      var head = parts.join("\n\n");
+      var remain = Math.max(800, LIVE_CAP - head.length - 40);
+      parts.push("\n# UNITY KNOWLEDGE DIGEST\n" + trimBlock(mobileUnityKnowledgeText, remain));
+    }
+    return trimBlock(parts.join("\n\n").trim(), LIVE_CAP);
+  }
+
+function loadAllMobileProfessorContext() {
+    // COS + engagement + AI brief first; knowledge pack best-effort and must not hang start
+    return Promise.all([
+      loadProfessorCosCompose().catch(function () { return ""; }),
+      loadTravelerEngagementBrief().catch(function () { return ""; }),
+      loadUnityAiAgenticBrief().catch(function () { return ""; }),
+      Promise.race([
+        loadMobileUnityKnowledgePack().catch(function () { return ""; }),
+        new Promise(function (resolve) { setTimeout(function () { resolve(mobileUnityKnowledgeText || ""); }, 2500); })
+      ])
+    ]).then(function () {
+      return composeMobileSessionInstructions();
+    });
+  }
+
+  // Prefetch so Notify Clerk has COS + Unity texts ready
+  // Prefetch so Notify Clerk has COS + Unity texts ready
   try {
-    loadTravelerEngagementBrief();
+    loadAllMobileProfessorContext();
   } catch (ePrefetch) {}
 
   function applyTcardClerkConfig() {
     var origin = window.location.origin;
-    var embed = origin + "/openai_renderer/index.html?v=tcard-pause-5&from=tcard";
-    window.HUME_CHARACTER_CONFIG = window.HUME_CHARACTER_CONFIG || {};
-    var cfg = window.HUME_CHARACTER_CONFIG;
+    var embed = origin + "/openai_renderer/index.html?v=tcard-nb-thanks-10&from=tcard";
+    // Widget getVoiceConfig() reads MAXWELLIAN_HUME only — HUME_CHARACTER_CONFIG is ignored.
+    // Keep both objects in sync for any legacy readers.
+    window.MAXWELLIAN_HUME = window.MAXWELLIAN_HUME || {};
+    window.HUME_CHARACTER_CONFIG = window.HUME_CHARACTER_CONFIG || window.MAXWELLIAN_HUME;
+    // Prefer a single shared object so later writes cannot diverge.
+    if (window.HUME_CHARACTER_CONFIG !== window.MAXWELLIAN_HUME) {
+      try {
+        Object.keys(window.HUME_CHARACTER_CONFIG).forEach(function (k) {
+          if (window.MAXWELLIAN_HUME[k] === undefined) {
+            window.MAXWELLIAN_HUME[k] = window.HUME_CHARACTER_CONFIG[k];
+          }
+        });
+      } catch (eMerge) {}
+      window.HUME_CHARACTER_CONFIG = window.MAXWELLIAN_HUME;
+    }
+    var cfg = window.MAXWELLIAN_HUME;
     cfg.voice_engine = "openai";
     cfg.openai_voice = "vesper";
     cfg.openai_live_api = true;
@@ -280,6 +476,7 @@
     cfg.require_hume_runtime_auth = false;
     cfg.openai_fallback = false;
     cfg.clerk_voice_access_control_enabled = false;
+    cfg.clerk_page_access_control_enabled = false;
     cfg.clerk_voice_allowed_pages = cfg.clerk_voice_allowed_pages || [];
     ["luis", "unity", "unity/luis", "card", "tcard", "index"].forEach(function (p) {
       if (cfg.clerk_voice_allowed_pages.indexOf(p) === -1) cfg.clerk_voice_allowed_pages.push(p);
@@ -294,14 +491,35 @@
     cfg.clerk_onboard_enabled = true;
     cfg.clerk_onboard_refresh_on_launch = true;
     cfg.clerk_onboard_primer_url =
-      "/unity-traveler-card-v1/data/knowledge/clerk_traveler_engagement.v1.md?v=doorway-1798256978";
+      "/unity-traveler-card-v1/data/knowledge/clerk_traveler_engagement.v1.md?v=cos-1798341201";
     cfg.clerk_onboard_primer_file =
       "eestream/eWebmaster/CognitionTraveler/unity-traveler-card-v1/data/knowledge/clerk_traveler_engagement.v1.md";
     cfg.clerk_onboard_primer_char_limit = 4200;
-    cfg.opening_greeting =
-      "Welcome to Unity Energy. I'm Clerk Maxwell, our Agentic Chief Scientist. I see you're connecting through traveler Luis Alvarez - how may I help you learn about Unity today?";
-    cfg.first_message =
-      "Welcome to Unity Energy. I'm Clerk Maxwell, our Agentic Chief Scientist. I see you're connecting through traveler Luis Alvarez - how may I help you learn about Unity today?";
+    var tcardUnityOpening =
+      "Hello — I'm Professor Maxwell, Agentic Chief Scientist at Unity Energy. Welcome. How may I help you learn about Unity today?";
+    cfg.opening_greeting = tcardUnityOpening;
+    cfg.first_message = tcardUnityOpening;
+    cfg.opening_line = tcardUnityOpening;
+    cfg.page_context_opening_line = tcardUnityOpening;
+    cfg.openai_auto_greeting_text = tcardUnityOpening;
+    cfg.openai_auto_greeting_enabled = true;
+    cfg.opening_line = tcardUnityOpening;
+    cfg.page_context_opening_line = tcardUnityOpening;
+    // One professor only — prevent second delayed board greeter / twin voice
+    cfg.single_session = true;
+    cfg.openai_disable_delayed_followup = true;
+    cfg.openai_delayed_followup_enabled = false;
+    cfg.source = "tcard-traveler";
+    cfg.force_unity_start_gate = true; // Notify Clerk is the Live start gesture
+    cfg.use_unity_start_gate = true;
+    // Lock spoken subject to Unity even when browser path ends in /luis/
+    cfg.tcard_engagement_lock = true;
+    cfg.engagement_mode = "unity_public_teacher";
+    cfg.default_source_page = "unity-energy";
+    cfg.page_context_name_request_line =
+      "What would you like to know about Unity Energy first?";
+    cfg.page_context_followup_prompt =
+      "After answering, ask one concise Unity follow-up — not a page/UI question.";
     cfg.engagement_protocol =
       "You are Clerk Maxwell, Agentic Chief Scientist at Unity Energy. Visitor reached you through traveler Luis Alvarez's tCard - acknowledge that doorway once if natural, but the SUBJECT is Unity Energy (company, science, industrial field understanding), not Luis's page. FIRST spoken turn: welcome to Unity via traveler Luis, then offer help learning about Unity. Never treat page routing, tCard/CTE codenames, or 'you are on Luis page' as the topic. Do not assume the visitor is Luis. No private Santiago, traveler workspace, investor room, or operational Clerk. Speech-ready plain language.";
     cfg.response_precedence_guidance =
@@ -313,9 +531,13 @@
     cfg.content_awareness_scope_fallback_message =
       "I can answer from public Unity Energy context. Private traveler notes and investor materials stay out of scope.";
     cfg.content_awareness_allowed_files = [
+      "unity-traveler-card-v1/data/knowledge/professor_maxwell_cos/PM_BASE_COS.v0.1.md",
+      "unity-traveler-card-v1/data/knowledge/professor_maxwell_cos/PM_DOMAIN_mobile_traveler.v0.1.md",
+      "unity-traveler-card-v1/data/knowledge/professor_maxwell_cos/PM_PERSONA_AND_VOICE_SPEC.v0.1.md",
       "unity-traveler-card-v1/data/knowledge/clerk_traveler_engagement.v1.md",
       "unity-traveler-card-v1/data/knowledge/public_narration_manifest.v1.json",
       "unity-traveler-card-v1/data/catalog/unity_audio_catalog.v1.json",
+      "unity-traveler-card-v1/data/knowledge/scripts/",
       "maxwellian/briefs/CLERK_FAST_FAQ_AND_BIO.md",
       "maxwellian/briefs/SPEAK_WITH_CLERK_ONBOARD.md",
       "maxwellian/briefs/UNITY_COMPANY_KNOWLEDGE_260324.md",
@@ -334,16 +556,46 @@
     cfg.content_awareness_page_source_files.tcard =
       cfg.content_awareness_page_source_files["unity-energy"];
     cfg.page_context_profiles = cfg.page_context_profiles || {};
-    cfg.page_context_profiles["unity-energy"] = {
+    var unityEnergyProfile = {
       title: "Unity Energy",
       summary:
-        "Visitor reached Clerk through traveler Luis Alvarez tCard. Acknowledge Luis as doorway once; primary topic is Unity Energy - not the profile page.",
+        "Visitor reached Clerk through traveler Luis Alvarez tCard. Acknowledge Luis as doorway once; primary topic is Unity Energy - not the profile page or route name.",
+      session_context:
+        "ENGAGEMENT LOCK: Unity Energy is the subject. Luis Alvarez traveler card is only the doorway. Do not say the visitor is on Luis's page. First spoken turn must welcome to Unity via traveler Luis, then invite Unity questions.",
+      key_points: [
+        "Open Unity-first; name traveler Luis once as doorway only.",
+        "Answer about Unity Energy company, science, and industrial field work.",
+        "Never make the card host page, route slug, or tCard UI the topic."
+      ],
     };
-    cfg.page_context_profiles["unity-traveler-tcard"] = cfg.page_context_profiles["unity-energy"];
-    if (travelerEngagementText) {
-      cfg.system_prompt_text = travelerEngagementText;
-      cfg.session_context = travelerEngagementText.slice(0, 3500);
-      cfg.maxwellian_knowledge_seed = travelerEngagementText.slice(0, 1800);
+    cfg.page_context_profiles["unity-energy"] = unityEnergyProfile;
+    cfg.page_context_profiles["unity-traveler-tcard"] = unityEnergyProfile;
+    cfg.page_context_profiles.tcard = unityEnergyProfile;
+    // Live URL leaf is often /luis/ — map that slug to Unity subject, not host-page talk.
+    cfg.page_context_profiles.luis = unityEnergyProfile;
+    cfg.page_context_profiles.card = unityEnergyProfile;
+    cfg.content_awareness_page_source_files.luis =
+      cfg.content_awareness_page_source_files["unity-energy"];
+    cfg.content_awareness_page_source_files.card =
+      cfg.content_awareness_page_source_files["unity-energy"];
+    var composed = "";
+    try { composed = composeMobileSessionInstructions(); } catch (eComp) { composed = ""; }
+    if (!composed) {
+      if (typeof professorCosComposeText === "string" && professorCosComposeText) composed += professorCosComposeText + "\n\n";
+      if (travelerEngagementText) composed += travelerEngagementText;
+    }
+    if (composed) {
+      cfg.system_prompt_text = composed.slice(0, 5500);
+      cfg.session_context = "";
+      cfg.maxwellian_knowledge_seed = composed.slice(0, 1200);
+    }
+    cfg.professor_domain_id = "mobile-unity-traveler";
+    if (typeof PROFESSOR_COS_MANIFEST !== "undefined") {
+      cfg.professor_cos_manifest = PROFESSOR_COS_MANIFEST;
+      cfg.professor_domain_id = "mobile-unity-traveler";
+      cfg.professor_cos_version =
+        "base:" + PROFESSOR_COS_MANIFEST.base_cos_revision +
+        "|domain:" + PROFESSOR_COS_MANIFEST.domain_revision;
     }
     return cfg;
   }
@@ -363,10 +615,10 @@
   function ensureClerkVoiceStack() {
     if (voiceReady) return voiceReady;
     applyTcardClerkConfig();
-    voiceReady = loadScript("/public_release_flags.js?v=tcard-2")
-      .then(function () { return loadScript("/hume_auth_bootstrap.js?v=tcard-2"); })
-      .then(function () { return loadScript("/hume_character_config.js?v=tcard-2"); })
-      .then(function () { applyTcardClerkConfig(); return loadScript("/clerk_voice_widget.js?v=tcard-2"); })
+voiceReady = loadScript("/public_release_flags.js?v=tcard-4")
+      .then(function () { return loadScript("/hume_auth_bootstrap.js?v=tcard-4"); })
+      .then(function () { return loadScript("/hume_character_config.js?v=tcard-4"); })
+      .then(function () { applyTcardClerkConfig(); return loadScript("/clerk_voice_widget.js?v=tcard-7-twostep"); })
       .then(function () { applyTcardClerkConfig(); return true; });
     return voiceReady;
   }
@@ -388,22 +640,59 @@
     } catch (e) {}
   }
 
-  function softHideClerkModal() {
-    // Invisible but alive: iframe/WebRTC can run; tCard UI stays on top
+    function reviveClerkVoiceModalShell() {
     var modal = document.getElementById("clerkVoiceModal");
+    if (!modal) return null;
+    try {
+      modal.hidden = false;
+      modal.removeAttribute("hidden");
+      modal.style.display = "block";
+      modal.style.visibility = "visible";
+      modal.classList.add("active");
+      modal.classList.remove("tcard-soft-hidden");
+    } catch (e) {}
+    return modal;
+  }
+
+  function softHideClerkModal() {
+    // Invisible but ALIVE full viewport — never 1px/offscreen (kills WebRTC).
+    var modal = reviveClerkVoiceModalShell() || document.getElementById("clerkVoiceModal");
     if (!modal) return;
     modal.classList.add("tcard-soft-hidden");
+    modal.classList.add("active");
     modal.setAttribute("aria-hidden", "true");
+    modal.hidden = false;
+    modal.removeAttribute("hidden");
+    modal.style.display = "block";
+    modal.style.position = "fixed";
+    modal.style.left = "0";
+    modal.style.top = "0";
+    modal.style.right = "0";
+    modal.style.bottom = "0";
+    modal.style.width = "100vw";
+    modal.style.height = "100vh";
+    modal.style.minWidth = "100vw";
+    modal.style.minHeight = "100vh";
     modal.style.opacity = "0";
     modal.style.pointerEvents = "none";
-    // keep it in layout tree but off-screen so browsers don't freeze media as aggressively
-    modal.style.position = "fixed";
-    modal.style.left = "-10000px";
-    modal.style.top = "0";
-    modal.style.width = "1px";
-    modal.style.height = "1px";
     modal.style.overflow = "hidden";
-    modal.style.zIndex = "-1";
+    modal.style.zIndex = "2";
+    modal.style.visibility = "visible";
+    modal.style.transform = "none";
+    modal.style.clipPath = "none";
+    // Keep iframe painted at real size for Live audio
+    try {
+      modal.querySelectorAll("iframe").forEach(function (ifr) {
+        ifr.style.width = "100%";
+        ifr.style.height = "100%";
+        ifr.style.minWidth = "640px";
+        ifr.style.minHeight = "480px";
+        ifr.style.opacity = "0.02"; // tiny opacity keeps some engines from suspending
+        ifr.style.pointerEvents = "none";
+        ifr.removeAttribute("hidden");
+        ifr.style.display = "block";
+      });
+    } catch (e2) {}
   }
 
   function softShowClerkModalForDebug() {
@@ -419,26 +708,748 @@
     modal.style.zIndex = "";
   }
 
+  /**
+   * Safari-critical: arm microphone on the *same user gesture* as Touch to enter.
+   * Iframe getUserMedia after a 4s reveal loses the gesture and prompts then fails.
+   */
+  var hostMicArmPromise = null;
+  function armHostMicrophone() {
+    if (hostMicArmPromise) return hostMicArmPromise;
+    if (!navigator.mediaDevices || typeof navigator.mediaDevices.getUserMedia !== "function") {
+      hostMicArmPromise = Promise.reject(new Error("Microphone API unavailable"));
+      return hostMicArmPromise;
+    }
+    hostMicArmPromise = navigator.mediaDevices
+      .getUserMedia({ audio: true, video: false })
+      .then(function (stream) {
+        // Keep host tracks ALIVE until Live session_started.
+        // Stopping too early made Safari drop permission and kill the mic LED.
+        try {
+          window.__tcardClerkMicTracks = window.__tcardClerkMicTracks || [];
+          stream.getTracks().forEach(function (tr) {
+            try { tr.enabled = true; } catch (eEn) {}
+            window.__tcardClerkMicTracks.push(tr);
+          });
+          window.__tcardHostMicStream = stream;
+        } catch (eKeep) {}
+        window.__tcardHostMicGranted = true;
+        console.info("[tCard] host mic armed (permission sticky; releasing host tracks for Live iframe)");
+        // Permission is origin-scoped; free the device so iframe getUserMedia can succeed.
+        setTimeout(function () {
+          try { releaseHostMicAfterLiveOwns(); } catch (eD) {}
+        }, 350);
+        return true;
+      })
+      .catch(function (err) {
+        hostMicArmPromise = null;
+        console.warn("[tCard] host mic arm failed", err);
+        throw err;
+      });
+    return hostMicArmPromise;
+  }
+
+  function releaseHostMicAfterLiveOwns() {
+    // Call only AFTER Live iframe has its own getUserMedia
+    try {
+      if (window.__tcardClerkMicTracks && window.__tcardClerkMicTracks.forEach) {
+        window.__tcardClerkMicTracks.forEach(function (tr) {
+          try { tr.stop(); } catch (eS) {}
+        });
+      }
+      window.__tcardClerkMicTracks = [];
+      window.__tcardHostMicStream = null;
+    } catch (eR) {}
+    hostMicArmPromise = null;
+  }
+
+  function releaseHostMicrophoneArm() {
+    try {
+      if (window.__tcardClerkMicTracks && window.__tcardClerkMicTracks.forEach) {
+        window.__tcardClerkMicTracks.forEach(function (tr) {
+          try { tr.stop(); } catch (eS) {}
+        });
+      }
+      window.__tcardClerkMicTracks = [];
+    } catch (eR) {}
+    hostMicArmPromise = null;
+  }
+
   /** Programmatic + gesture: press widget Start so Live getUserMedia is allowed */
   function pressClerkLiveStart() {
+    reviveClerkVoiceModalShell();
     softHideClerkModal();
-    var startBtn = document.getElementById("clerkVoiceStartBtn");
+    try {
+      if (typeof window.__MX_PRESS_CLERK_START === "function") {
+        var pressed = window.__MX_PRESS_CLERK_START();
+        if (pressed) {
+          console.info("[tCard] pressClerkLiveStart via __MX_PRESS_CLERK_START");
+          return true;
+        }
+      }
+    } catch (eMx) {}
+    var startBtn =
+      document.getElementById("clerkVoiceStartBtn") ||
+      document.querySelector("#clerkVoiceModal [data-action='start']") ||
+      document.querySelector("#clerkVoiceModal button.start, #clerkVoiceModal .start-btn, #clerkVoiceModal button");
     if (startBtn) {
       try {
+        startBtn.hidden = false;
+        startBtn.disabled = false;
+        startBtn.style.display = "";
         startBtn.click();
+        console.info("[tCard] pressClerkLiveStart clicked", startBtn.id || startBtn.className);
         return true;
       } catch (e) {
         console.warn("[tCard] startBtn click failed", e);
       }
     }
-    // Fallback: dispatch on any waiting label button inside modal
-    var alt = document.querySelector("#clerkVoiceModal button, #clerkVoiceModal [data-action='start']");
-    if (alt) {
-      try { alt.click(); return true; } catch (e2) {}
-    }
+    try {
+      if (typeof window.startClerkLiveSession === "function") {
+        window.startClerkLiveSession();
+        return true;
+      }
+    } catch (e3) {}
+    try {
+      if (typeof window.__MX_START_LIVE === "function") {
+        window.__MX_START_LIVE();
+        return true;
+      }
+    } catch (e4) {}
+    console.warn("[tCard] pressClerkLiveStart: no start control found");
     return false;
   }
 
+
+
+  /* ===== Direct tCard Live (bypass widget modal — Safari kills WebRTC when modal is cancelled/reloaded) ===== */
+  var tcardDirectLive = {
+    started: false,
+    starting: false,
+    frameReady: false,
+    bound: false,
+  };
+
+  function getTcardLiveFrame() {
+    var live = document.getElementById("clerkLive");
+    var frame = document.getElementById("clerkFrame");
+    if (!frame) return null;
+    // NEVER use [hidden]/display:none on the live host while session is up — Safari drops mic/WebRTC.
+    if (live) {
+      live.hidden = false;
+      live.removeAttribute("hidden");
+      live.classList.add("tcard-live-soft");
+      live.style.display = "block";
+      live.style.position = "fixed";
+      live.style.left = "0";
+      live.style.top = "0";
+      live.style.width = "100vw";
+      live.style.height = "100vh";
+      live.style.opacity = "0.02";
+      live.style.pointerEvents = "none";
+      live.style.zIndex = "3";
+      live.style.overflow = "hidden";
+    }
+    frame.setAttribute("allow", "microphone; autoplay; clipboard-read; clipboard-write");
+    frame.style.display = "block";
+    frame.style.width = "100%";
+    frame.style.height = "100%";
+    frame.style.minWidth = "640px";
+    frame.style.minHeight = "480px";
+    frame.style.opacity = "0.02";
+    frame.style.pointerEvents = "none";
+    frame.removeAttribute("hidden");
+    return frame;
+  }
+
+  function hideTcardLiveFrame() {
+    var live = document.getElementById("clerkLive");
+    var frame = document.getElementById("clerkFrame");
+    try {
+      if (frame) {
+        try { frame.contentWindow.postMessage({ type: "cancel" }, "*"); } catch (eC) {}
+        frame.removeAttribute("src");
+        try { frame.src = "about:blank"; } catch (eB) {}
+      }
+    } catch (e) {}
+    if (live) {
+      live.hidden = true;
+      live.setAttribute("hidden", "");
+      live.classList.remove("tcard-live-soft");
+      live.style.display = "none";
+    }
+    tcardDirectLive.started = false;
+    tcardDirectLive.starting = false;
+    tcardDirectLive.frameReady = false;
+    try {
+      window.__TCARD_DEEP_MEMORY_READY__ = false;
+      window.__TCARD_NOTEBOOK_V1_READY__ = false;
+      window.__TCARD_NOTEBOOK_V2_READY__ = false;
+      try { setNotebookVolUi(1, "idle"); setNotebookVolUi(2, "idle"); } catch (_nv) {}
+      window.__TCARD_GREETING_AUDIO_HEARD__ = false;
+      window.__TCARD_DEEP_MEMORY_CHARS__ = 0;
+      setLoadMemoryUi("idle");
+    } catch (eMem) {}
+  }
+
+      // Pre-knowledge thresholds for Live mint (chars). Exceeding ~6k historically killed mic.
+  var KNOWLEDGE_THRESHOLDS = {
+    mintHardCap: 6000,       // stable TEST ceiling
+    cosEngagementMax: 2600,  // COS + engagement portion (leave room for AI brief)
+    unityAiBriefMax: 900,    // always-on "How does Unity use AI?"
+    unityDigestMax: 2200,    // remaining Unity briefs+script digests in mint
+    deepMemoryCap: 4200,     // keep Live responsive after append (12k froze answers)
+    deepBriefEach: 900,
+    deepScriptEach: 700,
+    deepScriptCount: 4
+  };
+
+  function buildUnityDigestForMint() {
+    // Tier B: compact briefs + short script digests, trimmed to unityDigestMax
+    if (!mobileUnityKnowledgeText) return "";
+    return trimBlock(mobileUnityKnowledgeText, KNOWLEDGE_THRESHOLDS.unityDigestMax);
+  }
+
+  function buildUnityAiBriefForMint() {
+    var raw = unityAiAgenticBriefText || FALLBACK_UNITY_AI_BRIEF();
+    return trimBlock(raw, KNOWLEDGE_THRESHOLDS.unityAiBriefMax);
+  }
+
+  /** Deeper pack for optional Load Memory (not mint-safe). */
+  function notebookVolStateKey(vol) {
+    return "__TCARD_NOTEBOOK_V" + String(vol) + "_READY__";
+  }
+
+  function setNotebookVolUi(vol, stateName, detail) {
+    var btn = document.getElementById(vol === 2 ? "clerkVol2Btn" : "clerkVol1Btn");
+    var label = document.getElementById(vol === 2 ? "clerkVol2Label" : "clerkVol1Label");
+    var status = document.getElementById("clerkNotebooksStatus");
+    if (!btn) return;
+    btn.classList.remove("is-loading", "is-ready", "is-error", "is-idle");
+    btn.disabled = false;
+    var base = vol === 2 ? "VOLUME 2" : "VOLUME 1";
+    if (stateName === "loading") {
+      btn.classList.add("is-loading");
+      btn.disabled = true;
+      if (label) label.textContent = "LOADING…";
+    } else if (stateName === "ready") {
+      btn.classList.add("is-ready");
+      if (label) label.textContent = base + " READY";
+      btn.setAttribute("aria-pressed", "true");
+    } else if (stateName === "error") {
+      btn.classList.add("is-error");
+      if (label) label.textContent = "RETRY " + base;
+      btn.setAttribute("aria-pressed", "false");
+    } else {
+      btn.classList.add("is-idle");
+      if (label) label.textContent = base;
+      btn.setAttribute("aria-pressed", "false");
+    }
+    if (status) {
+      if (detail) {
+        status.hidden = false;
+        status.textContent = String(detail);
+      }
+    }
+    if (detail) {
+      try { btn.title = String(detail); } catch (_t) {}
+    }
+  }
+
+  /** Volume packs — separate libraries, each Live-safe (~3.5–4k). */
+  function loadNotebookVolumePack(vol) {
+    var T = KNOWLEDGE_THRESHOLDS;
+    var cap = Math.min(4000, T.deepMemoryCap || 4200);
+    var files;
+    var header;
+    if (Number(vol) === 2) {
+      header = "=== NOTEBOOK VOLUME 2 — COGNITION & AGENTIC (post-connect) ===\n" +
+        "AUTHORITY: Cognition partner + agentic teaming. Cite this notebook over guesses. Keep answers concise.\n";
+      files = [
+        ["/unity-traveler-card-v1/data/knowledge/professor_maxwell_cos/unity_ai_agentic_brief.md", "UNITY_AI_AGENTIC", 1200],
+        ["/unity-traveler-card-v1/data/knowledge/scripts/uc01_beyond_the_assistant.v1.txt", "uc01_beyond_the_assistant", 900],
+        ["/unity-traveler-card-v1/data/knowledge/scripts/uc02_understanding_that_compounds.v1.txt", "uc02_understanding_compounds", 900],
+        ["/unity-traveler-card-v1/data/knowledge/scripts/uc03_human_agentic_enterprise.v1.txt", "uc03_human_agentic_enterprise", 900],
+        ["/unity-traveler-card-v1/data/knowledge/scripts/ch08_human_agentic_partnership.v1.txt", "ch08_human_agentic_partnership", 800],
+        ["/unity-traveler-card-v1/data/knowledge/scripts/ch07_inside_cognition_hall.v1.txt", "ch07_cognition_hall", 800]
+      ];
+    } else {
+      header = "=== NOTEBOOK VOLUME 1 — UNITY ESSENTIALS (post-connect) ===\n" +
+        "AUTHORITY: Unity company + measurement teaching. Cite this notebook over guesses. Keep answers concise.\n";
+      files = [
+        ["/maxwellian/briefs/LIVING_Unity_What_We_Do.md", "LIVING_Unity_What_We_Do", 1100],
+        ["/maxwellian/briefs/UNITY_COMPANY_KNOWLEDGE_260324.md", "UNITY_COMPANY_KNOWLEDGE", 1100],
+        ["/maxwellian/briefs/CLERK_FAST_FAQ_AND_BIO.md", "CLERK_FAST_FAQ_AND_BIO", 900],
+        ["/unity-traveler-card-v1/data/knowledge/scripts/ch01_welcome_to_unity_energy.v1.txt", "ch01_welcome", 700],
+        ["/unity-traveler-card-v1/data/knowledge/scripts/ch03_beyond_the_meter.v1.txt", "ch03_beyond_meter", 700],
+        ["/unity-traveler-card-v1/data/knowledge/scripts/ch05_the_discovery.v1.txt", "ch05_discovery", 700]
+      ];
+    }
+    return Promise.all(files.map(function (row) {
+      return fetchTextNoStore(row[0]).then(function (txt) {
+        return { label: row[1], text: trimBlock(txt, row[2]) };
+      });
+    })).then(function (rows) {
+      var out = [header];
+      rows.forEach(function (r) {
+        if (!r || !r.text) return;
+        out.push("\n## " + r.label + "\n" + r.text);
+      });
+      return trimBlock(out.join("\n").trim(), cap);
+    });
+  }
+
+  async function loadNotebookVolume(vol, statusEl) {
+    var v = Number(vol) === 2 ? 2 : 1;
+    function setStatus(msg) {
+      if (statusEl) statusEl.textContent = msg;
+      var st = document.getElementById("clerkNotebooksStatus");
+      if (st) { st.hidden = !msg; st.textContent = msg || ""; }
+      var hint = document.getElementById("clerkTapHint");
+      if (hint && msg) hint.textContent = msg;
+    }
+    if (window[notebookVolStateKey(v)]) {
+      setNotebookVolUi(v, "ready", "Volume " + v + " already loaded");
+      setStatus("Volume " + v + " already open — ask a deeper question.");
+      return true;
+    }
+    if (!tcardDirectLive.started) {
+      setNotebookVolUi(v, "idle", "Connect Clerk first");
+      setStatus("Connect Clerk first, then load a notebook volume.");
+      return false;
+    }
+    setNotebookVolUi(v, "loading");
+    setStatus("Loading Volume " + v + "…");
+    try {
+      var deep = await loadNotebookVolumePack(v);
+      if (!deep || deep.length < 60) throw new Error("empty_volume_pack");
+      var cap = Math.min(4000, (KNOWLEDGE_THRESHOLDS && KNOWLEDGE_THRESHOLDS.deepMemoryCap) || 4200);
+      if (deep.length > cap) deep = deep.slice(0, cap);
+
+      var appendDone = new Promise(function (resolve) {
+        var done = false;
+        function onMsg(ev) {
+          try {
+            var d = ev && ev.data;
+            if (!d || typeof d !== "object") return;
+            if (String(d.type || "").toLowerCase() !== "knowledge_append_done") return;
+            done = true;
+            window.removeEventListener("message", onMsg);
+            resolve(d.payload || d);
+          } catch (_e) {}
+        }
+        window.addEventListener("message", onMsg);
+        setTimeout(function () {
+          if (done) return;
+          window.removeEventListener("message", onMsg);
+          resolve({ ok: true, timed_out: true });
+        }, 2500);
+      });
+
+      var ok = postToTcardLive("append_knowledge", {
+        content: deep,
+        label: "tcard_notebook_v" + v,
+        volume: v,
+        volume_label: "Volume " + v,
+        chars: deep.length,
+        keep_listening: true,
+        rearm_responses: true,
+        speak_thanks: true
+      });
+      if (!ok) throw new Error("live_frame_unavailable");
+      var ack = await appendDone;
+      if (ack && ack.ok === false) throw new Error(ack.reason || "append_rejected");
+
+      try { postToTcardLive("unlock_audio", { reason: "notebook_v" + v }); } catch (_u) {}
+      try {
+        postToTcardLive("session_instructions_append", {
+          content:
+            "Notebook Volume " + v + " is now loaded. Continue live conversation. " +
+            "Answer the traveler promptly. Do not freeze.",
+          label: "notebook_v" + v + "_rearm"
+        });
+      } catch (_a) {}
+      try { postToTcardLive("resume_session", {}); postToTcardLive("resume_audio", {}); } catch (_r) {}
+
+      window[notebookVolStateKey(v)] = true;
+      window["__TCARD_NOTEBOOK_V" + v + "_CHARS__"] = deep.length;
+      // legacy flag: any volume loaded
+      window.__TCARD_DEEP_MEMORY_READY__ = true;
+      setNotebookVolUi(v, "ready", "Volume " + v + " · " + deep.length + " chars");
+      setStatus("Volume " + v + " ready (" + deep.length + " chars). Ask when ready.");
+      var wl = document.getElementById("clerkWaitLabel");
+      if (wl) wl.textContent = "Clerk is live";
+      return true;
+    } catch (err) {
+      console.warn("[tCard] notebook volume load failed", v, err);
+      window[notebookVolStateKey(v)] = false;
+      setNotebookVolUi(v, "error", err && err.message ? err.message : "load failed");
+      setStatus("Volume " + v + " failed — try again. Session still live.");
+      try { postToTcardLive("unlock_audio", { reason: "notebook_fail_v" + v }); } catch (_e2) {}
+      return false;
+    }
+  }
+
+  /* Back-compat alias */
+  async function loadDeepClerkMemory(statusEl) {
+    return loadNotebookVolume(1, statusEl);
+  }
+
+  function setLoadMemoryUi(stateName, detail) {
+    // legacy single-button API → map to volume 1
+    setNotebookVolUi(1, stateName, detail);
+  }
+
+
+  function buildTcardLiveConfigAndSession() {
+    applyTcardClerkConfig();
+    var unityOpening =
+      "Hello — I'm Professor Maxwell, Agentic Chief Scientist at Unity Energy. Welcome. How may I help you learn about Unity today?";
+
+    var core = [
+      "You are Professor Maxwell (Clerk Maxwell), Agentic Chief Scientist at Unity Energy.",
+      "DOMAIN_ID: mobile-unity-traveler. Surface: Luis Alvarez Unity Traveler card.",
+      "CRITICAL: SPEAK FIRST the moment the microphone is live. Do NOT wait for the visitor to say hello.",
+      "Doorway: visitor reached you through traveler Luis Alvarez — one brief doorway nod is enough if natural.",
+      "SUBJECT: Unity Energy. Not Luis page/UI. Do not assume visitor is Luis.",
+      "No private desk/Santiago/investor secrets. Public write OFF.",
+      "Office welcome (speak this first, then listen):",
+      unityOpening,
+      "Keep the first greeting short (under 12 seconds). Then stop and listen.",
+      "Hard questions: say briefly that you are working through it, then answer. Prefer approved Unity knowledge below. If missing, say so and point to Unity Resources.",
+      "Say M P T S as four letters. PF is kW/kVA."
+    ].join(" ");
+
+    // Optional compact COS if already prefetched and small
+    var cosBit = "";
+    try {
+      if (professorCosComposeText) cosBit = trimBlock(professorCosComposeText, 1600);
+      if (travelerEngagementText) cosBit += (cosBit ? "\n" : "") + trimBlock(travelerEngagementText, 900);
+    } catch (e0) {}
+
+    var aiBrief = "";
+    try { aiBrief = buildUnityAiBriefForMint(); } catch (eAi) { aiBrief = FALLBACK_UNITY_AI_BRIEF(); }
+
+    var digest = "";
+    try { digest = buildUnityDigestForMint(); } catch (e1) {}
+
+    var mintInstructions = core;
+    if (cosBit) mintInstructions += "\n\n# COS (compact)\n" + cosBit;
+    // Priority: first hard question is often "How does Unity use AI?"
+    if (aiBrief) mintInstructions += "\n\n# UNITY AI / COGNITION PARTNER (answer fast)\n" + aiBrief;
+    if (digest) mintInstructions += "\n\n# UNITY KNOWLEDGE DIGEST\n" + digest;
+    mintInstructions = trimBlock(mintInstructions, KNOWLEDGE_THRESHOLDS.mintHardCap);
+
+    window.MAXWELLIAN_HUME = window.MAXWELLIAN_HUME || {};
+    var cfg = window.MAXWELLIAN_HUME;
+    cfg.voice_engine = "openai";
+    cfg.openai_voice = "vesper";
+    cfg.openai_live_api = true;
+    cfg.openai_model = "gpt-live-1";
+    cfg.openai_live_session_url = "https://openai-live-session.relay-3b0.workers.dev/api/openai/live/session";
+    cfg.openai_live_session_endpoint = cfg.openai_live_session_url;
+    cfg.live_session_endpoint = cfg.openai_live_session_url;
+    cfg.openai_session_endpoint = cfg.openai_live_session_url;
+    cfg.sessionEndpoint = cfg.openai_live_session_url;
+    cfg.openai_auto_greeting_enabled = true;
+    cfg.openai_auto_greeting_text = unityOpening;
+    cfg.opening_line = unityOpening;
+    cfg.single_session = true;
+    cfg.openai_disable_delayed_followup = true;
+    cfg.openai_delayed_followup_enabled = false;
+    cfg.force_unity_start_gate = false;
+    cfg.source = "tcard-traveler";
+    cfg.professor_domain_id = "mobile-unity-traveler";
+    cfg.character_name = "Clerk Maxwell";
+    cfg.character_id = "clerk-maxwell";
+    cfg.system_prompt_text = mintInstructions;
+    cfg.session_context = "";
+    cfg.maxwellian_knowledge_seed = "";
+    cfg.instructions = mintInstructions;
+    cfg.knowledge_threshold_mint = KNOWLEDGE_THRESHOLDS.mintHardCap;
+    cfg.knowledge_digest_chars = digest ? digest.length : 0;
+
+    var connectConfig = {
+      openai_live_api: true,
+      model: "gpt-live-1",
+      openai_realtime_model: "gpt-live-1",
+      voice: "vesper",
+      openai_voice: "vesper",
+      openai_live_session_endpoint: "https://openai-live-session.relay-3b0.workers.dev/api/openai/live/session",
+      live_session_endpoint: "https://openai-live-session.relay-3b0.workers.dev/api/openai/live/session",
+      openai_session_endpoint: "https://openai-live-session.relay-3b0.workers.dev/api/openai/live/session",
+      sessionEndpoint: "https://openai-live-session.relay-3b0.workers.dev/api/openai/live/session",
+      openai_auto_greeting_enabled: true,
+      openai_auto_greeting_text: unityOpening,
+      opening_line: unityOpening,
+      single_session: true,
+      openai_disable_delayed_followup: true,
+      openai_delayed_followup_enabled: false,
+      source: "tcard-traveler",
+      professor_domain_id: "mobile-unity-traveler",
+      character_name: "Clerk Maxwell",
+      character_id: "clerk-maxwell",
+      system_prompt_text: mintInstructions,
+      instructions: mintInstructions,
+      session_context: "",
+      maxwellian_knowledge_seed: ""
+    };
+
+    var launchSession = {
+      characterId: "clerk-maxwell",
+      contextSource: "tcard-traveler",
+      uiMode: "modal",
+      contextPayload: {
+        source: "tcard",
+        context_source: "tcard-traveler",
+        source_page: "unity-energy",
+        engagement_mode: "unity_public_teacher",
+        professor_domain_id: "mobile-unity-traveler",
+        tcard_engagement_lock: true,
+        system_prompt_text: mintInstructions,
+        openai_auto_greeting_text: unityOpening,
+        opening_line: unityOpening,
+        first_message: unityOpening,
+        session_context: "",
+        maxwellian_knowledge_seed: ""
+      }
+    };
+    try {
+      console.info("[tCard] mint cap — chars", mintInstructions.length, "aiBrief", aiBrief ? aiBrief.length : 0, "digest", digest ? digest.length : 0, "cap", KNOWLEDGE_THRESHOLDS.mintHardCap);
+    } catch (eLog) {}
+    return { connectConfig: connectConfig, launchSession: launchSession, opening: unityOpening };
+  }
+
+
+  function nudgeClerkOfficeWelcome(reason) {
+    try {
+      if (window.__TCARD_GREETING_AUDIO_HEARD__) return;
+      postToTcardLive("unlock_audio", { reason: reason || "nudge" });
+      postToTcardLive("force_greeting", { reason: reason || "nudge", speak_first: true });
+    } catch (_n) {}
+  }
+
+function postToTcardLive(type, payload) {
+    var frame = document.getElementById("clerkFrame");
+    if (!frame || !frame.contentWindow) return false;
+    try {
+      frame.contentWindow.postMessage({ type: type, payload: payload || {} }, "*");
+      return true;
+    } catch (e) {
+      return false;
+    }
+  }
+
+  function bindTcardDirectLiveMessages(statusEl) {
+    if (tcardDirectLive.bound) return;
+    tcardDirectLive.bound = true;
+    window.addEventListener("message", function (ev) {
+      var d = ev && ev.data;
+      if (!d || typeof d !== "object") return;
+      var typ = String(d.type || "").toLowerCase();
+      if (!typ) return;
+      // Only handle events from our live frame when possible
+      try {
+        var frame = document.getElementById("clerkFrame");
+        if (frame && ev.source && frame.contentWindow && ev.source !== frame.contentWindow) {
+          // still accept session events if from openai_renderer
+          if (typ.indexOf("session") < 0 && typ.indexOf("greeting") < 0 && typ.indexOf("audio") < 0 && typ.indexOf("knowledge") < 0 && typ !== "error" && typ !== "widget_iframe_is_ready") {
+            return;
+          }
+        }
+      } catch (eF) {}
+
+      if (typ === "widget_iframe_is_ready" || typ === "widget_ready" || typ === "iframe_ready") {
+        tcardDirectLive.frameReady = true;
+        var pack = buildTcardLiveConfigAndSession();
+        postToTcardLive("maxwellian_session_launch", pack.launchSession);
+        postToTcardLive("update_config", pack.connectConfig);
+        postToTcardLive("expand_widget_from_client", { width: window.innerWidth || 390, height: window.innerHeight || 844 });
+        setTimeout(function () { nudgeClerkOfficeWelcome("iframe_ready+300"); }, 300);
+        setTimeout(function () { nudgeClerkOfficeWelcome("iframe_ready+900"); }, 900);
+        setTimeout(function () { nudgeClerkOfficeWelcome("iframe_ready+1800"); }, 1800);
+        setTimeout(function () { nudgeClerkOfficeWelcome("iframe_ready+3200"); }, 3200);
+        if (statusEl) statusEl.textContent = "Professor connecting…";
+        var wl = document.getElementById("clerkWaitLabel");
+        if (wl) wl.textContent = "Connecting…";
+        return;
+      }
+      if (typ === "greeting_accepted" || typ === "audio_output") {
+        try { window.__TCARD_GREETING_AUDIO_HEARD__ = true; } catch (_gh) {}
+      }
+      if (typ === "session_started" || typ === "greeting_requested" || typ === "greeting_accepted" || typ === "audio_output") {
+        tcardDirectLive.started = true;
+        tcardDirectLive.starting = false;
+        var wl2 = document.getElementById("clerkWaitLabel");
+        if (wl2) wl2.textContent = "Clerk is live";
+        if (statusEl) {
+          statusEl.textContent = window.__TCARD_GREETING_AUDIO_HEARD__
+            ? "Professor is with you — speak when ready."
+            : "Professor is welcoming you…";
+        }
+        if (typ === "session_started") {
+          // Live owns mic now — release host arm tracks so only one owner
+          try { releaseHostMicAfterLiveOwns(); } catch (eRel) {}
+          try { releaseHostMicrophoneArm(); } catch (eRel2) {}
+          // SPEAK FIRST — do not wait for visitor hello
+          nudgeClerkOfficeWelcome("session_started");
+          setTimeout(function () { nudgeClerkOfficeWelcome("session_started+400"); }, 400);
+          setTimeout(function () { nudgeClerkOfficeWelcome("session_started+1200"); }, 1200);
+          setTimeout(function () { nudgeClerkOfficeWelcome("session_started+2400"); }, 2400);
+        } else if (typ === "audio_output" || typ === "greeting_accepted") {
+          try { releaseHostMicAfterLiveOwns(); } catch (eRel3) {}
+          try { releaseHostMicrophoneArm(); } catch (eRel4) {}
+        } else if (typ === "greeting_requested") {
+          nudgeClerkOfficeWelcome("greeting_requested_ack");
+        }
+        return;
+      }
+      if (typ === "professor_thinking" || typ === "user_speech_stopped") {
+        var wlT = document.getElementById("clerkWaitLabel");
+        if (wlT) wlT.textContent = "Working…";
+        if (statusEl) statusEl.textContent = "Professor is working on your question — please wait.";
+        try {
+          var waiting = document.getElementById("clerkWaiting");
+          if (waiting) waiting.classList.add("is-animating");
+        } catch (eW) {}
+        return;
+      }
+      if (typ === "user_speech_started") {
+        if (statusEl) statusEl.textContent = "Listening…";
+        var wlL = document.getElementById("clerkWaitLabel");
+        if (wlL) wlL.textContent = "Listening";
+        return;
+      }
+      if (typ === "transcript_message") {
+        var role = "";
+        try { role = String((d.payload && d.payload.role) || "").toLowerCase(); } catch (eR) {}
+        if (role === "user") {
+          var wlU = document.getElementById("clerkWaitLabel");
+          if (wlU) wlU.textContent = "Working…";
+          if (statusEl) statusEl.textContent = "Professor is working on your question — please wait.";
+          try {
+            var waiting2 = document.getElementById("clerkWaiting");
+            if (waiting2) waiting2.classList.add("is-animating");
+          } catch (eW2) {}
+        } else if (role === "assistant") {
+          var wlA = document.getElementById("clerkWaitLabel");
+          if (wlA) wlA.textContent = "Clerk is live";
+          if (statusEl) statusEl.textContent = "Professor is with you — speak when ready.";
+        }
+        return;
+      }
+      if (typ === "knowledge_append_done") {
+        var akOk = true;
+        var akChars = 0;
+        var akReason = "";
+        try {
+          akOk = !(d.payload && d.payload.ok === false);
+          akChars = (d.payload && d.payload.chars) || 0;
+          akReason = (d.payload && d.payload.reason) || "";
+        } catch (eAk) {}
+        if (akOk) {
+          window.__TCARD_DEEP_MEMORY_READY__ = true;
+          setLoadMemoryUi("ready", "Live confirmed " + akChars + " chars");
+          if (statusEl) statusEl.textContent = "Notebooks ready — more Discussion Context unlocked.";
+        } else {
+          window.__TCARD_DEEP_MEMORY_READY__ = false;
+          setLoadMemoryUi("error", akReason || "append rejected");
+          if (statusEl) statusEl.textContent = "Notebooks append failed (" + (akReason || "unknown") + ").";
+        }
+        return;
+      }
+      if (typ === "error" || typ === "mic_error" || typ === "audio_error") {
+        tcardDirectLive.starting = false;
+        var msg = "";
+        try {
+          msg = (d.payload && (d.payload.message || d.payload.detail)) || d.message || "Voice error";
+        } catch (eM) { msg = "Voice error"; }
+        if (statusEl) statusEl.textContent = String(msg).slice(0, 160);
+        var wl3 = document.getElementById("clerkWaitLabel");
+        if (wl3) wl3.textContent = "Retry";
+        console.warn("[tCard direct live error]", msg);
+      }
+    });
+  }
+
+  function startTcardDirectLive(statusEl) {
+    bindTcardDirectLiveMessages(statusEl);
+    if (tcardDirectLive.started) {
+      postToTcardLive("unlock_audio", {});
+      postToTcardLive("force_greeting", {});
+      if (statusEl) statusEl.textContent = "Professor is with you — speak when ready.";
+      return Promise.resolve(true);
+    }
+    if (tcardDirectLive.starting) return Promise.resolve(false);
+    tcardDirectLive.starting = true;
+
+    // Start Live ASAP with COS+engagement. Knowledge pack is best-effort background
+    // (waiting on full pack after mic grant was stalling/killing the session).
+    // Prefetch COS + compact knowledge, but only wait briefly so mic gesture stays warm
+    try { loadProfessorCosCompose(); } catch (e1) {}
+    try { loadTravelerEngagementBrief(); } catch (e2) {}
+    try { loadUnityAiAgenticBrief(); } catch (e2b) {}
+    try { loadMobileUnityKnowledgePack(); } catch (e3) {}
+    return Promise.race([
+      Promise.all([
+        loadProfessorCosCompose().catch(function () { return ""; }),
+        loadTravelerEngagementBrief().catch(function () { return ""; }),
+        loadUnityAiAgenticBrief().catch(function () { return ""; }),
+        loadMobileUnityKnowledgePack().catch(function () { return ""; })
+      ]),
+      new Promise(function (resolve) { setTimeout(resolve, 1200); })
+    ])
+      .then(function () {
+        var frame = getTcardLiveFrame();
+        if (!frame) {
+          tcardDirectLive.starting = false;
+          if (statusEl) statusEl.textContent = "Live frame missing";
+          return false;
+        }
+        // Minimal mint config (no heavy pack)
+        buildTcardLiveConfigAndSession();
+        var origin = window.location.origin;
+        var url = origin + "/openai_renderer/index.html?v=tcard-nb-thanks-10&from=tcard-direct";
+        // Only set src if not already on renderer (avoid reload kill)
+        var cur = "";
+        try { cur = String(frame.getAttribute("src") || frame.src || ""); } catch (eS) {}
+        if (cur.indexOf("openai_renderer") < 0) {
+          tcardDirectLive.frameReady = false;
+          frame.src = url;
+        } else if (tcardDirectLive.frameReady) {
+          // already ready — push config again
+          var pack = buildTcardLiveConfigAndSession();
+          postToTcardLive("maxwellian_session_launch", pack.launchSession);
+          postToTcardLive("update_config", pack.connectConfig);
+          postToTcardLive("expand_widget_from_client", {});
+          postToTcardLive("force_greeting", {});
+        }
+        if (statusEl) statusEl.textContent = "Starting Professor Live…";
+        var wl = document.getElementById("clerkWaitLabel");
+        if (wl) wl.textContent = "Connecting…";
+        // Safety timeout
+        setTimeout(function () {
+          if (!tcardDirectLive.started && tcardDirectLive.starting) {
+            // retry config push
+            var pack2 = buildTcardLiveConfigAndSession();
+            postToTcardLive("maxwellian_session_launch", pack2.launchSession);
+            postToTcardLive("update_config", pack2.connectConfig);
+            postToTcardLive("force_greeting", {});
+            postToTcardLive("unlock_audio", {});
+          }
+        }, 2000);
+        return true;
+      })
+      .catch(function (err) {
+        console.error(err);
+        tcardDirectLive.starting = false;
+        if (statusEl) statusEl.textContent = "Live start failed";
+        return false;
+      });
+  }
+
+
+  var tcardLiveLaunchInFlight = false;
+  var tcardLiveLaunchDone = false;
 
   function openClerkInCard(statusEl, opts) {
     opts = opts || {};
@@ -447,98 +1458,204 @@
       var wl = $("clerkWaitLabel");
       if (wl) wl.textContent = msg;
     }
+
+    // Already live — do NOT relaunch (relaunch posts cancel and kills the mic).
+    if (tcardLiveLaunchDone && opts.relaunch !== true) {
+      setStatus("Clerk is live");
+      softHideClerkModal();
+      killWidgetChrome();
+      try {
+        if (typeof window.postToWidgetFrame === "function") {
+          window.postToWidgetFrame({ type: "unlock_audio" });
+          window.postToWidgetFrame({ type: "force_greeting" });
+        }
+      } catch (eAlive) {}
+      return Promise.resolve(true);
+    }
+    if (tcardLiveLaunchInFlight && opts.relaunch !== true) {
+      setStatus("Connecting…");
+      return Promise.resolve(false);
+    }
+    tcardLiveLaunchInFlight = true;
+
     return loadTravelerEngagementBrief()
       .catch(function () { return ""; })
-      .then(function () {
-        return ensureClerkVoiceStack();
-      })
+      .then(function () { return loadProfessorCosCompose().catch(function () { return ""; }); })
+      .then(function () { return ensureClerkVoiceStack(); })
       .then(function () {
       applyTcardClerkConfig();
-      // Allow Live without a second in-widget gate when traveler already tapped SELECT
+      reviveClerkVoiceModalShell();
+
+      var unityOpening =
+        "Hello — I'm Professor Maxwell, Agentic Chief Scientist at Unity Energy. Welcome. How may I help you learn about Unity today?";
+      var doorwaySessionContext =
+        "ENGAGEMENT LOCK / doorway vs subject: Visitor is on traveler Luis Alvarez's Unity Traveler card only as a doorway. " +
+        "Primary subject is Unity Energy (company, science, industrial field understanding). " +
+        "Acknowledge Luis once as the connection path; never treat Luis's page, route slug, or card UI as the topic. " +
+        "Do not assume the visitor is Luis. No private Santiago, traveler workspace, investor room, or operational Clerk.";
+
+      var cosBundle = "";
+      if (typeof professorCosComposeText === "string" && professorCosComposeText) {
+        cosBundle += professorCosComposeText + "\n\n";
+      }
+      if (travelerEngagementText) cosBundle += travelerEngagementText;
+      if (cosBundle) {
+        cosBundle = cosBundle + "\n\n" + doorwaySessionContext;
+      } else {
+        cosBundle = doorwaySessionContext;
+      }
+
       try {
-        window.HUME_CHARACTER_CONFIG = window.HUME_CHARACTER_CONFIG || {};
-        window.HUME_CHARACTER_CONFIG.force_unity_start_gate = false;
-        window.HUME_CHARACTER_CONFIG.openai_live_api = true;
+        window.MAXWELLIAN_HUME = window.MAXWELLIAN_HUME || {};
+        window.HUME_CHARACTER_CONFIG = window.MAXWELLIAN_HUME;
+        var cfg = window.MAXWELLIAN_HUME;
+        cfg.force_unity_start_gate = true;
+        cfg.use_unity_start_gate = true;
+        cfg.clerk_page_access_control_enabled = false;
+        cfg.clerk_voice_access_control_enabled = false;
+        cfg.openai_live_api = true;
+        cfg.single_session = true;
+        cfg.openai_disable_delayed_followup = true;
+        cfg.openai_delayed_followup_enabled = false;
+        cfg.openai_auto_greeting_enabled = true;
+        cfg.openai_auto_greeting_text = unityOpening;
+        cfg.opening_line = unityOpening;
+        cfg.page_context_opening_line = unityOpening;
+        cfg.first_message = unityOpening;
+        cfg.source = "tcard-traveler";
+        cfg.system_prompt_text = cosBundle.slice(0, 12000);
+        cfg.session_context = cosBundle.slice(0, 6000);
+        cfg.maxwellian_knowledge_seed = cosBundle.slice(0, 2500);
+        if (typeof PROFESSOR_COS_MANIFEST !== "undefined") {
+          cfg.professor_cos_manifest = PROFESSOR_COS_MANIFEST;
+          cfg.professor_domain_id = "mobile-unity-traveler";
+        }
       } catch (e0) {}
 
-      var payload = {
-        source: "tcard",
-        enterprise: "unity",
-        // Spoken session is Unity Energy — not a named traveler page
-        page: "unity-energy",
-        page_title: "Unity Energy",
-        surface: "Discuss with Clerk",
-        topic: "Unity Energy",
-        visitor_assumed: "anonymous_enterprise_guest",
-        engagement_mode: "unity_public_teacher",
-        autoStart: true,
-        force_unity_start_gate: false,
-        closeExistingSession: opts.relaunch !== false,
-        onboard_primer: travelerEngagementText || undefined,
-        opening_greeting:
-          "Welcome to Unity Energy. I'm Clerk Maxwell, our Agentic Chief Scientist. I see you're connecting through traveler Luis Alvarez - how may I help you learn about Unity today?",
-        first_message:
-          "Welcome to Unity Energy. I'm Clerk Maxwell, our Agentic Chief Scientist. I see you're connecting through traveler Luis Alvarez - how may I help you learn about Unity today?",
-        context: {
-          about: "Unity Energy public teaching via traveler Luis Alvarez doorway - subject is Unity, not the card host",
-          greeting_rule:
-            "First words: Welcome to Unity via traveler Luis Alvarez as doorway; subject is Unity Energy. Do not make Luis's page the primary topic.",
-          clerk_role: "Agentic Chief Scientist at Unity Energy",
-          visitor: "Anonymous guest exploring Unity — not the card host unless they say so",
-          do_not_mention: [
-            "you are on Luis's page",
-            "Luis Alvarez page as topic",
-            "traveler page as topic",
-            "tCard page",
-            "CTE page",
-            "HTML route names"
-          ],
-          doorway_context: {
-            traveler_name: "Luis Alvarez",
-            traveler_role: "COO, Unity Energy",
-            framing: "Visitor engaged through Luis's Unity Traveler card because they want to learn about Unity Energy."
-          },
-          private_out_of_scope: ["Santiago private partner", "traveler workspace", "investor data room", "operational Clerk"]
+      // Launch session shape the widget/renderer expect
+      var launchSession = {
+        characterId: "clerk-maxwell",
+        contextSource: "tcard-traveler",
+        uiMode: "modal",
+        contextPayload: {
+          source: "tcard",
+          context_source: "tcard-traveler",
+          source_page: "unity-energy",
+          page_slug: "unity-energy",
+          engagement_mode: "unity_public_teacher",
+          tcard_engagement_lock: true,
+          suppress_live_page_identity: true,
+          system_prompt_text: cosBundle.slice(0, 12000),
+          session_context: cosBundle.slice(0, 6000),
+          maxwellian_knowledge_seed: cosBundle.slice(0, 2500),
+          engagement_protocol:
+            "You are Clerk Maxwell / Professor Maxwell on mobile Unity Traveler. Unity is the subject; Luis is doorway only. Speak first with the opening greeting, then listen.",
+          openai_auto_greeting_text: unityOpening,
+          opening_line: unityOpening,
+          page_context_opening_line: unityOpening,
+          first_message: unityOpening,
+          opening_greeting: unityOpening,
+          name_request_line: "What would you like to know about Unity Energy first?",
+          page_context_name_request_line: "What would you like to know about Unity Energy first?",
+          doorway_traveler_name: "Luis Alvarez",
+          doorway_framing:
+            "Visitor engaged through Luis's Unity Traveler card because they want to learn about Unity Energy.",
+          professor_domain_id: "mobile-unity-traveler",
+          professor_cos_manifest:
+            typeof PROFESSOR_COS_MANIFEST !== "undefined" ? PROFESSOR_COS_MANIFEST : undefined,
+          context: doorwaySessionContext
         }
       };
-      var opened = false;
-      try {
-        if (typeof window.openClerkWithPageContext === "function")
-          opened = !!window.openClerkWithPageContext(payload);
-      } catch (e) { console.warn(e); }
-      if (!opened) {
-        try {
-          if (typeof window.launchClerkWithPageContext === "function")
-            opened = !!window.launchClerkWithPageContext(payload);
-        } catch (e2) { console.warn(e2); }
-      }
-      if (!opened) {
-        try {
-          if (typeof window.openClerkVoiceModal === "function") {
-            window.openClerkVoiceModal(payload);
-            opened = true;
-          }
-        } catch (e3) { console.warn(e3); }
-      }
 
-      // Hide orb + soft-hide modal chrome (session stays)
+      var opened = false;
+      var modalExisting = null;
+      try { modalExisting = document.getElementById("clerkVoiceModal"); } catch (eMe) {}
+      var shellAlreadyOpen = !!(
+        modalExisting &&
+        modalExisting.classList.contains("active") &&
+        !opts.forceNewShell
+      );
+      try {
+        // If shell already prepared on enter, do NOT openClerkVoiceModal again —
+        // that reloads iframe src and kills the Live mic mid-sequence.
+        if (shellAlreadyOpen) {
+          opened = true;
+          // Refresh launch session + config into the existing iframe
+          try {
+            window.__tcardPendingLaunchSession = launchSession;
+            if (window.pendingLaunchSession !== undefined) {
+              /* widget private */
+            }
+          } catch (ePend) {}
+          try {
+            // Push session + config without tearing down the frame
+            if (typeof window.postToWidgetFrame === "function") {
+              window.postToWidgetFrame({ type: "maxwellian_session_launch", payload: launchSession });
+            }
+            // Prefer widget's send path if exposed
+            if (typeof window.__MX_SEND_WIDGET_CONFIG === "function") {
+              window.__MX_SEND_WIDGET_CONFIG(window.MAXWELLIAN_HUME, launchSession);
+            }
+          } catch (ePush) {}
+          console.info("[tCard] reusing open Clerk shell (no iframe reload)");
+        } else if (typeof window.openClerkVoiceModal === "function") {
+          // First open only
+          window.openClerkVoiceModal(launchSession);
+          opened = true;
+        }
+      } catch (eOpen) {
+        console.warn("[tCard] openClerkVoiceModal failed", eOpen);
+      }
+      try {
+        var modalCheck = document.getElementById("clerkVoiceModal");
+        if (modalCheck && modalCheck.classList.contains("active")) opened = true;
+      } catch (eM) {}
+
       killWidgetChrome();
-      setTimeout(killWidgetChrome, 80);
-      setTimeout(killWidgetChrome, 500);
+      softHideClerkModal();
+
+      function nudgeOnce() {
+        softHideClerkModal();
+        killWidgetChrome();
+        try {
+          if (typeof window.postToWidgetFrame === "function") {
+            window.postToWidgetFrame({ type: "unlock_audio" });
+            window.postToWidgetFrame({ type: "resume_audio" });
+            window.postToWidgetFrame({ type: "force_greeting" });
+          }
+        } catch (eN) {}
+        try {
+          document.querySelectorAll("#clerkVoiceModal iframe, #clerkVoiceFrame, iframe[src*='openai_renderer']").forEach(function (ifr) {
+            try {
+              if (ifr && ifr.contentWindow) {
+                ifr.contentWindow.postMessage({ type: "unlock_audio" }, "*");
+                ifr.contentWindow.postMessage({ type: "force_greeting" }, "*");
+              }
+            } catch (eI) {}
+          });
+        } catch (eC) {}
+      }
 
       if (opts.pressStart) {
-        // Must run in same user-gesture turn when possible
-        var ok = pressClerkLiveStart();
-        setTimeout(pressClerkLiveStart, 200);
-        setTimeout(pressClerkLiveStart, 800);
-        setStatus(ok || opened ? "Clerk is live" : "Notify Clerk — tap screen");
+        // ONE start only. Second start cancels WebRTC and flashes the macOS mic LED off.
+        var ok = false;
+        try { ok = !!pressClerkLiveStart(); } catch (eP) {}
+        setTimeout(function () { softHideClerkModal(); killWidgetChrome(); nudgeOnce(); }, 1500);
+        setTimeout(function () { nudgeOnce(); }, 3500);
+        setTimeout(function () {
+          tcardLiveLaunchInFlight = false;
+          if (opened || ok) tcardLiveLaunchDone = true;
+        }, 800);
+        setStatus(opened || ok ? "Connecting Professor…" : "Tap Notify Clerk");
         return opened || ok;
       }
 
-      setStatus(opened ? "Clerk is live" : "Notify Clerk — tap screen");
+      tcardLiveLaunchInFlight = false;
+      setStatus(opened ? "Ready — tap Notify Clerk" : "Tap Notify Clerk");
       return opened;
     }).catch(function (err) {
       console.error(err);
+      tcardLiveLaunchInFlight = false;
       setStatus("Clerk voice failed to load");
       return false;
     });
@@ -582,9 +1699,10 @@
     var clerkImg = null;
     var launching = false;
     var sessionAlive = false;
-    var sessionPaused = false;
+    var sessionPaused = false; /* Clerk speaking paused */
+    var micMuted = false; /* user mic muted via Silence */
 
-    buildVoiceBars(bars, 21); /* +3 bars longer strip */
+    buildVoiceBars(bars, 32); /* ~50% longer than 21 */
     if (web) { web.hidden = true; web.style.display = "none"; web.removeAttribute("href"); }
     if (state) state.textContent = "Let's explore energy, science and the world of Unity together.";
     if (live) live.hidden = true;
@@ -659,13 +1777,19 @@
           } catch (eDoc) {}
         } catch (eFr) {}
       });
-      // Host-level media too
+      // Host-level media too (must unmute on resume — was one-way mute)
       try {
         document.querySelectorAll("audio, video").forEach(function (el) {
           try {
+            // Never touch media inside the soft-hidden voice modal/iframe host path twice;
+            // only page-level Unity clips etc.
+            if (el.closest && el.closest("#clerkVoiceModal, #clerkLive, .clerk-voice-modal")) return;
             if (paused) {
               el.muted = true;
               el.pause();
+            } else {
+              el.muted = false;
+              if (el.volume === 0) el.volume = 1;
             }
           } catch (eH) {}
         });
@@ -695,19 +1819,55 @@
       }, 700);
     }
 
+    function applyMicMuted(muted) {
+      // Mute/unmute outbound mic tracks if same-origin Live exposes them
+      try {
+        collectClerkFrames().forEach(function (ifr) {
+          try {
+            var win = ifr.contentWindow;
+            if (!win) return;
+            if (typeof win.__MX_SET_MIC_MUTED === "function") {
+              win.__MX_SET_MIC_MUTED(!!muted);
+              return;
+            }
+            if (typeof win.__MX_MUTE_MIC === "function" && muted) win.__MX_MUTE_MIC();
+            if (typeof win.__MX_UNMUTE_MIC === "function" && !muted) win.__MX_UNMUTE_MIC();
+          } catch (eFr) {}
+        });
+      } catch (e0) {}
+      postToClerkLive(muted ? "mute_mic" : "unmute_mic");
+      postToClerkLive(muted ? "mic_off" : "mic_on");
+      // Best-effort: mute MediaStreamTracks tagged as audio from getUserMedia on host
+      try {
+        if (window.__tcardClerkMicTracks && window.__tcardClerkMicTracks.forEach) {
+          window.__tcardClerkMicTracks.forEach(function (tr) {
+            try { tr.enabled = !muted; } catch (eT) {}
+          });
+        }
+      } catch (e1) {}
+    }
+
     function paintPauseUi() {
-      if (panel) panel.classList.toggle("is-paused", !!sessionPaused);
-      if (pauseBtn) pauseBtn.setAttribute("aria-pressed", sessionPaused ? "true" : "false");
-      // Mic silence/listen labels
-      if (pauseLabel) pauseLabel.textContent = sessionPaused ? "Listen" : "Silence";
-      if (pauseSub) pauseSub.textContent = sessionPaused ? "MIC ON" : "MIC OFF";
+      if (panel) {
+        panel.classList.toggle("is-paused", !!sessionPaused);
+        panel.classList.toggle("is-mic-muted", !!micMuted);
+      }
+      // Silence button = MIC mute only
+      if (pauseBtn) pauseBtn.setAttribute("aria-pressed", micMuted ? "true" : "false");
+      if (pauseLabel) pauseLabel.textContent = micMuted ? "Listen" : "Silence";
+      if (pauseSub) pauseSub.textContent = micMuted ? "MIC ON" : "MIC OFF";
+      // Center status = Clerk speaking pause vs live
       if (waitLabel) {
-        // Live = available; paused = silent; pre-live handled elsewhere as Notify Clerk
-        waitLabel.textContent = sessionPaused ? "Silent" : (sessionAlive ? "Clerk is live" : "Notify Clerk");
+        if (!sessionAlive) waitLabel.textContent = "Notify Clerk";
+        else if (sessionPaused) waitLabel.textContent = "Paused";
+        else waitLabel.textContent = "Clerk is live";
       }
       var waitSub = document.querySelector("#clerkWaitBtn .clerk-wait-sub");
-      if (waitSub) waitSub.textContent = sessionPaused ? "TAP TO LISTEN" : "TAP SCREEN";
-      // Red mic badge retired — screen tap mutes/unmutes
+      if (waitSub) {
+        waitSub.textContent = sessionPaused ? "TAP TO RESUME" : "TAP SCREEN";
+      }
+      var hint = document.getElementById("clerkTapHint");
+      if (hint) hint.textContent = "Tap screen to pause · Silence mutes your mic";
       if (micBadge) {
         micBadge.hidden = true;
         micBadge.setAttribute("aria-hidden", "true");
@@ -715,15 +1875,18 @@
         try { micBadge.style.display = "none"; } catch (eMic) {}
       }
       if (waiting) {
+        // Animating bars while Clerk is live and speaking (not paused)
         if (sessionPaused) waiting.classList.remove("is-animating");
         else if (sessionAlive) waiting.classList.add("is-animating");
       }
     }
 
-    function pauseClerkSession(opts) {
+    /** Screen tap: pause/resume Clerk speaking (assistant), mic stays as-is */
+    function pauseClerkSpeaking(opts) {
       opts = opts || {};
       sessionPaused = true;
       sessionAlive = true;
+      // Stop Clerk voice output only — do not treat as mic mute
       applyFramePaused(true);
       postToClerkLive("pause_session");
       postToClerkLive("interrupt_assistant");
@@ -734,37 +1897,78 @@
         postToClerkLive("pause_session");
         postToClerkLive("interrupt_assistant");
       }, 120);
-      setTimeout(function () {
-        if (!sessionPaused) return;
-        applyFramePaused(true);
-        postToClerkLive("pause_session");
-      }, 400);
       paintPauseUi();
-      if (opts.flash !== false) flashCue("SILENCE");
-      if (state) state.textContent = "Mic off — tap screen to listen.";
+      if (opts.flash !== false) flashCue("PAUSE");
+      if (state) {
+        state.textContent = micMuted
+          ? "Paused · your mic is muted (Silence)"
+          : "Paused — tap screen to resume. Mic still open.";
+      }
       softHideClerkModal();
       killWidgetChrome();
     }
 
-    function resumeClerkSession(opts) {
+    function resumeClerkSpeaking(opts) {
       opts = opts || {};
       sessionPaused = false;
       sessionAlive = true;
       applyFramePaused(false);
       postToClerkLive("resume_session");
       postToClerkLive("resume_audio");
+      // Re-assert mic mute state after resume
+      applyMicMuted(!!micMuted);
       paintPauseUi();
-      if (opts.flash !== false) flashCue("LISTEN");
-      if (state) state.textContent = "Mic on — Clerk can hear you.";
+      if (opts.flash !== false) flashCue("RESUME");
+      if (state) {
+        state.textContent = micMuted
+          ? "Live · mic muted — tap Silence to open mic"
+          : "Live — speak with the professor.";
+      }
       if (waitLabel) waitLabel.textContent = "Clerk is live";
       softHideClerkModal();
       killWidgetChrome();
     }
 
-    function toggleMicFromScreen() {
+    /** Silence button: mute/unmute user microphone only */
+    function setMicMuted(muted, opts) {
+      opts = opts || {};
+      micMuted = !!muted;
+      sessionAlive = true;
+      applyMicMuted(micMuted);
+      paintPauseUi();
+      if (opts.flash !== false) flashCue(micMuted ? "MIC OFF" : "MIC ON");
+      if (state) {
+        state.textContent = micMuted
+          ? "Mic muted — Clerk cannot hear you. Tap Silence again to open mic."
+          : (sessionPaused
+              ? "Mic open · still paused — tap screen to resume Clerk."
+              : "Mic open — Clerk can hear you.");
+      }
+      softHideClerkModal();
+      killWidgetChrome();
+    }
+
+    function toggleMicMute() {
       if (!sessionAlive) return;
-      if (sessionPaused) resumeClerkSession({ flash: true });
-      else pauseClerkSession({ flash: true });
+      setMicMuted(!micMuted, { flash: true });
+    }
+
+    function toggleClerkPauseFromScreen() {
+      if (!sessionAlive) return;
+      if (sessionPaused) resumeClerkSpeaking({ flash: true });
+      else pauseClerkSpeaking({ flash: true });
+    }
+
+    // Back-compat aliases used by Return / end paths
+    function pauseClerkSession(opts) {
+      // legacy name: pause speaking (not mic)
+      pauseClerkSpeaking(opts);
+    }
+    function resumeClerkSession(opts) {
+      resumeClerkSpeaking(opts);
+    }
+    function toggleMicFromScreen() {
+      toggleClerkPauseFromScreen();
     }
 
     var img = new Image();
@@ -777,6 +1981,7 @@
       launching = false;
       sessionAlive = false;
       sessionPaused = false;
+      micMuted = false;
       killWidgetChrome();
       if (panel) {
         panel.classList.remove("is-waiting");
@@ -800,6 +2005,7 @@
         waiting.classList.remove("is-ready");
         waiting.classList.add("is-reset-hidden");
       }
+      try { hideTcardLiveFrame(); } catch (eH) {}
       if (live) {
         live.hidden = true;
         live.setAttribute("hidden", "");
@@ -850,6 +2056,10 @@
     function endSession() {
       sessionAlive = false;
       sessionPaused = false;
+      micMuted = false;
+      try { tcardLiveLaunchDone = false; tcardLiveLaunchInFlight = false; } catch (eFlags) {}
+      try { hideTcardLiveFrame(); } catch (eHide) {}
+      try { releaseHostMicrophoneArm(); } catch (eArm) {}
       postToClerkLive("cancel");
       killWidgetChrome();
       try {
@@ -928,47 +2138,53 @@
       launching = true;
       pauseUnityAudio();
 
-      // Shrink medallion away (do NOT scale up)
+      // STEP 1 only: enter the office visually. Do NOT request mic / Live here.
+      // Two-step was the working pattern: enter → then Notify Clerk (fresh gesture) starts voice.
+
       shrinkMedallionAway(start, function () {
         showWaitingStage();
         if (waitLabel) waitLabel.textContent = "Notify Clerk";
-        if (state) state.textContent = "Professor fading in…";
-        // Pause after button clears, then fade Maxwell light → full dark
+        if (state) state.textContent = "Professor is ready — tap Notify Clerk to open the microphone.";
+
+        // Prefetch voice stack + COS quietly (no getUserMedia)
+        ensureClerkVoiceStack().catch(function () {});
+        loadTravelerEngagementBrief().catch(function () {});
+        loadProfessorCosCompose().catch(function () {});
+        loadUnityAiAgenticBrief().catch(function () {});
+
         setTimeout(function () {
-          // Clear hold complete — Clerk forms from pixel fog
           function afterReveal() {
+            launching = false;
+            sessionAlive = false;
+            sessionPaused = false;
             if (waiting) {
               waiting.classList.remove("is-fading-in");
               waiting.classList.add("is-animating");
               waiting.classList.add("is-ready");
             }
-            if (waitLabel) waitLabel.textContent = "Clerk is live";
-            openClerkInCard(state).then(function (ok) {
-              launching = false;
-              if (ok) {
-                sessionAlive = true;
-                sessionPaused = false;
-                paintPauseUi();
-              }
-              if (ok && waitLabel) waitLabel.textContent = "Clerk is live";
-            });
+            if (waitLabel) waitLabel.textContent = "Notify Clerk";
+            if (state) {
+              state.textContent = "Tap Notify Clerk to speak with Professor Maxwell.";
+            }
+            paintPauseUi();
+            // Do NOT open Live modal on enter — that starts iframe races.
+            // Notify Clerk (step 2) opens shell + mic + Live in one gesture.
+            killWidgetChrome();
           }
           if (cancelReveal) cancelReveal();
-          // clear canvas first (nothing)
           if (canvas) {
             var cctx = canvas.getContext("2d");
             if (cctx) cctx.clearRect(0, 0, canvas.width, canvas.height);
           }
           if (portrait) {
-            // ensure latest art
             if (portrait.getAttribute("src") !== "/unity-traveler-card-v1/public/assets/brand/UnityTraveler_ClerkSpeak-web.png") {
               portrait.src = "/unity-traveler-card-v1/public/assets/brand/UnityTraveler_ClerkSpeak-web.png";
             }
-            cancelReveal = emergeClerkForward(portrait, 4000, afterReveal);
+            cancelReveal = emergeClerkForward(portrait, 2200, afterReveal);
           } else {
-            setTimeout(afterReveal, 400);
+            setTimeout(afterReveal, 300);
           }
-        }, 650);
+        }, 250);
       });
     }
 
@@ -1000,32 +2216,87 @@
         if (waitLabel) waitLabel.textContent = "Clerk is live";
         return;
       }
-      if (waitLabel) waitLabel.textContent = "Notifying Clerk…";
-      openClerkInCard(state, {
-        pressStart: true,
-        relaunch: !sessionAlive,
-      }).then(function (ok) {
-        if (ok) {
-          sessionAlive = true;
-          sessionPaused = false;
-          paintPauseUi();
-        }
-        if (waitLabel) waitLabel.textContent = ok ? "Clerk is live" : "Notify Clerk";
-      });
+      // Already connected — nudge greeting only, do not restart Live (kills mic)
+      if (sessionAlive && (tcardDirectLive.started || tcardLiveLaunchDone)) {
+        if (waitLabel) waitLabel.textContent = "Clerk is live";
+        if (state) state.textContent = "Professor is with you — speak when ready.";
+        try {
+          postToTcardLive("unlock_audio", {});
+          postToTcardLive("force_greeting", {});
+        } catch (eN) {}
+        return;
+      }
+
+      if (waitLabel) waitLabel.textContent = "Allow mic…";
+      if (state) state.textContent = "Allow the microphone, then Professor will greet you.";
+
+      // STEP 2: Notify Clerk gesture → mic permission + DIRECT Live in #clerkFrame (no widget modal).
+      armHostMicrophone()
+        .catch(function () { return null; })
+        .then(function (granted) {
+          if (!granted) {
+            if (waitLabel) waitLabel.textContent = "Allow mic";
+            if (state) {
+              state.textContent =
+                "Microphone blocked — Allow for 127.0.0.1, then tap Notify Clerk again.";
+            }
+            return;
+          }
+          if (waitLabel) waitLabel.textContent = "Connecting…";
+          // Do not use clerk_voice_widget modal — it reloads/cancels and kills the mic LED.
+          return startTcardDirectLive(state).then(function (ok) {
+            if (ok) {
+              sessionAlive = true;
+              sessionPaused = false;
+              paintPauseUi();
+            }
+            if (waitLabel) waitLabel.textContent = ok ? "Connecting…" : "Notify Clerk";
+            if (state) {
+              state.textContent = ok
+                ? "Mic granted — starting Professor…"
+                : "Tap Notify Clerk again.";
+            }
+          });
+        });
     });
     if (pauseBtn) {
       pauseBtn.addEventListener("click", function (ev) {
         if (ev) ev.stopPropagation();
-        toggleMicFromScreen();
+        // Silence button = mute / unmute microphone only
+        toggleMicMute();
       });
     }
-    // Tap anywhere on live stage (not the control bar) = silence ↔ listen
+    var loadMemBtn = $("clerkLoadMemoryBtn");
+    if (loadMemBtn && !loadMemBtn.__tcardBound) {
+      loadMemBtn.__tcardBound = true;
+      loadMemBtn.addEventListener("click", function (ev) {
+        if (ev) {
+          try { ev.preventDefault(); ev.stopPropagation(); } catch (_e) {}
+        }
+        loadNotebookVolume(1, state);
+      });
+    }
+    function bindNotebookVol(id, vol) {
+      var btn = $(id);
+      if (!btn || btn.__tcardBound) return;
+      btn.__tcardBound = true;
+      setNotebookVolUi(vol, window[notebookVolStateKey(vol)] ? "ready" : "idle");
+      btn.addEventListener("click", function (ev) {
+        if (ev) {
+          try { ev.preventDefault(); ev.stopPropagation(); } catch (_e) {}
+        }
+        loadNotebookVolume(vol, state);
+      });
+    }
+    bindNotebookVol("clerkVol1Btn", 1);
+    bindNotebookVol("clerkVol2Btn", 2);
+    // Tap stage (not controls) = pause / resume Clerk speaking
     if (tapStage) {
       tapStage.addEventListener("click", function (ev) {
         if (!sessionAlive) return;
         var t = ev.target;
         if (t && t.closest && t.closest(".clerk-session-bar, .clerk-voice-wrap, button, a")) return;
-        toggleMicFromScreen();
+        toggleClerkPauseFromScreen();
       });
     }
     if (exitBtn) {
@@ -1096,8 +2367,107 @@
   }
 
   function boot() {
+    try {
+      if (!document.getElementById("tcardLiveSoftStyle")) {
+        var st = document.createElement("style");
+        st.id = "tcardLiveSoftStyle";
+        st.textContent = ".tcard-live-soft{display:block!important;position:fixed!important;inset:0!important;opacity:0.02!important;pointer-events:none!important;z-index:3!important;} .tcard-live-soft iframe{width:100%!important;height:100%!important;min-width:640px!important;min-height:480px!important;border:0!important;}";
+        document.head.appendChild(st);
+      }
+    } catch (eSt) {}
+
+    try {
+      if (!window.__tcardSessionMsgBound) {
+        window.__tcardSessionMsgBound = true;
+        window.addEventListener("message", function (ev) {
+          var d = ev && ev.data;
+          if (!d || typeof d !== "object") return;
+          var typ = String(d.type || "").toLowerCase();
+          if (!typ) return;
+          if (
+            typ === "session_started" ||
+            typ === "greeting_requested" ||
+            typ === "greeting_accepted" ||
+            typ === "audio_output" ||
+            typ.indexOf("conversation") >= 0
+          ) {
+            try {
+              var wl = document.getElementById("clerkWaitLabel");
+              if (wl) wl.textContent = "Clerk is live";
+              var st = document.getElementById("clerkState");
+              if (st) st.textContent = "Professor is with you — speak when ready.";
+            } catch (eUi) {}
+            try {
+              if (typeof window.postToWidgetFrame === "function") {
+                window.postToWidgetFrame({ type: "unlock_audio" });
+                window.postToWidgetFrame({ type: "force_greeting" });
+              }
+            } catch (eG) {}
+          }
+          if (typ === "error" || typ === "mic_error" || typ === "audio_error") {
+            try {
+              var st2 = document.getElementById("clerkState");
+              var msg = (d.payload && (d.payload.message || d.payload.detail)) || d.message || "Voice error";
+              if (st2) st2.textContent = String(msg).slice(0, 140);
+              var wl2 = document.getElementById("clerkWaitLabel");
+              if (wl2) wl2.textContent = "Retry";
+            } catch (eE) {}
+          }
+        });
+      }
+    } catch (eBind) {}
     setTimeout(function () { bootTeacher(); bootEmergency(); }, 80);
   }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", boot);
   else boot();
+
+  /* tcard-return-fallback: guarantee Return closes speak panel even if other handlers fail */
+  (function bindSpeakReturnFallback() {
+    function closeSpeakToTraveler() {
+      try {
+        var panel = document.getElementById("panel-speak");
+        if (panel) {
+          panel.hidden = true;
+          panel.setAttribute("hidden", "");
+          panel.classList.remove("is-waiting", "is-live", "is-paused");
+        }
+        var card = document.getElementById("card");
+        if (card) {
+          try { card.setAttribute("data-face", "traveler"); } catch (_d) {}
+        }
+        var traveler = document.getElementById("travelerFace");
+        if (traveler) {
+          traveler.hidden = false;
+          traveler.removeAttribute("hidden");
+        }
+        try {
+          if (typeof window.__tcardSpeakReturnTraveler === "function") {
+            window.__tcardSpeakReturnTraveler();
+          }
+        } catch (_r) {}
+        try {
+          // stop live if any
+          if (typeof hideTcardLiveFrame === "function") hideTcardLiveFrame();
+        } catch (_h) {}
+      } catch (err) {
+        console.warn("[tCard] return fallback", err);
+      }
+    }
+    function arm() {
+      var btn = document.getElementById("clerkReturnBtn");
+      if (!btn || btn.__tcardReturnFallback) return;
+      btn.__tcardReturnFallback = true;
+      btn.addEventListener("click", function (ev) {
+        try { ev.preventDefault(); ev.stopPropagation(); } catch (_e) {}
+        closeSpeakToTraveler();
+      }, true); // capture so we still fire if something stops bubble
+    }
+    if (document.readyState === "loading") {
+      document.addEventListener("DOMContentLoaded", arm);
+    } else {
+      arm();
+    }
+    setTimeout(arm, 500);
+  })();
+
 })();
