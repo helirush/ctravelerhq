@@ -269,17 +269,27 @@
     var files = [
       "/unity-traveler-card-v1/data/knowledge/professor_maxwell_cos/PM_BASE_COS.v0.1.md",
       "/unity-traveler-card-v1/data/knowledge/professor_maxwell_cos/PM_DOMAIN_mobile_traveler.v0.1.md",
-      "/unity-traveler-card-v1/data/knowledge/professor_maxwell_cos/PM_PERSONA_AND_VOICE_SPEC.v0.1.md",
-      "/unity-traveler-card-v1/data/knowledge/professor_maxwell_cos/luis_traveler_partner_brief.md"
+      "/unity-traveler-card-v1/data/knowledge/professor_maxwell_cos/PM_PERSONA_AND_VOICE_SPEC.v0.1.md"
     ];
     professorCosComposePromise = Promise.all(files.map(fetchTextNoStore)).then(function (parts) {
-      var labels = ["PM_BASE_COS", "PM_DOMAIN_mobile_traveler", "PM_PERSONA_AND_VOICE_SPEC", "LUIS_TRAVELER_PARTNER"];
+      var labels = ["PM_BASE_COS", "PM_DOMAIN_mobile_traveler", "PM_PERSONA_AND_VOICE_SPEC"];
       var blocks = [];
       parts.forEach(function (txt, i) {
         if (!txt) return;
         blocks.push("### " + labels[i] + "\n" + String(txt).trim());
       });
       professorCosComposeText = blocks.join("\n\n---\n\n").trim();
+      // Operator-only: Luis partner brief is NOT part of public shared-card COS
+      if (isTcardOperatorMode()) {
+        return fetchTextNoStore("/unity-traveler-card-v1/data/knowledge/professor_maxwell_cos/luis_traveler_partner_brief.md")
+          .then(function (partnerTxt) {
+            if (partnerTxt) {
+              professorCosComposeText = (professorCosComposeText + "\n\n---\n\n### LUIS_TRAVELER_PARTNER (operator mode only)\n" + String(partnerTxt).trim()).trim();
+            }
+            return professorCosComposeText;
+          })
+          .catch(function () { return professorCosComposeText; });
+      }
       return professorCosComposeText;
     });
     return professorCosComposePromise;
@@ -407,7 +417,7 @@
     parts.push("DOMAIN_ID: mobile-unity-traveler");
     parts.push("SURFACE: tCard Discuss · Luis traveler card");
     parts.push("COS authority: Base + Mobile Domain + Persona. Public write OFF. No private desk.");
-    parts.push("DOORWAY: Luis Alvarez once if natural. SUBJECT: Unity Energy.");
+    parts.push("DOORWAY: named traveler once if natural — visitor is not assumed to be that person. SUBJECT: Unity Energy and Cognition Partner (public Q&A).");
     parts.push("SPEAK FIRST with the opening greeting, then listen. Short answers. Depth on request.");
     parts.push("Say M P T S as four letters. PF is kW/kVA (not energy-conversion efficiency).");
     if (professorCosComposeText) {
@@ -887,6 +897,29 @@ voiceReady = loadScript("/public_release_flags.js?v=tcard-4")
    * On-device only (localStorage). Durable Maxwellian file = export COM then
    * file under CognitionTraveler/MobileProfessor/Communication/ (not Director Hall).
    */
+
+  /** Public shared-card default vs operator field mode.
+   *  Shared traveler link: simple COS — traveler doorway, Unity + Cognition Partner Q&A only.
+   *  Operator mode (explicit): Luis partner / field COM tools. Never auto-on for public recipients.
+   */
+  function isTcardOperatorMode() {
+    try {
+      if (window.__TCARD_OPERATOR_MODE__ === true) return true;
+      var q = new URLSearchParams(location.search || "");
+      if (q.get("op") === "1" || q.get("operator") === "1" || q.get("field") === "1") return true;
+      if (localStorage.getItem("tcard_operator_mode_v1") === "1") return true;
+    } catch (e) {}
+    return false;
+  }
+
+  function setTcardOperatorMode(on) {
+    try {
+      window.__TCARD_OPERATOR_MODE__ = !!on;
+      if (on) localStorage.setItem("tcard_operator_mode_v1", "1");
+      else localStorage.removeItem("tcard_operator_mode_v1");
+    } catch (e) {}
+  }
+
   var tcardPmMemory = {
     storageKey: "tcard_pm_memory_v1",
     maxPacks: 12,
@@ -1499,7 +1532,7 @@ voiceReady = loadScript("/public_release_flags.js?v=tcard-4")
       "You are Professor Maxwell (Clerk Maxwell), Agentic Chief Scientist at Unity Energy.",
       "DOMAIN_ID: mobile-unity-traveler. Surface: Luis Alvarez Unity Traveler card.",
       "CRITICAL: SPEAK FIRST the moment the microphone is live. Do NOT wait for the visitor to say hello.",
-      "You are assigned to traveler Luis Alvarez (COO, Unity). Public visitors: Luis is doorway, Unity is subject. Field/operator mode: Luis is your traveler partner — help capture Unity field notes and COMs. Santiago is desk/ops; you are Professor/knowledge.",
+      "This is a shared Unity Traveler card. The named traveler is only a doorway — do not assume the visitor is that traveler. SUBJECT: Unity Energy and Cognition Partner. Public Q&A only. No private partnership, no private desk, no field COM duties unless operator mode is explicitly enabled.",
       "SUBJECT: Unity Energy. Not Luis page/UI. Do not assume visitor is Luis.",
       "No private desk/Santiago/investor secrets. Public write OFF.",
       "Office welcome (speak this first, then listen):",
@@ -1719,8 +1752,8 @@ function postToTcardLive(type, payload) {
         try { ttext = String((d.payload && (d.payload.text || d.payload.transcript || d.payload.content)) || ""); } catch (eT) {}
         try { pmRecordTurn(role, ttext); } catch (eRec) {}
         try {
-          if (role === "user" && pmDetectFieldComIntent(ttext)) {
-            setDiscussCoach("Heard a record/COM request — tap FIELD NOTE or SAVE COM to export Professor Mobile COM for Luis → Mike/Cove.");
+          if (role === "user" && isTcardOperatorMode() && pmDetectFieldComIntent(ttext)) {
+            setDiscussCoach("Operator mode: record/COM request noted — tap FIELD NOTE or SAVE COM.");
             try { postToTcardLive("force_greeting", { reason: "field_com_ack" }); } catch (eFg) {}
           }
         } catch (eIntent) {}
@@ -2075,6 +2108,24 @@ function postToTcardLive(type, payload) {
     }
     btn.addEventListener("transitionend", finish, { once: true });
     setTimeout(finish, 420);
+  }
+
+  
+  function applyTcardOperatorChrome() {
+    var on = isTcardOperatorMode();
+    try {
+      document.documentElement.classList.toggle("tcard-operator-mode", on);
+      document.body.classList.toggle("tcard-operator-mode", on);
+      var panel = document.getElementById("panel-speak");
+      if (panel) panel.classList.toggle("is-operator", on);
+      ["clerkSaveComBtn", "clerkFieldNoteBtn"].forEach(function (id) {
+        var el = document.getElementById(id);
+        if (!el) return;
+        el.hidden = !on;
+        if (on) el.removeAttribute("hidden");
+        else el.setAttribute("hidden", "");
+      });
+    } catch (e) {}
   }
 
   function bootTeacher() {
@@ -2716,6 +2767,7 @@ function postToTcardLive(type, payload) {
     }
     bindNotebookVol("clerkVol1Btn", 1);
     bindNotebookVol("clerkVol2Btn", 2);
+    try { applyTcardOperatorChrome(); } catch (eOp) {}
     var saveComBtn = $("clerkSaveComBtn");
     if (saveComBtn && !saveComBtn.__tcardBound) {
       saveComBtn.__tcardBound = true;
@@ -2737,6 +2789,7 @@ function postToTcardLive(type, payload) {
             pmSaveStore(store);
           }
         } catch (eSnap) {}
+        if (!isTcardOperatorMode()) { setDiscussCoach("COM export is operator-only on this traveler surface.", { alert: true }); return; }
         pmDownloadCom(pack || null);
       });
     }
@@ -2747,6 +2800,7 @@ function postToTcardLive(type, payload) {
         if (ev) {
           try { ev.preventDefault(); ev.stopPropagation(); } catch (_e) {}
         }
+        if (!isTcardOperatorMode()) { setDiscussCoach("Field notes are operator-only. Shared traveler cards use simple Unity Q&A COS.", { alert: true }); return; }
         pmDownloadFieldCom({ title: "CES_Field_Note", place: "CES / field" });
       });
     }

@@ -1,3 +1,5 @@
+**OPERATOR MODE ONLY — do not load on public shared traveler links.**
+
 # Luis Alvarez — Mobile Traveler Partner Brief (Professor Maxwell)
 
 **Status:** Field partner assignment for Mobile Professor on Luis tCard  
