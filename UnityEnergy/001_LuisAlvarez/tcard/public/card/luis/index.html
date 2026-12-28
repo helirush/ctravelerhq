@@ -18,7 +18,7 @@
   <meta property="og:description" content="Chief Operating Officer — Unity Energy. Let your enterprise travel with you." />
   <meta property="og:type" content="profile" />
   <link rel="stylesheet" href="/unity-traveler-card-v1/public/assets/workspace.css?v=ui-rebuild-1798376001" />
-  <link rel="stylesheet" href="/unity-traveler-card-v1/public/assets/card.css?v=ur-div-gap-ex-up-2" />
+  <link rel="stylesheet" href="/unity-traveler-card-v1/public/assets/card.css?v=action-gate-2" />
   <link rel="stylesheet" href="/unity-traveler-card-v1/public/assets/com-panel.css?v=com-close-down3-1" />
   <link rel="stylesheet" href="/unity-traveler-card-v1/public/assets/close-stable.css?v=info-ur-look-1" />
 </head>
@@ -39,7 +39,7 @@
         <button type="button" class="cover-hit" id="enterBtn" aria-label="Touch to enter">
           <span class="cover-hit-label cover-hit-label--on-hero">Touch to enter</span>
         </button>
-        <div class="ue-panel-foot ue-panel-foot--hero" aria-hidden="true"><span class="ue-copy-mark">© Unity Energy 2026</span><span class="ue-rev-mark">v261226</span></div>
+        <div class="ue-panel-foot ue-panel-foot--hero" aria-hidden="true"><span class="ue-copy-mark">© Unity Energy 2026</span><span class="ue-rev-mark">v261228</span></div>
       </section>
 
       <section class="face face-traveler" aria-label="Traveler" id="travelerFace" data-layer="traveler">
@@ -101,18 +101,18 @@
 
         <div class="traveler-actions-dock" id="travelerActionsDock">
         <div class="traveler-details-host" id="travelerDetailsHost">
-          <button type="button" class="cta-pill traveler-details-btn traveler-action-btn--details" id="travelerDetailsBtn" aria-expanded="false" aria-controls="travelerDetailsPanel">
+          <button type="button" class="cta-pill traveler-details-btn traveler-action-btn--details" id="travelerDetailsBtn" aria-expanded="false" aria-controls="travelerDetailsPanel" aria-label="Contact Information">
             <span class="cta-pill-end-ico" aria-hidden="true">
               <img class="cta-pill-end-img" src="/unity-traveler-card-v1/public/assets/icons/TravelerDetails-icon-1798183377.png?v=td-1798183377" alt="" width="40" height="40" decoding="async" />
             </span>
             <span class="cta-pill-rule" aria-hidden="true"></span>
-            <span class="cta-pill-label">Traveler Information</span>
+            <span class="cta-pill-label">Contact Information</span>
           </button>
           <div class="traveler-details-panel" id="travelerDetailsPanel" hidden>
             <div class="traveler-details-sheet traveler-details-sheet--hub">
               <div class="traveler-details-head td-info-head">
-                <div class="traveler-details-kicker td-info-title">Traveler Information</div>
-                <button type="button" class="td-close-simple ur-close-simple" id="travelerDetailsExit" title="Close" aria-label="Close traveler details">
+                <div class="traveler-details-kicker td-info-title">Contact Information</div>
+                <button type="button" class="td-close-simple ur-close-simple" id="travelerDetailsExit" title="Close" aria-label="Close Contact Information">
                 <span class="td-close-label">Close</span>
               </button>
               </div>
@@ -132,30 +132,56 @@
                 <p class="td-hub-warn meta" id="qrUrlWarn" hidden></p>
               </section>
 
-              <section class="td-hub-section td-hub-actions" aria-label="Share actions">
-                <h3 class="td-hub-label">Send</h3>
-                <div class="td-hub-action-row">
-                  <button type="button" class="cta-pill td-hub-btn" data-action="save-contact" id="tdSendContactBtn">
-                    <span class="cta-pill-label">Send Contact</span>
-                  </button>
-                  <button type="button" class="cta-pill td-hub-btn" id="tdSendTcardBtn">
-                    <span class="cta-pill-label">Send Traveler eCard</span>
-                  </button>
-                </div>
-                <div class="td-hub-action-row">
-                  <button type="button" class="cta-pill td-hub-btn td-hub-btn--primary" id="tdSendBothBtn">
-                    <span class="cta-pill-label">Contact + Traveler eCard</span>
-                  </button>
-                  <button type="button" class="cta-pill td-hub-btn" id="tdExchangeSaveBtn">
-                    <span class="cta-pill-label">Exchange &amp; Save</span>
-                  </button>
-                </div>
-                <button type="button" class="cta-pill td-hub-btn td-hub-btn--ghost" id="tdCopyLinkBtn">
-                  <span class="cta-pill-label">Copy Traveler link</span>
+              <!-- Traveler Action: owner-only entry to Send/share tools (visitors see grayed) -->
+              <div class="td-hub-action-bar" id="tdHubActionBar">
+                <button type="button" class="cta-pill td-action-open-btn" id="tdActionOpenBtn" aria-expanded="false" aria-controls="travelerActionPanel">
+                  <span class="cta-pill-label">Action</span>
                 </button>
-              </section>
-              <div class="ue-panel-foot ue-panel-foot--in-sheet" aria-hidden="true"><span class="ue-copy-mark">© Unity Energy 2026</span><span class="ue-rev-mark">v261226</span></div>
+                <p class="td-action-visitor-note" id="tdActionVisitorNote" hidden>Traveler Action is available to the card owner only.</p>
+              </div>
+
+              <div class="ue-panel-foot ue-panel-foot--in-sheet" aria-hidden="true"><span class="ue-copy-mark">© Unity Energy 2026</span><span class="ue-rev-mark">v261228</span></div>
 </div>
+
+            <!-- Traveler Action: full-bleed send desk over Contact Information (Close unchanged) -->
+            <div class="traveler-action-panel" id="travelerActionPanel" hidden aria-label="Traveler Action">
+              <div class="traveler-action-sheet traveler-action-sheet--full">
+                <div class="traveler-action-head">
+                  <div class="traveler-action-title">Traveler Action</div>
+                  <button type="button" class="td-close-simple ur-close-simple" id="travelerActionClose" title="Close" aria-label="Close Traveler Action">
+                    <span class="td-close-label">Close</span>
+                  </button>
+                </div>
+                <p class="traveler-action-lead">Send personal contact information or the Unity eCard.</p>
+                <!-- Future traveler message / note board -->
+                <div class="traveler-action-note-slot" id="travelerActionNoteSlot" aria-label="Traveler note">
+                  <label class="traveler-action-note-label" for="travelerActionNote">Message <span class="traveler-action-note-optional">(optional)</span></label>
+                  <textarea class="traveler-action-note" id="travelerActionNote" rows="3" placeholder="Optional note to include when you send…"></textarea>
+                </div>
+                <section class="td-hub-section td-hub-actions td-hub-actions--stack" aria-label="Send actions">
+                  <h3 class="td-hub-label">Send</h3>
+                  <button type="button" class="cta-pill td-hub-btn td-hub-btn--stack" data-action="save-contact" id="tdSendContactBtn">
+                    <span class="cta-pill-label">Send Contact Only</span>
+                    <span class="cta-pill-sub">Basic contact details (vCard)</span>
+                  </button>
+                  <button type="button" class="cta-pill td-hub-btn td-hub-btn--stack" id="tdSendTcardBtn">
+                    <span class="cta-pill-label">Send Unity eCard</span>
+                    <span class="cta-pill-sub">Unity Traveler card link</span>
+                  </button>
+                  <button type="button" class="cta-pill td-hub-btn td-hub-btn--stack td-hub-btn--primary" id="tdSendBothBtn">
+                    <span class="cta-pill-label">Send Both</span>
+                    <span class="cta-pill-sub">Full contact details with Unity package</span>
+                  </button>
+                  <button type="button" class="cta-pill td-hub-btn td-hub-btn--stack td-hub-btn--ghost" id="tdCopyLinkBtn">
+                    <span class="cta-pill-label">Copy Traveler link</span>
+                    <span class="cta-pill-sub">Copy public card URL</span>
+                  </button>
+                  <p class="traveler-action-owner-note">Owner tools only</p>
+                </section>
+                <!-- Exchange & Save removed — private workspace handles other traveler actions -->
+                <button type="button" id="tdExchangeSaveBtn" hidden aria-hidden="true" tabindex="-1"></button>
+              </div>
+            </div>
           </div>
         </div>
 
@@ -185,7 +211,7 @@
             <span class="cta-back-label">Back to Gateway</span>
           </button>
         </div>
-        <div class="ue-panel-foot" aria-hidden="true"><span class="ue-copy-mark">© Unity Energy 2026</span><span class="ue-rev-mark">v261226</span></div>
+        <div class="ue-panel-foot" aria-hidden="true"><span class="ue-copy-mark">© Unity Energy 2026</span><span class="ue-rev-mark">v261228</span></div>
       </section>
 
       <section class="face face-qr" aria-label="Card back QR" id="qrFace" data-layer="qr">
@@ -251,7 +277,7 @@
             <span class="td-close-label">Close</span>
           </button>
         </div>
-        <div class="ue-panel-foot" aria-hidden="true"><span class="ue-copy-mark">© Unity Energy 2026</span><span class="ue-rev-mark">v261226</span></div>
+        <div class="ue-panel-foot" aria-hidden="true"><span class="ue-copy-mark">© Unity Energy 2026</span><span class="ue-rev-mark">v261228</span></div>
 
         <div class="mu-home ur-home" id="muHome">
           <!-- Hero lives in panel CSS background (UT_UnityResources-BG); spacer keeps layout room -->
@@ -335,7 +361,7 @@
                 </button>
               </div>
             </div>
-            <div class="ue-panel-foot ue-panel-foot--in-sheet" aria-hidden="true"><span class="ue-copy-mark">© Unity Energy 2026</span><span class="ue-rev-mark">v261226</span></div>
+            <div class="ue-panel-foot ue-panel-foot--in-sheet" aria-hidden="true"><span class="ue-copy-mark">© Unity Energy 2026</span><span class="ue-rev-mark">v261228</span></div>
           </div>
         </div>
 
@@ -379,7 +405,7 @@
                 </button>
               </div>
             </div>
-            <div class="ue-panel-foot ue-panel-foot--in-sheet" aria-hidden="true"><span class="ue-copy-mark">© Unity Energy 2026</span><span class="ue-rev-mark">v261226</span></div>
+            <div class="ue-panel-foot ue-panel-foot--in-sheet" aria-hidden="true"><span class="ue-copy-mark">© Unity Energy 2026</span><span class="ue-rev-mark">v261228</span></div>
           </div>
         </div>
 
@@ -410,7 +436,7 @@
               </div>
               <p class="mu-ex-viewer-note" id="muExViewerNote"></p>
             </div>
-            <div class="ue-panel-foot ue-panel-foot--in-sheet" aria-hidden="true"><span class="ue-copy-mark">© Unity Energy 2026</span><span class="ue-rev-mark">v261226</span></div>
+            <div class="ue-panel-foot ue-panel-foot--in-sheet" aria-hidden="true"><span class="ue-copy-mark">© Unity Energy 2026</span><span class="ue-rev-mark">v261228</span></div>
           </div>
         </div>
 
@@ -458,9 +484,11 @@
       </aside>
 
       <aside class="p2-panel p2-panel-speak" id="panel-speak" hidden aria-label="Speak with the professor">
-        <div class="p2-panel-head">
+        <div class="p2-panel-head p2-panel-head--speak">
           <div class="eyebrow speak-eyebrow tcard-header-label" id="clerkPanelTitle">SPEAK WITH THE PROFESSOR</div>
-          <button type="button" class="ghost" data-close-panel id="clerkReturnBtn" data-return-traveler="1">Return</button>
+          <button type="button" class="td-close-simple ur-close-simple speak-close-btn" data-close-panel id="clerkReturnBtn" data-return-traveler="1" title="Close" aria-label="Close Speak with the Professor">
+            <span class="td-close-label">Close</span>
+          </button>
         </div>
 
         <!-- Stage A: Maxwellian Entrance — large art, name, principle, small Touch to enter -->
@@ -584,7 +612,7 @@
         <div class="clerk-live" id="clerkLive" hidden>
           <iframe id="clerkFrame" title="Speak with Clerk" allow="microphone; autoplay; clipboard-read; clipboard-write" referrerpolicy="no-referrer-when-downgrade"></iframe>
         </div>
-        <div class="ue-panel-foot ue-panel-foot--speak" aria-hidden="true"><span class="ue-copy-mark">© Unity Energy 2026</span><span class="ue-rev-mark">v261226</span></div>
+        <div class="ue-panel-foot ue-panel-foot--speak" aria-hidden="true"><span class="ue-copy-mark">© Unity Energy 2026</span><span class="ue-rev-mark">v261228</span></div>
       </aside>
 
       
@@ -723,7 +751,7 @@
   </main>
   <script src="/unity-traveler-card-v1/public/assets/qrcode.min.js"></script>
   <script src="/unity-traveler-card-v1/public/assets/close-stable.js?v=info-ur-look-1"></script>
-  <script src="/unity-traveler-card-v1/public/assets/card.js?v=about-no-nsa-1"></script>
+  <script src="/unity-traveler-card-v1/public/assets/card.js?v=action-gate-2"></script>
   <script src="/unity-traveler-card-v1/public/assets/phase2.js?v=examples-24h-cloud-1"></script>
   <script src="/unity-traveler-card-v1/public/assets/phase3.js?v=close-nohover-jump-1798392001"></script>
   <script src="/unity-traveler-card-v1/public/assets/phase3abc.js?v=com-fullbleed-2"></script>

@@ -17977,3 +17977,1230 @@ body[data-tcard="luis"] #panel-listen #muExamplesBtn {
   top: 0 !important;
   position: relative !important;
 }
+
+
+/* ===== SPEAK / PROFESSOR FIELD — single soft vertical blend (2026-12-28 r2)
+   Founder: no multi-overlay radials (hard lines). One white→gold-tan pass.
+   Left/right/bottom read soft via gradient only; corners stay card radius.
+   Professor stays dark ink on top — do NOT bleach with filter:none. ===== */
+
+/* Panel field: one gentle top→bottom blend. White long through mid; soft gold-tan low. */
+body[data-tcard="luis"] #panel-speak.p2-panel,
+body[data-tcard="luis"] #panel-speak.p2-panel-speak,
+body[data-tcard="luis"] aside#panel-speak,
+body[data-tcard="luis"] #panel-speak.is-waiting,
+body[data-tcard="luis"] .p2-panel-speak.is-waiting,
+.p2-panel-speak,
+.p2-panel-speak.is-waiting {
+  background-color: #ffffff !important;
+  background-image: linear-gradient(
+    180deg,
+    #ffffff 0%,
+    #ffffff 38%,
+    #fffcf6 58%,
+    #f7efd8 78%,
+    #ecdfb4 100%
+  ) !important;
+  background-repeat: no-repeat !important;
+  background-origin: border-box !important;
+  background-clip: padding-box !important;
+  /* soft edge hold inside gold rim — no hard overlay lines */
+  box-shadow:
+    inset 0 0 0 1px var(--ue-rim-hot, #fff6d0),
+    inset 0 0 0 2px rgba(201, 162, 74, 0.45),
+    inset 0 0 0 3.25px #050a08,
+    inset 0 -28px 42px -18px rgba(201, 162, 74, 0.14),
+    inset 18px 0 36px -22px rgba(201, 162, 74, 0.10),
+    inset -18px 0 36px -22px rgba(201, 162, 74, 0.10) !important;
+}
+
+/* Entrance stack / live stage: transparent — inherit single panel blend only */
+body[data-tcard="luis"] #panel-speak .clerk-engage--maxwell-entrance,
+body[data-tcard="luis"] #panel-speak:not(.is-waiting) .clerk-engage--maxwell-entrance,
+body[data-tcard="luis"] #panel-speak.is-waiting .clerk-waiting,
+body[data-tcard="luis"] #panel-speak.is-waiting .clerk-waiting-stage,
+body[data-tcard="luis"] #panel-speak.is-waiting .clerk-waiting-stage--emerge,
+body[data-tcard="luis"] #panel-speak.is-waiting .clerk-emerge-frame,
+body[data-tcard="luis"] #panel-speak.is-waiting #clerkEmergeFrame {
+  background: transparent !important;
+  background-image: none !important;
+}
+
+/* Live Professor — restore dark ink tint (was bleached by filter:none) */
+body[data-tcard="luis"] #panel-speak.is-waiting .clerk-speak-portrait,
+body[data-tcard="luis"] #panel-speak.is-waiting #clerkSpeakPortrait,
+body[data-tcard="luis"] #panel-speak.is-waiting .clerk-speak-portrait.is-present,
+body[data-tcard="luis"] #panel-speak.is-waiting .clerk-speak-portrait.is-emerging,
+body[data-tcard="luis"] #panel-speak.is-waiting .clerk-emerge-frame > #clerkSpeakPortrait,
+body[data-tcard="luis"] #panel-speak.is-waiting .clerk-emerge-frame > .clerk-speak-portrait,
+body[data-tcard="luis"] .p2-panel-speak.is-waiting #clerkSpeakPortrait,
+.p2-panel-speak.is-waiting .clerk-speak-portrait,
+.p2-panel-speak.is-waiting .clerk-speak-portrait.is-present,
+.p2-panel-speak .clerk-speak-portrait.is-present {
+  filter: brightness(0.72) contrast(1.18) saturate(0.82) !important;
+  -webkit-filter: brightness(0.72) contrast(1.18) saturate(0.82) !important;
+  background: transparent !important;
+  mix-blend-mode: normal !important;
+  opacity: 1 !important;
+}
+
+/* Entrance art — no multiply/bleach */
+body[data-tcard="luis"] #panel-speak .mx-entrance-art,
+body[data-tcard="luis"] #panel-speak #clerkStartBtn {
+  mix-blend-mode: normal !important;
+  background: transparent !important;
+}
+
+/* Touch pill: white on soft field */
+body[data-tcard="luis"] #panel-speak .mx-touch-enter,
+body[data-tcard="luis"] #panel-speak #clerkBeginBtn {
+  background: #ffffff !important;
+  background-image: none !important;
+  border-color: rgba(201, 162, 74, 0.45) !important;
+}
+
+/* ===== Speak with Professor: round Close disc (replaces discreet Return)
+   Keep #clerkReturnBtn id + data-close-panel + data-return-traveler for JS.
+   Match standard td-close disc; hover/focus/active = scale 1.25 only. ===== */
+body[data-tcard="luis"] #panel-speak .p2-panel-head--speak,
+body[data-tcard="luis"] #panel-speak .p2-panel-head {
+  position: relative !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  gap: 0.5rem !important;
+  min-height: 2.7rem !important;
+  z-index: 50 !important;
+  pointer-events: none !important; /* title inert; close re-enables */
+}
+body[data-tcard="luis"] #panel-speak #clerkPanelTitle,
+body[data-tcard="luis"] #panel-speak .speak-eyebrow {
+  pointer-events: none !important;
+  flex: 1 1 auto !important;
+  margin: 0 !important;
+}
+
+body[data-tcard="luis"] #panel-speak #clerkReturnBtn,
+body[data-tcard="luis"] #panel-speak #clerkReturnBtn.td-close-simple,
+body[data-tcard="luis"] #panel-speak #clerkReturnBtn.speak-close-btn,
+body[data-tcard="luis"] #panel-speak button#clerkReturnBtn,
+body[data-tcard="luis"] #panel-speak.is-waiting #clerkReturnBtn {
+  appearance: none !important;
+  -webkit-appearance: none !important;
+  pointer-events: auto !important;
+  cursor: pointer !important;
+  position: relative !important;
+  top: 0 !important;
+  right: 0 !important;
+  left: auto !important;
+  bottom: auto !important;
+  inset: auto !important;
+  z-index: 51 !important;
+  flex: 0 0 auto !important;
+  margin: 0 0 0 auto !important;
+  padding: 0 !important;
+  width: 2.55rem !important;
+  height: 2.55rem !important;
+  min-width: 2.55rem !important;
+  min-height: 2.55rem !important;
+  max-width: 2.55rem !important;
+  max-height: 2.55rem !important;
+  border-radius: 50% !important;
+  border: 1.5px solid #c7a24a !important;
+  background: #ffffff !important;
+  background-image: none !important;
+  color: #3d2f12 !important;
+  box-shadow:
+    0 0 0 0.5px rgba(154, 122, 50, 0.2),
+    inset 0 0.5px 0 rgba(255, 255, 255, 1) !important;
+  display: grid !important;
+  place-items: center !important;
+  overflow: visible !important;
+  transform: none !important;
+  transform-origin: center center !important;
+  -webkit-transform-origin: center center !important;
+  transition: transform 0.16s ease, border-color 0.16s ease, box-shadow 0.16s ease !important;
+  font-size: 0 !important; /* kill ghost text styles */
+  letter-spacing: 0 !important;
+  text-transform: none !important;
+  line-height: 1 !important;
+  opacity: 1 !important;
+  filter: none !important;
+  will-change: transform !important;
+}
+body[data-tcard="luis"] #panel-speak #clerkReturnBtn .td-close-label,
+body[data-tcard="luis"] #panel-speak #clerkReturnBtn.speak-close-btn .td-close-label {
+  display: block !important;
+  pointer-events: none !important;
+  position: static !important;
+  transform: none !important;
+  font-size: 0.58rem !important;
+  font-weight: 750 !important;
+  letter-spacing: 0.02em !important;
+  text-transform: none !important;
+  color: #3d2f12 !important;
+  line-height: 1 !important;
+  opacity: 1 !important;
+}
+
+/* +25% on hover/focus/active — seat unchanged */
+body[data-tcard="luis"] #panel-speak #clerkReturnBtn:hover,
+body[data-tcard="luis"] #panel-speak #clerkReturnBtn:focus-visible,
+body[data-tcard="luis"] #panel-speak #clerkReturnBtn:active,
+body[data-tcard="luis"] #panel-speak.is-waiting #clerkReturnBtn:hover,
+body[data-tcard="luis"] #panel-speak.is-waiting #clerkReturnBtn:focus-visible,
+body[data-tcard="luis"] #panel-speak.is-waiting #clerkReturnBtn:active {
+  position: relative !important;
+  top: 0 !important;
+  right: 0 !important;
+  left: auto !important;
+  bottom: auto !important;
+  width: 2.55rem !important;
+  height: 2.55rem !important;
+  min-width: 2.55rem !important;
+  min-height: 2.55rem !important;
+  max-width: 2.55rem !important;
+  max-height: 2.55rem !important;
+  margin: 0 0 0 auto !important;
+  transform: scale(1.25) !important;
+  -webkit-transform: scale(1.25) !important;
+  transform-origin: center center !important;
+  -webkit-transform-origin: center center !important;
+  background: #ffffff !important;
+  background-image: none !important;
+  border-color: #0f3d2c !important;
+  box-shadow: none !important;
+  filter: none !important;
+  opacity: 1 !important;
+}
+
+/* ===== Traveler Information hub — brighter white→tan blend (2026-12-28)
+   Same language as Speak field: one vertical pass, no pink cream.
+   White through mid; soft gold-tan only lower. Rounded sheet inherits radius. ===== */
+.face-traveler.is-details-open .traveler-details-sheet,
+.face-traveler.is-details-open .traveler-details-sheet--hub,
+.face-traveler .traveler-details-sheet,
+.face-traveler .traveler-details-sheet--hub {
+  background-color: #ffffff !important;
+  background-image: linear-gradient(
+    180deg,
+    #ffffff 0%,
+    #ffffff 36%,
+    #fffcf6 56%,
+    #f7efd8 78%,
+    #ecdfb4 100%
+  ) !important;
+  /* soft lower hold — no hard overlay lines */
+  box-shadow:
+    0 0 0 1px rgba(240, 226, 168, 0.35),
+    0 10px 28px rgba(0, 0, 0, 0.28),
+    inset 0 1px 0 rgba(255, 255, 255, 0.85),
+    inset 0 -22px 36px -16px rgba(201, 162, 74, 0.12),
+    inset 14px 0 28px -18px rgba(201, 162, 74, 0.08),
+    inset -14px 0 28px -18px rgba(201, 162, 74, 0.08) !important;
+  border-color: var(--ue-rim, #f0e2a8) !important;
+}
+
+/* QR stage plate on hub — bright white, not pink cream */
+.face-traveler.is-details-open .td-hub-qr-stage,
+.face-traveler .td-hub-qr-stage {
+  background: #ffffff !important;
+  border-color: rgba(201, 162, 74, 0.40) !important;
+}
+
+/* ===== Live Clerk: unclip crown + darker ink (Founder 2026-12-28) ===== */
+body[data-tcard="luis"] #panel-speak.is-waiting .clerk-emerge-frame,
+body[data-tcard="luis"] #panel-speak.is-waiting #clerkEmergeFrame,
+body[data-tcard="luis"] .p2-panel-speak.is-waiting .clerk-emerge-frame {
+  overflow: visible !important; /* stop cutting top of hair */
+  align-items: center !important;
+  justify-content: center !important;
+  padding-top: 0.35rem !important;
+  padding-bottom: 0 !important;
+}
+
+body[data-tcard="luis"] #panel-speak.is-waiting .clerk-speak-portrait,
+body[data-tcard="luis"] #panel-speak.is-waiting #clerkSpeakPortrait,
+body[data-tcard="luis"] #panel-speak.is-waiting .clerk-speak-portrait.is-present,
+body[data-tcard="luis"] #panel-speak.is-waiting .clerk-speak-portrait.is-emerging,
+body[data-tcard="luis"] #panel-speak.is-waiting .clerk-emerge-frame > #clerkSpeakPortrait,
+body[data-tcard="luis"] #panel-speak.is-waiting .clerk-emerge-frame > .clerk-speak-portrait,
+body[data-tcard="luis"] .p2-panel-speak.is-waiting #clerkSpeakPortrait {
+  /* less push-down so crown clears gold rim; keep under controls */
+  transform: translateY(6px) !important;
+  -webkit-transform: translateY(6px) !important;
+  translate: 0 6px !important;
+  transform-origin: center center !important;
+  object-fit: contain !important;
+  object-position: center 6% !important; /* favor top of head */
+  max-height: min(48vh, 22rem) !important;
+  width: min(92%, 21rem) !important;
+  max-width: 21rem !important;
+  /* darker line art */
+  filter: brightness(0.55) contrast(1.28) saturate(0.75) !important;
+  -webkit-filter: brightness(0.55) contrast(1.28) saturate(0.75) !important;
+  opacity: 1 !important;
+  mix-blend-mode: normal !important;
+}
+
+/* Keep panel from hard-clipping face at top while controls stay above beard */
+body[data-tcard="luis"] #panel-speak.is-waiting .clerk-waiting,
+body[data-tcard="luis"] #panel-speak.is-waiting .clerk-waiting-stage,
+body[data-tcard="luis"] #panel-speak.is-waiting .clerk-waiting-stage--emerge {
+  overflow: visible !important;
+}
+
+/* ===== Live Clerk: scale portrait +5% (Founder) ===== */
+body[data-tcard="luis"] #panel-speak.is-waiting .clerk-speak-portrait,
+body[data-tcard="luis"] #panel-speak.is-waiting #clerkSpeakPortrait,
+body[data-tcard="luis"] #panel-speak.is-waiting .clerk-speak-portrait.is-present,
+body[data-tcard="luis"] #panel-speak.is-waiting .clerk-speak-portrait.is-emerging,
+body[data-tcard="luis"] #panel-speak.is-waiting .clerk-emerge-frame > #clerkSpeakPortrait,
+body[data-tcard="luis"] #panel-speak.is-waiting .clerk-emerge-frame > .clerk-speak-portrait,
+body[data-tcard="luis"] .p2-panel-speak.is-waiting #clerkSpeakPortrait {
+  transform: translateY(6px) scale(1.05) !important;
+  -webkit-transform: translateY(6px) scale(1.05) !important;
+  transform-origin: center center !important;
+  /* allow a bit more room after +5% so crown still clears */
+  max-height: min(50vh, 23.1rem) !important;
+  width: min(96%, 22.05rem) !important;
+  max-width: 22.05rem !important;
+}
+
+/* ===== TI Contacts: stacked Business + Personal + tighter QR ===== */
+.face-traveler.is-details-open .contact-list--details.contact-list--stacked-accounts,
+#contactListHub.contact-list--stacked-accounts {
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 0.2rem !important;
+  width: 100% !important;
+  left: 0 !important;
+  max-width: 100% !important;
+}
+.face-traveler.is-details-open .contact-list--details .contact-item--account-head,
+#contactListHub .contact-item--account-head {
+  list-style: none !important;
+  margin: 0.45rem 0 0.1rem !important;
+  padding: 0 0.15rem !important;
+  border: 0 !important;
+  background: transparent !important;
+  pointer-events: none !important;
+}
+.face-traveler.is-details-open .contact-list--details .contact-item--account-head:first-child,
+#contactListHub .contact-item--account-head:first-child {
+  margin-top: 0.1rem !important;
+}
+.face-traveler.is-details-open .contact-account-label,
+#contactListHub .contact-account-label {
+  display: block !important;
+  font-size: 0.62rem !important;
+  font-weight: 800 !important;
+  letter-spacing: 0.1em !important;
+  text-transform: uppercase !important;
+  color: #1f6b4a !important;
+}
+.face-traveler.is-details-open .contact-list--details .contact-item--phone,
+.face-traveler.is-details-open .contact-list--details .contact-item--email,
+#contactListHub .contact-item--phone,
+#contactListHub .contact-item--email {
+  left: 0 !important;
+  width: 100% !important;
+  max-width: 100% !important;
+  margin: 0 !important;
+}
+.face-traveler.is-details-open .contact-label-stack,
+#contactListHub .contact-label-stack {
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: flex-start !important;
+  gap: 0.05rem !important;
+  min-width: 0 !important;
+}
+.face-traveler.is-details-open .contact-sub,
+#contactListHub .contact-sub {
+  font-size: 0.58rem !important;
+  font-weight: 600 !important;
+  letter-spacing: 0.04em !important;
+  text-transform: uppercase !important;
+  color: rgba(15, 61, 44, 0.55) !important;
+  line-height: 1.1 !important;
+}
+.face-traveler.is-details-open .contact-item.is-pending-row .contact-label,
+#contactListHub .contact-item.is-pending-row .contact-label {
+  color: rgba(15, 61, 44, 0.42) !important;
+  font-style: italic !important;
+}
+.face-traveler.is-details-open .contact-item.is-pending-row .contact-ico,
+#contactListHub .contact-item.is-pending-row .contact-ico {
+  opacity: 0.55 !important;
+}
+/* Socials stay one row under accounts */
+.face-traveler.is-details-open .contact-list--details .contact-item--socials,
+#contactListHub .contact-item--socials {
+  margin-top: 0.45rem !important;
+  display: flex !important;
+  flex-direction: row !important;
+  justify-content: center !important;
+  gap: 0.85rem !important;
+  width: 100% !important;
+  left: 0 !important;
+}
+
+/* QR: scale down ~12% to free vertical room for dual accounts */
+.face-traveler.is-details-open .td-hub-qr-stage,
+.face-traveler.is-details-open #cardQrCode.td-hub-qr-box,
+.face-traveler.is-details-open .td-hub-qr-box {
+  transform: scale(0.88) !important;
+  transform-origin: center top !important;
+}
+.face-traveler.is-details-open .td-hub-section.td-hub-qr {
+  margin-top: 0.15rem !important;
+  margin-bottom: 0.1rem !important;
+}
+.face-traveler.is-details-open .td-hub-qr-stage {
+  margin: 0.15rem auto 0.1rem !important;
+  max-width: 11.5rem !important;
+}
+.face-traveler.is-details-open #cardQrCode,
+.face-traveler.is-details-open .td-hub-qr-box {
+  width: 10.5rem !important;
+  height: 10.5rem !important;
+  max-width: 10.5rem !important;
+  max-height: 10.5rem !important;
+}
+.face-traveler.is-details-open .td-hub-url {
+  font-size: 0.62rem !important;
+  margin-top: 0.15rem !important;
+}
+
+/* ===== Traveler Action bar + panel (Send tools off Contact Information) ===== */
+.face-traveler.is-details-open .td-hub-action-bar {
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: stretch !important;
+  gap: 0.35rem !important;
+  margin: 0.55rem 0 0.35rem !important;
+  padding: 0.15rem 0.1rem 0.25rem !important;
+  position: relative !important;
+  z-index: 6 !important;
+}
+.face-traveler.is-details-open .td-action-open-btn {
+  width: 100% !important;
+  min-height: 2.65rem !important;
+  border-radius: 999px !important;
+  border: 1.5px solid #c7a24a !important;
+  background: linear-gradient(180deg, #2a7a52, #0f3d2c) !important;
+  color: #f4efe3 !important;
+  font-weight: 750 !important;
+  letter-spacing: 0.06em !important;
+  text-transform: uppercase !important;
+  box-shadow: 0 2px 8px rgba(15, 61, 44, 0.18) !important;
+  cursor: pointer !important;
+}
+.face-traveler.is-details-open .td-action-open-btn .cta-pill-label {
+  color: #f4efe3 !important;
+}
+.face-traveler.is-details-open .td-action-open-btn.is-disabled,
+.face-traveler.is-details-open .td-hub-action-bar.is-visitor-locked .td-action-open-btn {
+  background: #d9d4c8 !important;
+  background-image: none !important;
+  border-color: rgba(107, 90, 46, 0.28) !important;
+  color: rgba(15, 61, 44, 0.38) !important;
+  box-shadow: none !important;
+  cursor: not-allowed !important;
+  opacity: 0.72 !important;
+  filter: grayscale(0.35) !important;
+  pointer-events: none !important;
+}
+.face-traveler.is-details-open .td-hub-action-bar.is-visitor-locked .td-action-open-btn .cta-pill-label {
+  color: rgba(15, 61, 44, 0.4) !important;
+}
+.face-traveler.is-details-open .td-action-visitor-note {
+  margin: 0 !important;
+  font-size: 0.62rem !important;
+  line-height: 1.3 !important;
+  color: rgba(15, 61, 44, 0.55) !important;
+  text-align: center !important;
+}
+
+/* Action overlay panel */
+.face-traveler .traveler-action-panel,
+#travelerActionPanel {
+  position: absolute !important;
+  inset: 0 !important;
+  z-index: 70 !important;
+  display: flex !important;
+  flex-direction: column !important;
+  justify-content: flex-end !important;
+  background: rgba(8, 18, 14, 0.28) !important;
+  box-sizing: border-box !important;
+  padding: 0.55rem !important;
+}
+.face-traveler .traveler-action-panel[hidden],
+#travelerActionPanel[hidden] {
+  display: none !important;
+}
+.face-traveler .traveler-action-sheet {
+  background: linear-gradient(180deg, #fffefb 0%, #f7f2e8 55%, #f0e9da 100%) !important;
+  border: 1.5px solid #c7a24a !important;
+  border-radius: 18px !important;
+  box-shadow: 0 -8px 28px rgba(15, 61, 44, 0.18) !important;
+  padding: 0.75rem 0.85rem 1rem !important;
+  max-height: min(72vh, 28rem) !important;
+  overflow: auto !important;
+  -webkit-overflow-scrolling: touch !important;
+}
+.face-traveler .traveler-action-head {
+  position: relative !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  min-height: 2.5rem !important;
+  padding: 0.1rem 2.8rem 0.45rem 0.2rem !important;
+  margin-bottom: 0.35rem !important;
+  border-bottom: 1px solid rgba(199, 162, 74, 0.35) !important;
+}
+.face-traveler .traveler-action-title {
+  font-family: "Iowan Old Style", Palatino, Georgia, serif !important;
+  font-size: 1.05rem !important;
+  font-weight: 700 !important;
+  color: #0f3d2c !important;
+  text-align: center !important;
+}
+.face-traveler .traveler-action-head #travelerActionClose {
+  position: absolute !important;
+  top: 0.1rem !important;
+  right: 0.1rem !important;
+  left: auto !important;
+  z-index: 5 !important;
+}
+.face-traveler .traveler-action-lead {
+  margin: 0 0 0.55rem !important;
+  font-size: 0.72rem !important;
+  line-height: 1.35 !important;
+  color: #5c6b62 !important;
+  text-align: center !important;
+}
+.face-traveler .traveler-action-sheet .td-hub-actions {
+  margin: 0 !important;
+  padding: 0 !important;
+}
+.face-traveler .traveler-action-sheet .td-hub-action-row {
+  display: flex !important;
+  flex-wrap: wrap !important;
+  gap: 0.4rem !important;
+  margin-bottom: 0.4rem !important;
+}
+.face-traveler .traveler-action-sheet .td-hub-btn {
+  flex: 1 1 calc(50% - 0.25rem) !important;
+  min-width: 7.5rem !important;
+}
+.face-traveler .traveler-action-sheet .td-hub-btn--ghost {
+  width: 100% !important;
+  flex-basis: 100% !important;
+}
+
+/* Action panel positions over Contact Information host */
+.face-traveler.is-details-open #travelerDetailsHost,
+.face-traveler.is-details-open .traveler-details-host.is-open,
+.face-traveler.is-details-open #travelerDetailsPanel {
+  position: relative !important;
+}
+.face-traveler.is-details-open #travelerActionPanel {
+  position: absolute !important;
+  inset: 0 !important;
+}
+
+/* WhatsApp social disc — peer with LinkedIn / X / Exchange */
+.face-traveler.is-details-open .contact-social--whatsapp .contact-ico,
+#contactListHub .contact-social--whatsapp .contact-ico {
+  color: #0f3d2c !important;
+}
+.face-traveler.is-details-open .contact-item--socials,
+#contactListHub .contact-item--socials {
+  gap: 0.55rem !important;
+  flex-wrap: wrap !important;
+}
+
+/* ===== TI QR: centered + larger (Founder) ===== */
+.face-traveler.is-details-open .td-hub-section.td-hub-qr {
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
+  text-align: center !important;
+}
+.face-traveler.is-details-open .td-hub-section.td-hub-qr .td-hub-label,
+.face-traveler.is-details-open .td-hub-section.td-hub-qr .td-hub-hint {
+  width: 100% !important;
+  text-align: center !important;
+}
+.face-traveler.is-details-open .td-hub-qr-stage {
+  display: flex !important;
+  justify-content: center !important;
+  align-items: center !important;
+  margin: 0.35rem auto 0.25rem !important;
+  max-width: 14rem !important;
+  width: 100% !important;
+  transform: none !important;
+}
+.face-traveler.is-details-open #cardQrCode,
+.face-traveler.is-details-open .td-hub-qr-box,
+.face-traveler.is-details-open #cardQrCode.td-hub-qr-box {
+  width: 13rem !important;
+  height: 13rem !important;
+  max-width: 13rem !important;
+  max-height: 13rem !important;
+  margin: 0 auto !important;
+  transform: none !important;
+  display: flex !important;
+  justify-content: center !important;
+  align-items: center !important;
+}
+.face-traveler.is-details-open #cardQrCode img,
+.face-traveler.is-details-open #cardQrCode canvas,
+.face-traveler.is-details-open .td-hub-qr-box img,
+.face-traveler.is-details-open .td-hub-qr-box canvas {
+  width: 12.5rem !important;
+  height: 12.5rem !important;
+  max-width: 100% !important;
+  margin: 0 auto !important;
+  display: block !important;
+}
+.face-traveler.is-details-open .td-hub-url,
+.face-traveler.is-details-open #cardShareUrl {
+  width: 100% !important;
+  text-align: center !important;
+  font-size: 0.68rem !important;
+  word-break: break-all !important;
+  margin: 0.25rem auto 0.15rem !important;
+  color: rgba(15, 61, 44, 0.72) !important;
+}
+
+/* ===== Action button = Close disc language (white · gold rim · dark type) ===== */
+.face-traveler.is-details-open .td-hub-action-bar {
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 0.35rem !important;
+  margin: 0.65rem 0 0.45rem !important;
+  padding: 0.2rem 0 !important;
+}
+.face-traveler.is-details-open .td-action-open-btn,
+.face-traveler.is-details-open #tdActionOpenBtn,
+.face-traveler.is-details-open button.td-action-open-btn {
+  appearance: none !important;
+  -webkit-appearance: none !important;
+  width: 4.1rem !important;
+  height: 4.1rem !important;
+  min-width: 4.1rem !important;
+  min-height: 4.1rem !important;
+  max-width: 4.1rem !important;
+  max-height: 4.1rem !important;
+  margin: 0 auto !important;
+  padding: 0 !important;
+  border-radius: 50% !important;
+  border: 1.5px solid #c7a24a !important;
+  background: #ffffff !important;
+  background-image: none !important;
+  color: #0f3d2c !important;
+  box-shadow:
+    0 0 0 0.5px rgba(154, 122, 50, 0.22),
+    inset 0 0.5px 0 rgba(255, 255, 255, 1) !important;
+  display: grid !important;
+  place-items: center !important;
+  cursor: pointer !important;
+  flex: 0 0 auto !important;
+  transform: none !important;
+  transition: border-color 0.14s ease, box-shadow 0.14s ease, transform 0.14s ease !important;
+}
+.face-traveler.is-details-open .td-action-open-btn .cta-pill-label,
+.face-traveler.is-details-open #tdActionOpenBtn .cta-pill-label {
+  display: block !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  color: #0f3d2c !important;
+  -webkit-text-fill-color: #0f3d2c !important;
+  font-family: var(--font-ui), system-ui, -apple-system, "Segoe UI", sans-serif !important;
+  font-size: 0.62rem !important;
+  font-weight: 750 !important;
+  letter-spacing: 0.04em !important;
+  text-transform: uppercase !important;
+  line-height: 1.1 !important;
+  text-align: center !important;
+  background: transparent !important;
+}
+.face-traveler.is-details-open .td-action-open-btn:hover,
+.face-traveler.is-details-open .td-action-open-btn:focus-visible,
+.face-traveler.is-details-open #tdActionOpenBtn:hover,
+.face-traveler.is-details-open #tdActionOpenBtn:focus-visible {
+  border-color: #0f3d2c !important;
+  background: #ffffff !important;
+  box-shadow: none !important;
+  transform: scale(1.12) !important;
+  transform-origin: center center !important;
+}
+.face-traveler.is-details-open .td-action-open-btn.is-disabled,
+.face-traveler.is-details-open .td-hub-action-bar.is-visitor-locked .td-action-open-btn,
+.face-traveler.is-details-open .td-hub-action-bar.is-visitor-locked #tdActionOpenBtn {
+  background: #f0ebe0 !important;
+  background-image: none !important;
+  border-color: rgba(199, 162, 74, 0.35) !important;
+  color: rgba(15, 61, 44, 0.35) !important;
+  box-shadow: none !important;
+  cursor: not-allowed !important;
+  opacity: 0.75 !important;
+  filter: grayscale(0.25) !important;
+  pointer-events: none !important;
+  transform: none !important;
+}
+.face-traveler.is-details-open .td-hub-action-bar.is-visitor-locked .td-action-open-btn .cta-pill-label {
+  color: rgba(15, 61, 44, 0.38) !important;
+  -webkit-text-fill-color: rgba(15, 61, 44, 0.38) !important;
+}
+
+/* ===== QR FIX: standard square code — no stretch (Founder) =====
+   Prior 13rem width/height on host + table made modules non-square (looked broken). */
+.face-traveler.is-details-open .td-hub-section.td-hub-qr {
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
+  text-align: center !important;
+}
+.face-traveler.is-details-open .td-hub-qr-stage {
+  display: flex !important;
+  justify-content: center !important;
+  align-items: center !important;
+  width: auto !important;
+  max-width: none !important;
+  margin: 0.4rem auto 0.3rem !important;
+  padding: 0.55rem !important;
+  background: #ffffff !important;
+  border: 1.5px solid #9a7a32 !important;
+  border-radius: 14px !important;
+  box-shadow:
+    0 1px 0 rgba(201, 162, 74, 0.18),
+    0 4px 12px rgba(15, 61, 44, 0.08) !important;
+  transform: none !important;
+  box-sizing: border-box !important;
+}
+.face-traveler.is-details-open #cardQrCode,
+.face-traveler.is-details-open .td-hub-qr-box,
+.face-traveler.is-details-open #cardQrCode.td-hub-qr-box {
+  width: 160px !important;
+  height: 160px !important;
+  min-width: 160px !important;
+  min-height: 160px !important;
+  max-width: 160px !important;
+  max-height: 160px !important;
+  margin: 0 auto !important;
+  padding: 0 !important;
+  overflow: hidden !important;
+  display: flex !important;
+  justify-content: center !important;
+  align-items: center !important;
+  transform: none !important;
+  background: #ffffff !important;
+  box-sizing: border-box !important;
+}
+.face-traveler.is-details-open #cardQrCode canvas,
+.face-traveler.is-details-open #cardQrCode img,
+.face-traveler.is-details-open .td-hub-qr-box canvas,
+.face-traveler.is-details-open .td-hub-qr-box img {
+  width: 160px !important;
+  height: 160px !important;
+  max-width: 160px !important;
+  max-height: 160px !important;
+  min-width: 160px !important;
+  min-height: 160px !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  display: block !important;
+  object-fit: contain !important;
+  image-rendering: pixelated !important;
+  transform: none !important;
+  flex: 0 0 auto !important;
+}
+/* Hide table render path — stretched cells = broken QR look */
+.face-traveler.is-details-open #cardQrCode table,
+.face-traveler.is-details-open .td-hub-qr-box table {
+  display: none !important;
+  visibility: hidden !important;
+  width: 0 !important;
+  height: 0 !important;
+  overflow: hidden !important;
+}
+.face-traveler.is-details-open .td-hub-url,
+.face-traveler.is-details-open #cardShareUrl {
+  width: 100% !important;
+  max-width: 18rem !important;
+  text-align: center !important;
+  margin: 0.3rem auto 0.15rem !important;
+  font-size: 0.66rem !important;
+  word-break: break-all !important;
+}
+
+/* ===== TI contacts polish: indent rows, WhatsApp size, social gap ===== */
+/* Company Business + Personal rows: indent icon+copy 10px (heads stay put) */
+.face-traveler.is-details-open .contact-list--details .contact-item--business,
+.face-traveler.is-details-open .contact-list--details .contact-item--personal,
+#contactListHub .contact-item--business,
+#contactListHub .contact-item--personal {
+  padding-left: 10px !important;
+  box-sizing: border-box !important;
+}
+.face-traveler.is-details-open .contact-list--details .contact-item--business .contact-link,
+.face-traveler.is-details-open .contact-list--details .contact-item--personal .contact-link,
+#contactListHub .contact-item--business .contact-link,
+#contactListHub .contact-item--personal .contact-link {
+  padding-left: 0 !important;
+  margin-left: 0 !important;
+}
+
+/* Social row: +10% gap; WhatsApp disc peer-matched to LinkedIn/X/Exchange */
+.face-traveler.is-details-open .contact-list--details .contact-item--socials,
+#contactListHub .contact-item--socials {
+  display: flex !important;
+  flex-direction: row !important;
+  justify-content: center !important;
+  align-items: flex-start !important;
+  gap: 1.05rem !important; /* was ~0.85–0.95; +~10% */
+  width: 100% !important;
+  margin-top: 0.55rem !important;
+  padding-left: 0 !important;
+  left: 0 !important;
+}
+.face-traveler.is-details-open .contact-list--details .contact-social--whatsapp .contact-ico,
+.face-traveler.is-details-open .contact-list--details .contact-social--linkedin .contact-ico,
+.face-traveler.is-details-open .contact-list--details .contact-social--x .contact-ico,
+.face-traveler.is-details-open .contact-list--details .contact-social--exchange .contact-ico,
+#contactListHub .contact-social--whatsapp .contact-ico,
+#contactListHub .contact-social--linkedin .contact-ico,
+#contactListHub .contact-social--x .contact-ico,
+#contactListHub .contact-social--exchange .contact-ico {
+  width: 2.56rem !important;
+  height: 2.56rem !important;
+  min-width: 2.56rem !important;
+  min-height: 2.56rem !important;
+  max-width: 2.56rem !important;
+  max-height: 2.56rem !important;
+  box-sizing: border-box !important;
+  display: grid !important;
+  place-items: center !important;
+}
+.face-traveler.is-details-open .contact-list--details .contact-social--whatsapp .contact-ico svg,
+.face-traveler.is-details-open .contact-list--details .contact-social .contact-ico svg,
+#contactListHub .contact-social--whatsapp .contact-ico svg,
+#contactListHub .contact-social .contact-ico svg {
+  width: 1.2rem !important;
+  height: 1.2rem !important;
+  max-width: 1.2rem !important;
+  max-height: 1.2rem !important;
+  display: block !important;
+}
+/* WhatsApp path glyph often reads small — bump glyph only */
+.face-traveler.is-details-open .contact-social--whatsapp .contact-ico svg,
+#contactListHub .contact-social--whatsapp .contact-ico svg {
+  width: 1.28rem !important;
+  height: 1.28rem !important;
+  max-width: 1.28rem !important;
+  max-height: 1.28rem !important;
+}
+
+/* Sub line under phone/email — quieter, not a section-head echo */
+.face-traveler.is-details-open .contact-sub,
+#contactListHub .contact-sub {
+  font-size: 0.58rem !important;
+  font-weight: 600 !important;
+  letter-spacing: 0.03em !important;
+  text-transform: none !important;
+  color: rgba(15, 61, 44, 0.58) !important;
+  line-height: 1.2 !important;
+}
+
+/* QR stay locked square 160 — reaffirm after contact polish */
+.face-traveler.is-details-open #cardQrCode canvas,
+.face-traveler.is-details-open #cardQrCode img {
+  width: 160px !important;
+  height: 160px !important;
+}
+.face-traveler.is-details-open #cardQrCode table {
+  display: none !important;
+}
+
+/* ===== Action = full-width pill, white fill, dark type (NOT a disc) =====
+   Founder: same size/shape as prior green Action; only colors changed. */
+.face-traveler.is-details-open .td-hub-action-bar {
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: stretch !important;
+  width: 100% !important;
+  margin: 0.55rem 0 0.35rem !important;
+  padding: 0.15rem 0.1rem 0.25rem !important;
+  box-sizing: border-box !important;
+}
+.face-traveler.is-details-open .td-action-open-btn,
+.face-traveler.is-details-open #tdActionOpenBtn,
+.face-traveler.is-details-open button.td-action-open-btn {
+  appearance: none !important;
+  -webkit-appearance: none !important;
+  width: 100% !important;
+  max-width: 100% !important;
+  min-width: 0 !important;
+  height: auto !important;
+  min-height: 2.65rem !important;
+  max-height: none !important;
+  margin: 0 !important;
+  padding: 0.55rem 1rem !important;
+  border-radius: 999px !important; /* pill, not circle */
+  border: 1.75px solid #c7a24a !important;
+  background: #ffffff !important;
+  background-image: none !important;
+  color: #0f3d2c !important;
+  box-shadow:
+    0 1px 0 rgba(154, 122, 50, 0.2),
+    0 3px 10px rgba(15, 61, 44, 0.06),
+    inset 0 1px 0 rgba(255, 255, 255, 1) !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  place-items: unset !important;
+  cursor: pointer !important;
+  transform: none !important;
+  filter: none !important;
+  flex: 0 0 auto !important;
+  box-sizing: border-box !important;
+}
+.face-traveler.is-details-open .td-action-open-btn .cta-pill-label,
+.face-traveler.is-details-open #tdActionOpenBtn .cta-pill-label {
+  color: #0f3d2c !important;
+  -webkit-text-fill-color: #0f3d2c !important;
+  font-size: 0.78rem !important; /* prior pill label size */
+  font-weight: 750 !important;
+  letter-spacing: 0.08em !important;
+  text-transform: uppercase !important;
+  line-height: 1.2 !important;
+  background: transparent !important;
+}
+.face-traveler.is-details-open .td-action-open-btn:hover,
+.face-traveler.is-details-open .td-action-open-btn:focus-visible,
+.face-traveler.is-details-open #tdActionOpenBtn:hover,
+.face-traveler.is-details-open #tdActionOpenBtn:focus-visible {
+  background: #f3ead8 !important;
+  border-color: #8a7340 !important;
+  transform: none !important;
+  scale: 1 !important;
+}
+.face-traveler.is-details-open .td-action-open-btn.is-disabled,
+.face-traveler.is-details-open .td-hub-action-bar.is-visitor-locked .td-action-open-btn,
+.face-traveler.is-details-open .td-hub-action-bar.is-visitor-locked #tdActionOpenBtn {
+  width: 100% !important;
+  min-height: 2.65rem !important;
+  border-radius: 999px !important;
+  background: #e8e2d4 !important;
+  border-color: rgba(154, 122, 50, 0.35) !important;
+  color: rgba(15, 61, 44, 0.4) !important;
+  opacity: 0.8 !important;
+  filter: none !important;
+  transform: none !important;
+  pointer-events: none !important;
+}
+.face-traveler.is-details-open .td-hub-action-bar.is-visitor-locked .td-action-open-btn .cta-pill-label {
+  color: rgba(15, 61, 44, 0.4) !important;
+  -webkit-text-fill-color: rgba(15, 61, 44, 0.4) !important;
+  font-size: 0.78rem !important;
+}
+
+/* QR: keep 160 square plate; allow table if canvas missing */
+.face-traveler.is-details-open .td-hub-qr-stage {
+  width: auto !important;
+  max-width: 12rem !important;
+  margin-left: auto !important;
+  margin-right: auto !important;
+}
+.face-traveler.is-details-open #cardQrCode.td-hub-qr-table-mode table {
+  display: table !important;
+  width: 160px !important;
+  height: 160px !important;
+  border-collapse: collapse !important;
+  margin: 0 auto !important;
+}
+.face-traveler.is-details-open #cardQrCode.td-hub-qr-table-mode table td {
+  width: auto !important;
+  height: auto !important;
+  padding: 0 !important;
+  border: 0 !important;
+  line-height: 0 !important;
+}
+
+/* ===== Action label: +30% type, true vertical center ===== */
+.face-traveler.is-details-open .td-action-open-btn,
+.face-traveler.is-details-open #tdActionOpenBtn,
+.face-traveler.is-details-open button.td-action-open-btn {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  text-align: center !important;
+  line-height: 1 !important;
+  padding-top: 0.55rem !important;
+  padding-bottom: 0.55rem !important;
+}
+.face-traveler.is-details-open .td-action-open-btn .cta-pill-label,
+.face-traveler.is-details-open #tdActionOpenBtn .cta-pill-label {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  width: 100% !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  font-size: 1.014rem !important; /* 0.78 × 1.30 */
+  font-weight: 750 !important;
+  letter-spacing: 0.08em !important;
+  line-height: 1 !important;
+  text-align: center !important;
+  transform: none !important;
+  position: relative !important;
+  top: 0 !important;
+  color: #0f3d2c !important;
+  -webkit-text-fill-color: #0f3d2c !important;
+}
+
+/* Exchange bars: darker stroke inside same disc (glyph only) */
+.face-traveler.is-details-open .contact-social--exchange .contact-ico,
+#contactListHub .contact-social--exchange .contact-ico {
+  color: #0a2e22 !important;
+}
+.face-traveler.is-details-open .contact-social--exchange .contact-ico svg,
+#contactListHub .contact-social--exchange .contact-ico svg {
+  stroke: #0a2e22 !important;
+  color: #0a2e22 !important;
+  overflow: visible !important;
+}
+
+/* Exchange bars: force near-black (match LinkedIn/WA weight) */
+.face-traveler.is-details-open .contact-social--exchange .contact-ico,
+#contactListHub .contact-social--exchange .contact-ico {
+  color: #050a08 !important;
+}
+.face-traveler.is-details-open .contact-social--exchange .contact-ico svg,
+#contactListHub .contact-social--exchange .contact-ico svg {
+  stroke: #050a08 !important;
+  color: #050a08 !important;
+  stroke-width: 3.15 !important;
+}
+
+/* ===== Traveler Action: full-bleed inside gold rim (Contact Information takeover) ===== */
+/* ONLY when Action opened via bottom button — never cover Contact Information by default */
+.face-traveler #travelerActionPanel[hidden],
+.face-traveler .traveler-action-panel#travelerActionPanel[hidden],
+.face-traveler.is-details-open #travelerActionPanel[hidden],
+.face-traveler.is-action-open #travelerActionPanel[hidden],
+#travelerActionPanel[hidden] {
+  display: none !important;
+  visibility: hidden !important;
+  pointer-events: none !important;
+  opacity: 0 !important;
+  z-index: -1 !important;
+}
+.face-traveler.is-action-open #travelerActionPanel:not([hidden]) {
+  position: absolute !important;
+  inset: 0 !important;
+  top: 0 !important;
+  right: 0 !important;
+  bottom: 0 !important;
+  left: 0 !important;
+  z-index: 80 !important;
+  display: flex !important;
+  flex-direction: column !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  background: transparent !important;
+  box-sizing: border-box !important;
+  visibility: visible !important;
+  pointer-events: auto !important;
+  opacity: 1 !important;
+}
+.face-traveler .traveler-action-sheet--full,
+.face-traveler #travelerActionPanel .traveler-action-sheet {
+  flex: 1 1 auto !important;
+  width: 100% !important;
+  height: 100% !important;
+  max-height: none !important;
+  margin: 0 !important;
+  border-radius: 0 !important; /* flush to host edges inside gold */
+  border: 0 !important;
+  box-shadow: none !important;
+  background: linear-gradient(180deg, #fffefb 0%, #f7f2e8 48%, #f0e9da 100%) !important;
+  padding: 0.75rem 0.85rem 1.1rem !important;
+  overflow: auto !important;
+  -webkit-overflow-scrolling: touch !important;
+  display: flex !important;
+  flex-direction: column !important;
+  box-sizing: border-box !important;
+}
+/* Close disc — do not restyle size/position beyond existing head seat */
+.face-traveler .traveler-action-head {
+  flex: 0 0 auto !important;
+  position: relative !important;
+  min-height: 2.7rem !important;
+  padding: 0.15rem 2.9rem 0.5rem 0.25rem !important;
+  margin-bottom: 0.35rem !important;
+  border-bottom: 1px solid rgba(199, 162, 74, 0.35) !important;
+}
+.face-traveler .traveler-action-title {
+  text-align: center !important;
+  font-size: 1.12rem !important;
+  font-weight: 700 !important;
+  color: #0f3d2c !important;
+}
+.face-traveler .traveler-action-lead {
+  margin: 0 0 0.65rem !important;
+  font-size: 0.78rem !important;
+  line-height: 1.4 !important;
+  color: #5c6b62 !important;
+  text-align: center !important;
+}
+/* Optional message board */
+.face-traveler .traveler-action-note-slot {
+  flex: 0 0 auto !important;
+  margin: 0 0 0.75rem !important;
+}
+.face-traveler .traveler-action-note-label {
+  display: block !important;
+  font-size: 0.62rem !important;
+  font-weight: 750 !important;
+  letter-spacing: 0.06em !important;
+  text-transform: uppercase !important;
+  color: #1f6b4a !important;
+  margin: 0 0 0.3rem !important;
+}
+.face-traveler .traveler-action-note-optional {
+  font-weight: 600 !important;
+  letter-spacing: 0.02em !important;
+  text-transform: none !important;
+  color: rgba(15, 61, 44, 0.45) !important;
+}
+.face-traveler .traveler-action-note {
+  width: 100% !important;
+  box-sizing: border-box !important;
+  min-height: 4.5rem !important;
+  border-radius: 12px !important;
+  border: 1px solid rgba(31, 107, 74, 0.28) !important;
+  background: #ffffff !important;
+  color: #14201a !important;
+  font: inherit !important;
+  font-size: 0.82rem !important;
+  line-height: 1.35 !important;
+  padding: 0.55rem 0.65rem !important;
+  resize: vertical !important;
+}
+/* Four full-width action lines */
+.face-traveler .td-hub-actions--stack {
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 0.55rem !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  flex: 1 1 auto !important;
+}
+.face-traveler .td-hub-actions--stack .td-hub-label {
+  margin: 0 0 0.15rem !important;
+}
+.face-traveler .td-hub-btn--stack,
+.face-traveler .traveler-action-sheet .td-hub-btn--stack {
+  width: 100% !important;
+  max-width: 100% !important;
+  flex: 0 0 auto !important;
+  min-width: 0 !important;
+  min-height: 3.15rem !important;
+  margin: 0 !important;
+  padding: 0.65rem 0.9rem !important;
+  border-radius: 999px !important;
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 0.12rem !important;
+  text-align: center !important;
+  box-sizing: border-box !important;
+  background: #ffffff !important;
+  border: 1.75px solid #c7a24a !important;
+  color: #0f3d2c !important;
+}
+.face-traveler .td-hub-btn--stack .cta-pill-label {
+  display: block !important;
+  font-size: 0.82rem !important;
+  font-weight: 750 !important;
+  letter-spacing: 0.04em !important;
+  color: #0f3d2c !important;
+  line-height: 1.15 !important;
+}
+.face-traveler .td-hub-btn--stack .cta-pill-sub {
+  display: block !important;
+  font-size: 0.62rem !important;
+  font-weight: 600 !important;
+  letter-spacing: 0.02em !important;
+  color: rgba(15, 61, 44, 0.58) !important;
+  line-height: 1.2 !important;
+  text-transform: none !important;
+}
+.face-traveler .td-hub-btn--stack.td-hub-btn--primary {
+  border-color: #0f3d2c !important;
+  background: #ffffff !important;
+}
+.face-traveler .td-hub-btn--stack.td-hub-btn--ghost {
+  border-style: dashed !important;
+  border-color: #9a7a32 !important;
+}
+.face-traveler .traveler-action-owner-note {
+  margin: 0.55rem 0 0 !important;
+  font-size: 0.62rem !important;
+  text-align: center !important;
+  color: rgba(15, 61, 44, 0.5) !important;
+  letter-spacing: 0.04em !important;
+}
+
+/* ===== Action Close MUST receive taps (override STABLE absolute thrash) ===== */
+.face-traveler.is-action-open .traveler-action-head,
+.face-traveler #travelerActionPanel .traveler-action-head {
+  position: relative !important;
+  z-index: 100 !important;
+  pointer-events: auto !important;
+}
+.face-traveler #travelerActionClose,
+.face-traveler.is-action-open #travelerActionClose,
+.face-traveler #travelerActionPanel #travelerActionClose.td-close-simple,
+.face-traveler #travelerActionPanel #travelerActionClose.ur-close-simple {
+  position: absolute !important;
+  top: 0.35rem !important;
+  right: 0.35rem !important;
+  left: auto !important;
+  bottom: auto !important;
+  inset: auto 0.35rem auto auto !important;
+  width: 2.55rem !important;
+  height: 2.55rem !important;
+  min-width: 2.55rem !important;
+  min-height: 2.55rem !important;
+  z-index: 200 !important;
+  pointer-events: auto !important;
+  cursor: pointer !important;
+  opacity: 1 !important;
+  visibility: visible !important;
+  display: grid !important;
+  place-items: center !important;
+  touch-action: manipulation !important;
+  -webkit-tap-highlight-color: transparent !important;
+}
+.face-traveler #travelerActionClose .td-close-label {
+  pointer-events: none !important; /* clicks hit button */
+}
+/* Stack labels: title above subtitle (screenshot had inverted visual) */
+.face-traveler .td-hub-btn--stack {
+  flex-direction: column !important;
+}
+.face-traveler .td-hub-btn--stack .cta-pill-label {
+  order: 1 !important;
+}
+.face-traveler .td-hub-btn--stack .cta-pill-sub {
+  order: 2 !important;
+}

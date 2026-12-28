@@ -22,6 +22,8 @@
 
   function vcardFor(profile) {
     const c = profile.public_contact || {};
+    const biz = c.business || {};
+    const per = c.personal || {};
     const lines = [
       "BEGIN:VCARD",
       "VERSION:3.0",
@@ -30,8 +32,12 @@
       `TITLE:${profile.title || ""}`,
       `ORG:${(profile.brand_assets && profile.brand_assets.enterprise_label) || "Unity Energy"}`,
     ];
-    if (c.phone) lines.push(`TEL;TYPE=CELL:${c.phone}`);
-    if (c.email) lines.push(`EMAIL;TYPE=INTERNET:${c.email}`);
+    var bizPhone = biz.phone || c.phone;
+    var bizEmail = biz.email || c.email;
+    if (bizPhone) lines.push(`TEL;TYPE=WORK,VOICE:${bizPhone}`);
+    if (bizEmail) lines.push(`EMAIL;TYPE=INTERNET,WORK:${bizEmail}`);
+    if (per.phone) lines.push(`TEL;TYPE=CELL,HOME:${per.phone}`);
+    if (per.email) lines.push(`EMAIL;TYPE=INTERNET,HOME:${per.email}`);
     if (c.website) lines.push(`URL:${c.website}`);
     if (c.linkedin) lines.push(`URL;TYPE=LinkedIn:${c.linkedin}`);
     lines.push("END:VCARD");
@@ -273,11 +279,14 @@
         linkedin: '<svg viewBox="0 0 24 24" width="' + ICO + '" height="' + ICO + '" fill="currentColor" aria-hidden="true"><path d="M4.98 3.5C4.98 4.88 3.86 6 2.5 6S0 4.88 0 3.5 1.12 1 2.5 1s2.48 1.12 2.48 2.5zM.5 8.5h4V23h-4V8.5zM8.5 8.5h3.8v2h.05c.53-1 1.82-2.05 3.75-2.05 4.01 0 4.75 2.64 4.75 6.07V23h-4v-5.9c0-1.41-.03-3.22-1.96-3.22-1.96 0-2.26 1.53-2.26 3.12V23h-4V8.5z"/></svg>',
         x: '<svg viewBox="0 0 24 24" width="' + ICO + '" height="' + ICO + '" fill="currentColor" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-4.714-6.231-5.401 6.231H2.74l7.727-8.835L1.254 2.25H8.08l4.253 5.622L18.244 2.25zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>',
         /* Longer/thicker/more-separated bars; pad size stays peer-matched via CSS */
-        exchange: '<svg viewBox="0 0 24 24" width="' + ICO + '" height="' + ICO + '" fill="none" stroke="currentColor" stroke-width="2.35" stroke-linecap="round" aria-hidden="true"><line x1="3.25" y1="5.5" x2="20.75" y2="5.5"/><line x1="3.25" y1="12" x2="20.75" y2="12"/><line x1="3.25" y1="18.5" x2="20.75" y2="18.5"/></svg>',
+        /* Three bars: near-black like LinkedIn/WA fill; thicker + more gap; disc unchanged */
+        exchange: '<svg viewBox="0 0 24 24" width="' + ICO + '" height="' + ICO + '" fill="none" stroke="#050a08" stroke-width="3.15" stroke-linecap="round" aria-hidden="true"><line x1="3.25" y1="3.5" x2="20.75" y2="3.5"/><line x1="3.25" y1="12" x2="20.75" y2="12"/><line x1="3.25" y1="20.5" x2="20.75" y2="20.5"/></svg>',
+        whatsapp: '<svg viewBox="0 0 24 24" width="' + ICO + '" height="' + ICO + '" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.435 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>',
       };
       function appendContact(item) {
         const li = document.createElement("li");
-        li.className = "contact-item contact-item--" + item.kind;
+        li.className = "contact-item contact-item--" + item.kind + (item.account ? " contact-item--" + item.account : "");
+        if (item.pending) li.classList.add("is-pending-row");
         const a = document.createElement("a");
         a.className = "contact-link";
         a.rel = "noopener noreferrer";
@@ -290,15 +299,102 @@
           a.setAttribute("aria-disabled", "true");
           a.addEventListener("click", function (ev) { ev.preventDefault(); });
         }
-        a.innerHTML = '<span class="contact-ico">' + (iconSvg[item.kind] || "") + '</span><span class="contact-label">' + item.label + "</span>";
+        var sub = item.sub ? '<span class="contact-sub">' + item.sub + "</span>" : "";
+        a.innerHTML =
+          '<span class="contact-ico">' +
+          (iconSvg[item.kind] || "") +
+          '</span><span class="contact-label-stack"><span class="contact-label">' +
+          item.label +
+          "</span>" +
+          sub +
+          "</span>";
         li.appendChild(a);
         contactList.appendChild(li);
       }
-      if (contact.phone) {
-        appendContact({ kind: "phone", href: "tel:" + String(contact.phone).replace(/[^\d+]/g, ""), label: contact.phone });
+      function appendAccountHeading(label) {
+        var li = document.createElement("li");
+        li.className = "contact-item contact-item--account-head";
+        li.setAttribute("role", "presentation");
+        li.innerHTML = '<span class="contact-account-label">' + label + "</span>";
+        contactList.appendChild(li);
       }
-      if (contact.email) {
-        appendContact({ kind: "email", href: "mailto:" + contact.email, label: contact.email });
+      function appendAccountBlock(accountKey, acct, fallbackPhone, fallbackEmail) {
+        acct = acct || {};
+        var phone = (acct.phone || fallbackPhone || "").trim();
+        var email = (acct.email || fallbackEmail || "").trim();
+        var label = acct.label || (accountKey === "personal" ? "Personal" : "Company Business");
+        var showPhone = acct.show_phone !== false;
+        if (accountKey === "personal" && acct.show_phone === false) showPhone = false;
+        // Row sublabels (not a repeat of the section head)
+        var phoneSub =
+          acct.phone_sub ||
+          (accountKey === "business" ? "Unity Energy" : "");
+        var emailSub =
+          acct.email_sub ||
+          (accountKey === "business"
+            ? "Company email"
+            : accountKey === "personal"
+              ? "Human–agentic email · Luis & Santiago"
+              : "");
+        appendAccountHeading(label);
+        if (showPhone) {
+          if (phone) {
+            appendContact({
+              kind: "phone",
+              account: accountKey,
+              href: "tel:" + String(phone).replace(/[^\d+]/g, ""),
+              label: phone,
+              sub: phoneSub,
+            });
+          } else if (accountKey !== "personal") {
+            appendContact({
+              kind: "phone",
+              account: accountKey,
+              href: "",
+              label: "Mobile pending",
+              sub: phoneSub || "not published yet",
+              pending: true,
+            });
+          }
+        }
+        if (email) {
+          appendContact({
+            kind: "email",
+            account: accountKey,
+            href: "mailto:" + email,
+            label: email,
+            sub: emailSub,
+          });
+        } else {
+          appendContact({
+            kind: "email",
+            account: accountKey,
+            href: "",
+            label: "Email pending",
+            sub: emailSub || "not published yet",
+            pending: true,
+          });
+        }
+      }
+      // Stacked Company Business + Personal (email-only) accounts
+      contactList.classList.add("contact-list--stacked-accounts");
+      var biz = contact.business || null;
+      var per = contact.personal || null;
+      if (biz || per || contact.layout === "stack_accounts") {
+        appendAccountBlock(
+          "business",
+          biz || { label: "Company Business", phone: contact.phone, email: contact.email },
+          contact.phone,
+          contact.email
+        );
+        appendAccountBlock("personal", per || { label: "Personal", show_phone: false }, "", "");
+      } else {
+        if (contact.phone) {
+          appendContact({ kind: "phone", href: "tel:" + String(contact.phone).replace(/[^\d+]/g, ""), label: contact.phone });
+        }
+        if (contact.email) {
+          appendContact({ kind: "email", href: "mailto:" + contact.email, label: contact.email });
+        }
       }
       const xUrl = contact.x || contact.twitter || contact.x_url || "";
       const exchangeLabel = contact.exchange_label || "Exchange";
@@ -352,6 +448,13 @@
         }
         if (contact.linkedin) li.appendChild(socialLink("linkedin", contact.linkedin, "LinkedIn"));
         li.appendChild(socialLink("x", xUrl, "X"));
+        var waUrl = (contact.whatsapp || "").trim();
+        if (!waUrl && (contact.business && contact.business.phone)) {
+          waUrl = "https://wa.me/" + String(contact.business.phone).replace(/[^\d]/g, "");
+        } else if (!waUrl && contact.phone) {
+          waUrl = "https://wa.me/" + String(contact.phone).replace(/[^\d]/g, "");
+        }
+        li.appendChild(socialLink("whatsapp", waUrl, contact.whatsapp_label || "WhatsApp"));
         li.appendChild(socialLink("exchange", "", exchangeLabel));
         contactList.appendChild(li);
       }
@@ -495,17 +598,61 @@
 
     applyShareUrl(pathCardUrl(), null);
 
-    function ensureCardQr() {
-      if (!cardQrHost || qrBuilt || !shareUrl) return;
+    function ensureCardQr(force) {
+      if (!cardQrHost || !shareUrl) return;
+      if (!force && qrBuilt && cardQrHost.querySelector("canvas, img, table")) {
+        // Keep existing only if it looks drawn (canvas not empty white)
+        try {
+          var c0 = cardQrHost.querySelector("canvas");
+          if (c0) {
+            var ctx0 = c0.getContext && c0.getContext("2d");
+            if (ctx0) {
+              var px = ctx0.getImageData(Math.floor(c0.width / 2), Math.floor(c0.height / 2), 1, 1).data;
+              // If center is pure white, treat as blank and rebuild
+              if (!(px[0] > 250 && px[1] > 250 && px[2] > 250 && px[3] > 200)) return;
+            } else return;
+          } else if (cardQrHost.querySelector("table")) {
+            return;
+          }
+        } catch (eKeep) {
+          return;
+        }
+      }
       cardQrHost.innerHTML = "";
+      cardQrHost.classList.add("td-hub-qr-box");
+      qrBuilt = false;
       if (window.QRCode) {
+        // Fixed 160 square — never CSS-stretch modules
         // eslint-disable-next-line no-new
         new window.QRCode(cardQrHost, {
           text: shareUrl,
-          width: 180,
-          height: 180,
+          width: 160,
+          height: 160,
+          colorDark: "#0a2e22",
+          colorLight: "#ffffff",
           correctLevel: window.QRCode.CorrectLevel.M,
         });
+        try {
+          // Prefer canvas/img; hide duplicate table only when canvas/img exists
+          var graphic = cardQrHost.querySelector("canvas") || cardQrHost.querySelector("img");
+          if (graphic) {
+            graphic.style.cssText =
+              "width:160px;height:160px;max-width:160px;max-height:160px;display:block;margin:0 auto;";
+            cardQrHost.querySelectorAll("table").forEach(function (t) {
+              t.style.display = "none";
+            });
+          } else {
+            // Table-only fallback: keep table, force square layout via CSS class
+            cardQrHost.classList.add("td-hub-qr-table-mode");
+            var tbl = cardQrHost.querySelector("table");
+            if (tbl) {
+              tbl.style.width = "160px";
+              tbl.style.height = "160px";
+              tbl.style.borderCollapse = "collapse";
+              tbl.style.margin = "0 auto";
+            }
+          }
+        } catch (eQr) {}
         qrBuilt = true;
       } else {
         cardQrHost.innerHTML =
@@ -628,7 +775,26 @@
           travelerDetailsBtn.classList.add("is-active");
           travelerDetailsBtn.setAttribute("aria-expanded", "true");
         }
-        ensureCardQr();
+        // ALWAYS show Contact Information first — Action stays closed
+        try {
+          var ap0 = document.getElementById("travelerActionPanel");
+          if (ap0) {
+            ap0.hidden = true;
+            ap0.setAttribute("hidden", "");
+            ap0.classList.remove("is-open");
+            ap0.style.setProperty("display", "none", "important");
+            ap0.style.setProperty("visibility", "hidden", "important");
+            ap0.style.setProperty("pointer-events", "none", "important");
+            ap0.style.setProperty("z-index", "-1", "important");
+          }
+          travelerFace.classList.remove("is-action-open");
+        } catch (eActClose) {}
+        try { if (typeof setActionPanelOpen === "function") setActionPanelOpen(false); } catch (eAP) {}
+        // Force QR after panel is visible — drawing while hidden yields a blank canvas
+        qrBuilt = false;
+        setTimeout(function () {
+          try { ensureCardQr(true); } catch (eQ) {}
+        }, 30);
       } else {
         travelerFace.classList.remove("is-details-open");
         if (travelerDetailsHost) travelerDetailsHost.classList.remove("is-open");
@@ -650,13 +816,18 @@
       });
     }
     var travelerDetailsExit = document.getElementById("travelerDetailsExit");
-    if (travelerDetailsExit) {
+    // Bound after Action panel helpers so Close also dismisses Action
+    function bindTravelerDetailsExit() {
+      if (!travelerDetailsExit || travelerDetailsExit.__tcardExitBound) return;
+      travelerDetailsExit.__tcardExitBound = true;
       travelerDetailsExit.addEventListener("click", function (ev) {
         ev.preventDefault();
         ev.stopPropagation();
+        try { setActionPanelOpen(false); } catch (eA) {}
         setDetailsOpen(false);
       });
     }
+    bindTravelerDetailsExit();
     // Prefer hub over legacy QR face when showQr is called
     var _showQrFace = showQr;
     showQr = function () {
@@ -733,6 +904,147 @@
       });
     }
     if (tdCopyLinkBtn) tdCopyLinkBtn.addEventListener("click", function () { copyTravelerLink(tdCopyLinkBtn); });
+
+    // —— Traveler Action panel (Send tools) — owner only; visitors grayed ——
+    function isTravelerActionOwner() {
+      try {
+        if (typeof window.isTcardOperatorMode === "function" && window.isTcardOperatorMode()) return true;
+      } catch (e0) {}
+      try {
+        var q = new URLSearchParams(window.location.search || "");
+        if (q.get("op") === "1" || q.get("owner") === "1" || q.get("action") === "1" || q.get("field") === "1") return true;
+      } catch (e1) {}
+      try {
+        if (localStorage.getItem("tcard_operator_mode_v1") === "1") return true;
+        if (localStorage.getItem("tcard_owner_action_v1") === "1") return true;
+      } catch (e2) {}
+      // Local webmaster / LAN: treat as owner for build & QA
+      try {
+        var h = String(window.location.hostname || "");
+        if (h === "localhost" || h === "127.0.0.1" || /^192\.168\./.test(h) || /^10\./.test(h)) return true;
+      } catch (e3) {}
+      return false;
+    }
+
+    var travelerActionPanel = document.getElementById("travelerActionPanel");
+    var tdActionOpenBtn = document.getElementById("tdActionOpenBtn");
+    var travelerActionClose = document.getElementById("travelerActionClose");
+    var tdActionVisitorNote = document.getElementById("tdActionVisitorNote");
+    var tdHubActionBar = document.getElementById("tdHubActionBar");
+
+    function setActionPanelOpen(open) {
+      if (!travelerActionPanel) return;
+      if (open && !isTravelerActionOwner()) {
+        open = false;
+      }
+      if (open) {
+        travelerActionPanel.hidden = false;
+        travelerActionPanel.removeAttribute("hidden");
+        travelerActionPanel.classList.add("is-open");
+        travelerActionPanel.style.setProperty("display", "flex", "important");
+        travelerActionPanel.style.setProperty("visibility", "visible", "important");
+        travelerActionPanel.style.setProperty("pointer-events", "auto", "important");
+        travelerActionPanel.style.setProperty("opacity", "1", "important");
+        travelerActionPanel.style.setProperty("z-index", "80", "important");
+        if (travelerFace) travelerFace.classList.add("is-action-open");
+        try { wireTravelerActionClose(); } catch (eW) {}
+        if (tdActionOpenBtn) tdActionOpenBtn.setAttribute("aria-expanded", "true");
+      } else {
+        travelerActionPanel.hidden = true;
+        travelerActionPanel.setAttribute("hidden", "");
+        travelerActionPanel.classList.remove("is-open");
+        travelerActionPanel.style.setProperty("display", "none", "important");
+        travelerActionPanel.style.setProperty("visibility", "hidden", "important");
+        travelerActionPanel.style.setProperty("pointer-events", "none", "important");
+        travelerActionPanel.style.setProperty("opacity", "0", "important");
+        travelerActionPanel.style.setProperty("z-index", "-1", "important");
+        if (travelerFace) travelerFace.classList.remove("is-action-open");
+        if (tdActionOpenBtn) tdActionOpenBtn.setAttribute("aria-expanded", "false");
+      }
+    }
+
+    function applyTravelerActionGate() {
+      var owner = isTravelerActionOwner();
+      if (tdHubActionBar) tdHubActionBar.classList.toggle("is-visitor-locked", !owner);
+      if (tdActionOpenBtn) {
+        tdActionOpenBtn.disabled = !owner;
+        tdActionOpenBtn.classList.toggle("is-disabled", !owner);
+        tdActionOpenBtn.setAttribute("aria-disabled", owner ? "false" : "true");
+        tdActionOpenBtn.title = owner
+          ? "Traveler Action — send contact / eCard / Exchange"
+          : "Traveler Action is available to the card owner only";
+      }
+      if (tdActionVisitorNote) tdActionVisitorNote.hidden = owner;
+      if (!owner) setActionPanelOpen(false);
+    }
+
+    if (tdActionOpenBtn) {
+      tdActionOpenBtn.addEventListener("click", function (ev) {
+        ev.preventDefault();
+        ev.stopPropagation();
+        if (!isTravelerActionOwner()) {
+          applyTravelerActionGate();
+          return;
+        }
+        var open = !(travelerActionPanel && !travelerActionPanel.hidden);
+        setActionPanelOpen(open);
+      });
+    }
+    // Robust Action Close — capture + delegation (STABLE close CSS must not swallow)
+    function wireTravelerActionClose() {
+      var closeBtn = document.getElementById("travelerActionClose");
+      var panel = document.getElementById("travelerActionPanel");
+      if (closeBtn && !closeBtn.__tcardActionCloseWired) {
+        closeBtn.__tcardActionCloseWired = true;
+        closeBtn.style.pointerEvents = "auto";
+        closeBtn.style.zIndex = "999";
+        ["click", "touchend", "pointerup"].forEach(function (evName) {
+          closeBtn.addEventListener(
+            evName,
+            function (ev) {
+              ev.preventDefault();
+              ev.stopPropagation();
+              if (ev.stopImmediatePropagation) ev.stopImmediatePropagation();
+              setActionPanelOpen(false);
+            },
+            true
+          );
+        });
+      }
+      if (panel && !panel.__tcardActionCloseDelegated) {
+        panel.__tcardActionCloseDelegated = true;
+        panel.addEventListener(
+          "click",
+          function (ev) {
+            var t = ev.target;
+            if (!t) return;
+            var hit =
+              (t.id === "travelerActionClose") ||
+              (t.closest && t.closest("#travelerActionClose"));
+            if (!hit) return;
+            ev.preventDefault();
+            ev.stopPropagation();
+            setActionPanelOpen(false);
+          },
+          true
+        );
+      }
+    }
+    wireTravelerActionClose();
+    applyTravelerActionGate();
+    window.__tcardApplyActionGate = applyTravelerActionGate;
+    window.__tcardSetActionPanelOpen = setActionPanelOpen;
+    window.__tcardWireTravelerActionClose = wireTravelerActionClose;
+    // BOOT: force Action closed so Contact Information is never covered
+    try { setActionPanelOpen(false); } catch (eBoot) {}
+
+
+    // Closing Contact Information also closes Action
+    var _setDetailsOpen = setDetailsOpen;
+    setDetailsOpen = function (open) {
+      if (!open) setActionPanelOpen(false);
+      _setDetailsOpen(open);
+    };
 
     var _setFace = setFace;
     setFace = function (face) {
