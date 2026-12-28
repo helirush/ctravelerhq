@@ -144,8 +144,7 @@
     btn.addEventListener("pointerdown", down, { passive: true });
     btn.addEventListener("pointerup", up, { passive: true });
     btn.addEventListener("pointercancel", up, { passive: true });
-    /* If pointer leaves the face, cancel (finger slid off) */
-    btn.addEventListener("pointerleave", up, { passive: true });
+    /* Do NOT cancel on pointerleave — finger jitter was killing the hold */
 
     btn.addEventListener("contextmenu", function (e) {
       e.preventDefault();
