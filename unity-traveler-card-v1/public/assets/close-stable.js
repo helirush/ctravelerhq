@@ -1,4 +1,5 @@
 (function () {
+  // SAFE pin — no MutationObserver attribute loop, no setInterval thrash.
   var IDS = [
     "aboutTravelerClose",
     "sealExplainClose",
@@ -15,12 +16,7 @@
     ["right", "0.35rem"],
     ["left", "auto"],
     ["bottom", "auto"],
-    ["inset", "0.35rem 0.35rem auto auto"],
     ["margin", "0px"],
-    ["margin-top", "0px"],
-    ["margin-left", "0px"],
-    ["margin-right", "0px"],
-    ["margin-bottom", "0px"],
     ["width", "2.55rem"],
     ["height", "2.55rem"],
     ["min-width", "2.55rem"],
@@ -29,50 +25,67 @@
     ["max-height", "2.55rem"],
     ["transform", "none"],
     ["-webkit-transform", "none"],
-    ["translate", "0px"],
-    ["scale", "1"],
-    ["float", "none"],
-    ["inset-inline-start", "auto"],
-    ["inset-inline-end", "0.35rem"],
-    ["inset-block-start", "0.35rem"],
-    ["inset-block-end", "auto"]
+    ["float", "none"]
   ];
+  var pinning = false;
+
   function pin(el) {
-    if (!el) return;
-    for (var i = 0; i < LOCK.length; i++) {
-      try { el.style.setProperty(LOCK[i][0], LOCK[i][1], "important"); } catch (e) {}
+    if (!el || pinning) return;
+    pinning = true;
+    try {
+      for (var i = 0; i < LOCK.length; i++) {
+        el.style.setProperty(LOCK[i][0], LOCK[i][1], "important");
+      }
+      // drop inset shorthand — it fights top/right in some engines
+      el.style.removeProperty("inset");
+    } catch (e) {}
+    pinning = false;
+  }
+
+  function pinAll() {
+    for (var i = 0; i < IDS.length; i++) {
+      pin(document.getElementById(IDS[i]));
     }
   }
-  function pinAll() {
-    for (var i = 0; i < IDS.length; i++) pin(document.getElementById(IDS[i]));
-  }
+
   function bind(el) {
     if (!el || el.__ueClosePinned) return;
     el.__ueClosePinned = true;
-    var evs = ["mouseenter", "mouseover", "mousemove", "mouseleave", "mousedown", "mouseup", "focus", "blur", "touchstart", "touchend", "pointerenter", "pointermove", "pointerleave"];
-    for (var i = 0; i < evs.length; i++) {
-      el.addEventListener(evs[i], function () { pin(el); }, true);
-    }
+    // hover/focus only — NOT mousemove (that floods main thread)
+    ["mouseenter", "mouseleave", "focus", "blur", "touchstart"].forEach(function (ev) {
+      el.addEventListener(ev, function () { pin(el); }, true);
+    });
     pin(el);
   }
+
   function scan() {
     for (var i = 0; i < IDS.length; i++) bind(document.getElementById(IDS[i]));
   }
-  if (document.readyState === "loading") {
-    document.addEventListener("DOMContentLoaded", scan);
-  } else {
+
+  function boot() {
     scan();
+    pinAll();
   }
-  // keep pinned while panels open/close
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", boot);
+  } else {
+    boot();
+  }
+
+  // Re-pin when panels open/close only (class/hidden on known roots) — childList only, no attributes
   try {
-    new MutationObserver(function () { scan(); pinAll(); }).observe(document.documentElement, {
-      childList: true,
-      subtree: true,
-      attributes: true,
-      attributeFilter: ["class", "style", "hidden"]
+    var roots = ["aboutTravelerPanel", "sealExplain", "muStudyHost", "muCognitionHost", "muOpportunitiesHost", "muInvestorHost", "panel-resources"];
+    var obs = new MutationObserver(function () {
+      // debounce
+      if (obs._t) clearTimeout(obs._t);
+      obs._t = setTimeout(function () { scan(); pinAll(); }, 50);
+    });
+    roots.forEach(function (id) {
+      var n = document.getElementById(id);
+      if (n) obs.observe(n, { attributes: true, attributeFilter: ["hidden", "class"] });
     });
   } catch (e) {}
-  // belt + suspenders during hover sessions
-  setInterval(pinAll, 250);
+
   window.__uePinCloseButtons = pinAll;
 })();
