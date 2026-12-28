@@ -19508,83 +19508,6 @@ html body #wsRoot.is-open,
   pointer-events: auto !important;
 }
 
-/* ===== seal-pill-single-team-1 ===== */
-/* Single small hover pill: left CP = SINGLE, right MX = TEAMWORK */
-.face-traveler .corner-seal,
-.face-traveler #cpSealBtn,
-.face-traveler #mxSealBtn {
-  overflow: visible !important;
-}
-
-.face-traveler .corner-seal::after,
-.face-traveler #cpSealBtn::after,
-.face-traveler #mxSealBtn::after {
-  position: absolute !important;
-  left: 50% !important;
-  bottom: calc(100% + 6px) !important;
-  top: auto !important;
-  right: auto !important;
-  transform: translateX(-50%) translateY(3px) !important;
-  -webkit-transform: translateX(-50%) translateY(3px) !important;
-  white-space: nowrap !important;
-  padding: 0.22rem 0.58rem !important;
-  border-radius: 999px !important;
-  border: 1px solid rgba(199, 162, 74, 0.8) !important;
-  background: rgba(15, 61, 44, 0.96) !important;
-  color: #f4efe3 !important;
-  font-family: var(--font-ui), system-ui, -apple-system, "Segoe UI", sans-serif !important;
-  font-size: 0.56rem !important;
-  font-weight: 800 !important;
-  letter-spacing: 0.1em !important;
-  line-height: 1 !important;
-  text-transform: uppercase !important;
-  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.22) !important;
-  opacity: 0 !important;
-  visibility: hidden !important;
-  pointer-events: none !important;
-  z-index: 50 !important;
-  width: auto !important;
-  height: auto !important;
-  min-width: 0 !important;
-  max-width: none !important;
-  transition: opacity 0.14s ease, transform 0.14s ease, visibility 0.14s ease !important;
-}
-
-.face-traveler .corner-seal--left::after,
-.face-traveler #cpSealBtn::after {
-  content: "SINGLE" !important;
-  display: block !important;
-}
-
-.face-traveler .corner-seal--right::after,
-.face-traveler #mxSealBtn::after {
-  content: "TEAMWORK" !important;
-  display: block !important;
-}
-
-.face-traveler .corner-seal:hover::after,
-.face-traveler .corner-seal:focus-visible::after,
-.face-traveler #cpSealBtn:hover::after,
-.face-traveler #cpSealBtn:focus-visible::after,
-.face-traveler #mxSealBtn:hover::after,
-.face-traveler #mxSealBtn:focus-visible::after {
-  opacity: 1 !important;
-  visibility: visible !important;
-  transform: translateX(-50%) translateY(0) !important;
-  -webkit-transform: translateX(-50%) translateY(0) !important;
-}
-
-/* Never show long product-name chips anymore */
-.face-traveler .corner-seal[data-seal-label]::before {
-  /* keep gold pad ::before if present; do not use for text */
-}
-
-.face-traveler.is-details-open .corner-seal::after,
-.face-traveler.is-about-open .corner-seal::after,
-.face-traveler.is-action-open .corner-seal::after {
-  opacity: 0 !important;
-  visibility: hidden !important;
-}
 
 /* ===== desk-label-private-workspace-1 ===== */
 /* Kicker already reads Private Workspace in HTML (uppercase via CSS).
@@ -19600,4 +19523,110 @@ html body #wsRoot.is-open,
 #wsRoot.is-open #wsSub {
   position: relative !important;
   top: 5px !important;
+}
+
+/* ===== seal-two-stage-1 ===== */
+/* Immediate small pill: INDIVIDUALS / TEAMS
+   Delayed name chip (~650ms): Cognition Partner / Maxwellian Systems
+   No native title tooltips. */
+.face-traveler .corner-seal,
+.face-traveler #cpSealBtn,
+.face-traveler #mxSealBtn {
+  overflow: visible !important;
+}
+
+/* Kill old ::after text pills */
+.face-traveler .corner-seal::after,
+.face-traveler #cpSealBtn::after,
+.face-traveler #mxSealBtn::after {
+  content: none !important;
+  display: none !important;
+  opacity: 0 !important;
+  visibility: hidden !important;
+  width: 0 !important;
+  height: 0 !important;
+  font-size: 0 !important;
+}
+
+.face-traveler .corner-seal .seal-hover-pill,
+.face-traveler .corner-seal .seal-hover-name {
+  position: absolute !important;
+  left: 50% !important;
+  right: auto !important;
+  top: auto !important;
+  white-space: nowrap !important;
+  pointer-events: none !important;
+  z-index: 55 !important;
+  box-sizing: border-box !important;
+  opacity: 0 !important;
+  visibility: hidden !important;
+  transform: translateX(-50%) translateY(3px) !important;
+  -webkit-transform: translateX(-50%) translateY(3px) !important;
+}
+
+/* Stage 1 — small pill above seal, immediate */
+.face-traveler .corner-seal .seal-hover-pill {
+  bottom: calc(100% + 6px) !important;
+  padding: 0.2rem 0.55rem !important;
+  border-radius: 999px !important;
+  border: 1px solid rgba(199, 162, 74, 0.85) !important;
+  background: rgba(15, 61, 44, 0.96) !important;
+  color: #f4efe3 !important;
+  font-family: var(--font-ui), system-ui, -apple-system, "Segoe UI", sans-serif !important;
+  font-size: 0.54rem !important;
+  font-weight: 800 !important;
+  letter-spacing: 0.1em !important;
+  line-height: 1 !important;
+  text-transform: uppercase !important;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2) !important;
+  transition: opacity 0.12s ease, transform 0.12s ease, visibility 0.12s ease !important;
+  transition-delay: 0s !important;
+}
+
+/* Stage 2 — name label, delayed */
+.face-traveler .corner-seal .seal-hover-name {
+  bottom: calc(100% + 2.05rem) !important; /* stacked above the pill */
+  padding: 0.28rem 0.62rem !important;
+  border-radius: 8px !important;
+  border: 1px solid rgba(199, 162, 74, 0.55) !important;
+  background: rgba(8, 28, 20, 0.94) !important;
+  color: #f4efe3 !important;
+  font-family: var(--font-ui), system-ui, -apple-system, "Segoe UI", sans-serif !important;
+  font-size: 0.62rem !important;
+  font-weight: 700 !important;
+  letter-spacing: 0.02em !important;
+  line-height: 1.15 !important;
+  text-transform: none !important;
+  box-shadow: 0 6px 14px rgba(0, 0, 0, 0.22) !important;
+  transition: opacity 0.18s ease, transform 0.18s ease, visibility 0.18s ease !important;
+  transition-delay: 0s !important;
+}
+
+.face-traveler .corner-seal:hover .seal-hover-pill,
+.face-traveler .corner-seal:focus-visible .seal-hover-pill {
+  opacity: 1 !important;
+  visibility: visible !important;
+  transform: translateX(-50%) translateY(0) !important;
+  -webkit-transform: translateX(-50%) translateY(0) !important;
+  transition-delay: 0s !important;
+}
+
+.face-traveler .corner-seal:hover .seal-hover-name,
+.face-traveler .corner-seal:focus-visible .seal-hover-name {
+  opacity: 1 !important;
+  visibility: visible !important;
+  transform: translateX(-50%) translateY(0) !important;
+  -webkit-transform: translateX(-50%) translateY(0) !important;
+  transition-delay: 0.65s !important; /* delayed second label */
+}
+
+.face-traveler.is-details-open .seal-hover-pill,
+.face-traveler.is-details-open .seal-hover-name,
+.face-traveler.is-about-open .seal-hover-pill,
+.face-traveler.is-about-open .seal-hover-name,
+.face-traveler.is-action-open .seal-hover-pill,
+.face-traveler.is-action-open .seal-hover-name {
+  opacity: 0 !important;
+  visibility: hidden !important;
+  transition-delay: 0s !important;
 }
