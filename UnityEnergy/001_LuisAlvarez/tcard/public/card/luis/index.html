@@ -18,7 +18,8 @@
   <meta property="og:description" content="Chief Operating Officer — Unity Energy. Let your enterprise travel with you." />
   <meta property="og:type" content="profile" />
   <link rel="stylesheet" href="/unity-traveler-card-v1/public/assets/workspace.css?v=ui-rebuild-1798376001" />
-  <link rel="stylesheet" href="/unity-traveler-card-v1/public/assets/card.css?v=published-sync-1" />
+  <link rel="stylesheet" href="/unity-traveler-card-v1/public/assets/card.css?v=com-panel-1" />
+  <link rel="stylesheet" href="/unity-traveler-card-v1/public/assets/com-panel.css?v=com-panel-1" />
   <link rel="stylesheet" href="/unity-traveler-card-v1/public/assets/close-stable.css?v=info-ur-look-1" />
 </head>
 <body data-tcard="luis">
@@ -535,15 +536,45 @@
                   <button type="button" class="clerk-vol-pill is-idle" id="clerkVol2Btn" data-notebook-vol="2" aria-pressed="false" title="Load Volume 2 — Cognition &amp; Agentic">
                     <span class="clerk-vol-pill-label" id="clerkVol2Label">VOLUME 2</span>
                   </button>
-                  <button type="button" class="clerk-vol-pill is-idle clerk-vol-pill--com" id="clerkSaveComBtn" hidden title="Save Professor COM (summary + transcript) for Maxwellian filing">
+                  <button type="button" class="clerk-vol-pill is-idle clerk-vol-pill--com" id="clerkSaveComBtn" title="Save Professor COM (summary + transcript) for Maxwellian filing">
                     <span class="clerk-vol-pill-label" id="clerkSaveComLabel">SAVE COM</span>
                   </button>
-                  <button type="button" class="clerk-vol-pill is-idle clerk-vol-pill--field" id="clerkFieldNoteBtn" hidden title="Export CES/vendor field note COM for Luis partner lane">
+                  <button type="button" class="clerk-vol-pill is-idle clerk-vol-pill--field" id="clerkFieldNoteBtn" title="Export CES/vendor field note COM for Luis partner lane">
                     <span class="clerk-vol-pill-label" id="clerkFieldNoteLabel">FIELD NOTE</span>
                   </button>
                 </div>
                 <p class="clerk-notebooks-status" id="clerkNotebooksStatus" hidden></p>
               </div>
+
+              <div class="clerk-com-panel" id="clerkComPanel" hidden>
+                <div class="clerk-com-panel-card">
+                  <div class="clerk-com-panel-head">
+                    <div class="clerk-com-panel-title" id="clerkComPanelTitle">Save Professor COM</div>
+                    <button type="button" class="td-close-simple ur-close-simple" id="clerkComPanelClose" title="Close" aria-label="Close COM panel">
+                      <span class="td-close-label">Close</span>
+                    </button>
+                  </div>
+                  <p class="clerk-com-help" id="clerkComHelp">Talk with Professor, then review the transcript. Add who you met. Save stores on this device and downloads a COM for MobileProfessor/Communication.</p>
+                  <label class="clerk-com-label" for="clerkComCompany">Company / vendor</label>
+                  <input class="clerk-com-input" id="clerkComCompany" type="text" autocomplete="organization" placeholder="e.g. Acme Controls — CES booth" />
+                  <label class="clerk-com-label" for="clerkComContact">People / conversation with</label>
+                  <input class="clerk-com-input" id="clerkComContact" type="text" autocomplete="name" placeholder="Names, roles" />
+                  <label class="clerk-com-label" for="clerkComTranscript">Transcript / notes</label>
+                  <textarea class="clerk-com-transcript" id="clerkComTranscript" rows="8" placeholder="Live Discuss turns appear here. Edit freely. Or dictate notes after the meeting."></textarea>
+                  <div class="clerk-com-actions">
+                    <button type="button" class="clerk-com-btn" id="clerkComPullLive">Pull live Discuss</button>
+                    <button type="button" class="clerk-com-btn" id="clerkComAskProf">Ask Professor to fill</button>
+                    <button type="button" class="clerk-com-btn clerk-com-btn--primary" id="clerkComSaveBtn">Save COM</button>
+                  </div>
+                  <div class="clerk-com-library">
+                    <div class="clerk-com-library-title">Saved on this device</div>
+                    <ul class="clerk-com-library-list" id="clerkComLibraryList"></ul>
+                    <button type="button" class="clerk-com-btn clerk-com-btn--primary" id="clerkComFieldPackageBtn">Build Field Note from saved COMs</button>
+                  </div>
+                  <p class="clerk-com-status" id="clerkComStatus" hidden></p>
+                </div>
+              </div>
+
 <p class="clerk-tap-hint" id="clerkTapHint">Tap <strong>Notify Clerk</strong>, then tap <strong>Allow</strong> on the Safari microphone popup to talk.</p>
             </div>
           </div>
@@ -694,7 +725,7 @@
   <script src="/unity-traveler-card-v1/public/assets/card.js?v=close-nohover-jump-1798392001"></script>
   <script src="/unity-traveler-card-v1/public/assets/phase2.js?v=close-nohover-jump-1798392001"></script>
   <script src="/unity-traveler-card-v1/public/assets/phase3.js?v=close-nohover-jump-1798392001"></script>
-  <script src="/unity-traveler-card-v1/public/assets/phase3abc.js?v=close-nohover-jump-1798392001"></script>
+  <script src="/unity-traveler-card-v1/public/assets/phase3abc.js?v=com-panel-1"></script>
   <script src="/unity-traveler-card-v1/public/assets/workspace.js?v=ui-rebuild-1798376001"></script>
   <script>
     UnityTravelerCard.bootRecipient("luis").catch(function (err) {

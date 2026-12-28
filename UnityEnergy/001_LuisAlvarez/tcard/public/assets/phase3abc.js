@@ -1250,6 +1250,297 @@ voiceReady = loadScript("/public_release_flags.js?v=tcard-4")
     return /(record (that|this|it)|send (a |the )?com|file (that|this|a )?(note|com)|save (a |the )?(com|note)|write (a |the )?com|vendor .+ (record|note)|booth walk|field note)/i.test(s);
   }
 
+  var TCARD_COM_LIB_KEY = "tcard_pm_com_library_v1";
+
+  function pmLoadComLibrary() {
+    try {
+      var raw = localStorage.getItem(TCARD_COM_LIB_KEY);
+      if (!raw) return { version: 1, items: [] };
+      var o = JSON.parse(raw);
+      if (!o || !Array.isArray(o.items)) return { version: 1, items: [] };
+      return o;
+    } catch (e) {
+      return { version: 1, items: [] };
+    }
+  }
+
+  function pmSaveComLibrary(lib) {
+    try {
+      localStorage.setItem(TCARD_COM_LIB_KEY, JSON.stringify(lib));
+      return true;
+    } catch (e) {
+      return false;
+    }
+  }
+
+  function pmLiveTranscriptText() {
+    var lines = [];
+    try {
+      var sess = tcardPmMemory && tcardPmMemory.active;
+      if (sess && sess.turns && sess.turns.length) {
+        sess.turns.forEach(function (tr) {
+          var who = tr.role === "user" ? "LUIS/TRAVELER" : (tr.role === "assistant" ? "PROFESSOR" : String(tr.role || "").toUpperCase());
+          lines.push(who + ": " + (tr.text || ""));
+        });
+      }
+    } catch (e) {}
+    return lines.join("\n\n");
+  }
+
+  function pmRenderComLibraryList() {
+    var ul = document.getElementById("clerkComLibraryList");
+    if (!ul) return;
+    var lib = pmLoadComLibrary();
+    ul.innerHTML = "";
+    if (!lib.items.length) {
+      var empty = document.createElement("li");
+      empty.textContent = "No saved COMs yet on this device.";
+      ul.appendChild(empty);
+      return;
+    }
+    lib.items.slice(0, 12).forEach(function (it) {
+      var li = document.createElement("li");
+      var when = (it.saved_at || "").slice(0, 16).replace("T", " ");
+      li.textContent = (when || "COM") + " · " + (it.company || "General") + " · " + (it.contact || "—");
+      ul.appendChild(li);
+    });
+  }
+
+  function openClerkComPanel(mode) {
+    mode = mode || "com";
+    try { setTcardOperatorMode(true); } catch (e0) {}
+    try { applyTcardOperatorChrome(); } catch (e1) {}
+    var panel = document.getElementById("clerkComPanel");
+    if (!panel) {
+      setDiscussCoach("COM panel missing — hard refresh the card.", { alert: true });
+      return;
+    }
+    panel.hidden = false;
+    panel.removeAttribute("hidden");
+    var title = document.getElementById("clerkComPanelTitle");
+    var help = document.getElementById("clerkComHelp");
+    if (mode === "field") {
+      if (title) title.textContent = "Field Note package";
+      if (help) help.textContent = "Review saved COMs below, add company context if needed, then Build Field Note. Downloads a PROFESSOR_MOBILE field COM for MobileProfessor/Communication (Mike + Cove).";
+    } else {
+      if (title) title.textContent = "Save Professor COM";
+      if (help) help.textContent = "Pull live Discuss or edit notes. Add who you met. Save stores on this device and downloads a COM file to file under MobileProfessor/Communication.";
+    }
+    var ta = document.getElementById("clerkComTranscript");
+    if (ta && !String(ta.value || "").trim()) {
+      ta.value = pmLiveTranscriptText();
+    }
+    pmRenderComLibraryList();
+    var st = document.getElementById("clerkComStatus");
+    if (st) { st.hidden = true; st.textContent = ""; }
+    try { setDiscussCoach("COM desk open — pull live Discuss or type notes, then Save COM."); } catch (e2) {}
+  }
+
+  function closeClerkComPanel() {
+    var panel = document.getElementById("clerkComPanel");
+    if (panel) {
+      panel.hidden = true;
+      panel.setAttribute("hidden", "");
+    }
+  }
+
+  function pmSaveComFromPanel() {
+    var company = "";
+    var contact = "";
+    var transcript = "";
+    try { company = String((document.getElementById("clerkComCompany") || {}).value || "").trim(); } catch (e) {}
+    try { contact = String((document.getElementById("clerkComContact") || {}).value || "").trim(); } catch (e) {}
+    try { transcript = String((document.getElementById("clerkComTranscript") || {}).value || "").trim(); } catch (e) {}
+    if (!transcript && !company && !contact) {
+      var st0 = document.getElementById("clerkComStatus");
+      if (st0) {
+        st0.hidden = false;
+        st0.textContent = "Add a transcript or company note before saving.";
+      }
+      return false;
+    }
+    var item = {
+      id: "com-" + Date.now(),
+      saved_at: pmNowIso(),
+      company: company || "General",
+      contact: contact || "",
+      transcript: transcript,
+      host: (location && location.host) || "",
+      traveler: "luis"
+    };
+    var lib = pmLoadComLibrary();
+    lib.items.unshift(item);
+    if (lib.items.length > 40) lib.items = lib.items.slice(0, 40);
+    pmSaveComLibrary(lib);
+
+    // Also snapshot into session packs for recall
+    try {
+      var pack = {
+        id: item.id,
+        started_at: item.saved_at,
+        ended_at: item.saved_at,
+        surface: "tcard-com-panel",
+        host: item.host,
+        traveler: "luis",
+        turns: transcript.split(/\n\n+/).filter(Boolean).map(function (line) {
+          var m = /^(LUIS\/TRAVELER|PROFESSOR|VISITOR|USER|ASSISTANT)\s*:\s*([\s\S]*)$/i.exec(line.trim());
+          if (m) {
+            var role = /professor|assistant/i.test(m[1]) ? "assistant" : "user";
+            return { t: item.saved_at, role: role, text: m[2].trim() };
+          }
+          return { t: item.saved_at, role: "user", text: line.trim() };
+        }),
+        summary: "COM · " + item.company + (item.contact ? (" · " + item.contact) : "") + "\n" + transcript.slice(0, 500)
+      };
+      var store = pmLoadStore();
+      store.packs.unshift(pack);
+      if (store.packs.length > tcardPmMemory.maxPacks) store.packs = store.packs.slice(0, tcardPmMemory.maxPacks);
+      pmSaveStore(store);
+    } catch (ePack) {}
+
+    // Download markdown COM
+    var stamp = pmStampSlug();
+    var slug = String(item.company || "General").replace(/[^A-Za-z0-9]+/g, "_").replace(/^_|_$/g, "").slice(0, 40) || "General";
+    var md = [
+      "# PROFESSOR_MOBILE_COM_" + stamp + "r0_" + slug,
+      "",
+      "**FROM:** PROFESSOR MAXWELL (Mobile) + Luis Alvarez (traveler)",
+      "**TO:** MIKE · COVE",
+      "**DATE:** " + item.saved_at,
+      "**COMPANY:** " + item.company,
+      "**PEOPLE:** " + (item.contact || "—"),
+      "**LANE:** CognitionTraveler/MobileProfessor/Communication/",
+      "",
+      "## Transcript / notes",
+      "",
+      item.transcript,
+      "",
+      "## Filing",
+      "Save under `eestream/eWebmaster/CognitionTraveler/MobileProfessor/Communication/`.",
+      ""
+    ].join("\n");
+    try {
+      var blob = new Blob([md], { type: "text/markdown;charset=utf-8" });
+      var url = URL.createObjectURL(blob);
+      var a = document.createElement("a");
+      a.href = url;
+      a.download = "PROFESSOR_MOBILE_COM_" + stamp + "r0_" + slug + ".md";
+      document.body.appendChild(a);
+      a.click();
+      setTimeout(function () {
+        try { URL.revokeObjectURL(url); } catch (e) {}
+        try { a.remove(); } catch (e2) {}
+      }, 600);
+    } catch (eDl) {}
+
+    pmRenderComLibraryList();
+    var st = document.getElementById("clerkComStatus");
+    if (st) {
+      st.hidden = false;
+      st.textContent = "Saved on device + download started: " + item.company;
+    }
+    try { setDiscussCoach("COM saved for " + item.company + " — file the download under MobileProfessor/Communication."); } catch (e3) {}
+    return true;
+  }
+
+  function pmBuildFieldNoteFromLibrary() {
+    var lib = pmLoadComLibrary();
+    if (!lib.items.length) {
+      var st0 = document.getElementById("clerkComStatus");
+      if (st0) {
+        st0.hidden = false;
+        st0.textContent = "No saved COMs yet — Save COM first, then Build Field Note.";
+      }
+      return false;
+    }
+    var company = "";
+    var contact = "";
+    try { company = String((document.getElementById("clerkComCompany") || {}).value || "").trim(); } catch (e) {}
+    try { contact = String((document.getElementById("clerkComContact") || {}).value || "").trim(); } catch (e) {}
+    var stamp = pmStampSlug();
+    var lines = [];
+    lines.push("# PROFESSOR_MOBILE_COM_" + stamp + "r0_CES_Field_Note_Package");
+    lines.push("");
+    lines.push("**FROM:** PROFESSOR MAXWELL (Mobile) + Luis Alvarez");
+    lines.push("**TO:** MIKE · COVE");
+    lines.push("**DATE:** " + pmNowIso());
+    lines.push("**TYPE:** Field note package (bundled traveler COMs)");
+    lines.push("**LANE:** CognitionTraveler/MobileProfessor/Communication/");
+    lines.push("**CONTEXT COMPANY:** " + (company || "(see items)"));
+    lines.push("**PEOPLE:** " + (contact || "—"));
+    lines.push("");
+    lines.push("## Package summary");
+    lines.push("Bundled " + lib.items.length + " on-device COM(s) from Luis traveler Discuss / capture desk.");
+    lines.push("");
+    lib.items.slice(0, 15).forEach(function (it, idx) {
+      lines.push("## Item " + (idx + 1) + " · " + (it.company || "General"));
+      lines.push("- Saved: " + (it.saved_at || ""));
+      lines.push("- People: " + (it.contact || "—"));
+      lines.push("");
+      lines.push(it.transcript || "");
+      lines.push("");
+    });
+    lines.push("## Filing");
+    lines.push("Place under `eestream/eWebmaster/CognitionTraveler/MobileProfessor/Communication/` for Mike + Cove review.");
+    lines.push("");
+    var md = lines.join("\n");
+    try {
+      var blob = new Blob([md], { type: "text/markdown;charset=utf-8" });
+      var url = URL.createObjectURL(blob);
+      var a = document.createElement("a");
+      a.href = url;
+      a.download = "PROFESSOR_MOBILE_COM_" + stamp + "r0_CES_Field_Note_Package.md";
+      document.body.appendChild(a);
+      a.click();
+      setTimeout(function () {
+        try { URL.revokeObjectURL(url); } catch (e) {}
+        try { a.remove(); } catch (e2) {}
+      }, 600);
+    } catch (eDl) {}
+    var st = document.getElementById("clerkComStatus");
+    if (st) {
+      st.hidden = false;
+      st.textContent = "Field Note package download started (" + lib.items.length + " COMs).";
+    }
+    try { setDiscussCoach("Field Note package ready — send the file into MobileProfessor/Communication."); } catch (e3) {}
+    return true;
+  }
+
+  function pmAskProfessorToFillCom() {
+    try { setTcardOperatorMode(true); } catch (e0) {}
+    var company = "";
+    var contact = "";
+    try { company = String((document.getElementById("clerkComCompany") || {}).value || "").trim(); } catch (e) {}
+    try { contact = String((document.getElementById("clerkComContact") || {}).value || "").trim(); } catch (e) {}
+    var prompt =
+      "Luis is filing a traveler COM. Ask him briefly, one question at a time: " +
+      "(1) company or vendor name, (2) who he spoke with, (3) what mattered for Unity, " +
+      "(4) whether they are a Unity conversation candidate (hypothesis only). " +
+      "Then summarize clearly for a COM transcript. " +
+      (company ? ("Known company field: " + company + ". ") : "") +
+      (contact ? ("Known people field: " + contact + ". ") : "") +
+      "SPEAK FIRST with the first question now.";
+    try {
+      postToTcardLive("unlock_audio", { reason: "com_fill" });
+      postToTcardLive("force_greeting", {
+        reason: "com_fill",
+        speak_first: true,
+        forceRetry: true,
+        allowAfterPresence: true,
+        openai_auto_greeting_text: prompt,
+        opening_line: prompt
+      });
+      // also append as knowledge cue
+      postToTcardLive("append_knowledge", {
+        text: prompt,
+        label: "COM_CAPTURE_REQUEST",
+        speak_ack: true
+      });
+    } catch (e1) {}
+    try { setDiscussCoach("Professor will interview you for the COM — answer by voice, then Pull live Discuss."); } catch (e2) {}
+  }
+
+
 
 
   function getTcardLiveFrame() {
@@ -2138,12 +2429,13 @@ function postToTcardLive(type, payload) {
       document.body.classList.toggle("tcard-operator-mode", on);
       var panel = document.getElementById("panel-speak");
       if (panel) panel.classList.toggle("is-operator", on);
+      // Save COM / Field Note stay VISIBLE — panel workflow handles capture.
+      // Visitor shared cards can still use simple COS; tools open traveler capture UI.
       ["clerkSaveComBtn", "clerkFieldNoteBtn"].forEach(function (id) {
         var el = document.getElementById(id);
         if (!el) return;
-        el.hidden = !on;
-        if (on) el.removeAttribute("hidden");
-        else el.setAttribute("hidden", "");
+        el.hidden = false;
+        el.removeAttribute("hidden");
       });
     } catch (e) {}
   }
@@ -2796,22 +3088,7 @@ function postToTcardLive(type, payload) {
         if (ev) {
           try { ev.preventDefault(); ev.stopPropagation(); } catch (_e) {}
         }
-        var pack = null;
-        try {
-          if (tcardPmMemory.active && tcardPmMemory.active.turns && tcardPmMemory.active.turns.length) {
-            // snapshot without clearing active mid-call
-            pack = JSON.parse(JSON.stringify(tcardPmMemory.active));
-            pack.ended_at = pmNowIso();
-            pack.summary = pmBuildSummary(pack);
-            var store = pmLoadStore();
-            store.packs = store.packs.filter(function (x) { return x && x.id !== pack.id; });
-            store.packs.unshift(pack);
-            if (store.packs.length > tcardPmMemory.maxPacks) store.packs = store.packs.slice(0, tcardPmMemory.maxPacks);
-            pmSaveStore(store);
-          }
-        } catch (eSnap) {}
-        if (!isTcardOperatorMode()) { setDiscussCoach("COM export is operator-only on this traveler surface.", { alert: true }); return; }
-        pmDownloadCom(pack || null);
+        openClerkComPanel("com");
       });
     }
     var fieldNoteBtn = $("clerkFieldNoteBtn");
@@ -2821,9 +3098,42 @@ function postToTcardLive(type, payload) {
         if (ev) {
           try { ev.preventDefault(); ev.stopPropagation(); } catch (_e) {}
         }
-        if (!isTcardOperatorMode()) { setDiscussCoach("Field notes are operator-only. Shared traveler cards use simple Unity Q&A COS.", { alert: true }); return; }
-        pmDownloadFieldCom({ title: "CES_Field_Note", place: "CES / field" });
+        openClerkComPanel("field");
       });
+    }
+    // COM panel controls
+    var comClose = $("clerkComPanelClose");
+    if (comClose && !comClose.__tcardBound) {
+      comClose.__tcardBound = true;
+      comClose.addEventListener("click", function (ev) {
+        if (ev) { try { ev.preventDefault(); ev.stopPropagation(); } catch (_e) {} }
+        closeClerkComPanel();
+      });
+    }
+    var comPull = $("clerkComPullLive");
+    if (comPull && !comPull.__tcardBound) {
+      comPull.__tcardBound = true;
+      comPull.addEventListener("click", function () {
+        var ta = document.getElementById("clerkComTranscript");
+        if (ta) ta.value = pmLiveTranscriptText() || ta.value;
+        var st = document.getElementById("clerkComStatus");
+        if (st) { st.hidden = false; st.textContent = "Pulled live Discuss turns into the transcript box."; }
+      });
+    }
+    var comAsk = $("clerkComAskProf");
+    if (comAsk && !comAsk.__tcardBound) {
+      comAsk.__tcardBound = true;
+      comAsk.addEventListener("click", function () { pmAskProfessorToFillCom(); });
+    }
+    var comSave = $("clerkComSaveBtn");
+    if (comSave && !comSave.__tcardBound) {
+      comSave.__tcardBound = true;
+      comSave.addEventListener("click", function () { pmSaveComFromPanel(); });
+    }
+    var comFieldPkg = $("clerkComFieldPackageBtn");
+    if (comFieldPkg && !comFieldPkg.__tcardBound) {
+      comFieldPkg.__tcardBound = true;
+      comFieldPkg.addEventListener("click", function () { pmBuildFieldNoteFromLibrary(); });
     }
     // Tap stage (not controls) = pause / resume Clerk speaking
     if (tapStage) {

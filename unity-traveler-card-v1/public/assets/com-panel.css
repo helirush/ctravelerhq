@@ -1,0 +1,147 @@
+/* Save COM / Field Note capture panel — overlays Discuss stage only */
+.clerk-com-panel {
+  position: absolute;
+  inset: 0;
+  z-index: 40;
+  display: flex;
+  align-items: stretch;
+  justify-content: center;
+  padding: 0.45rem 0.4rem 0.55rem;
+  box-sizing: border-box;
+  background: rgba(8, 16, 12, 0.55);
+  backdrop-filter: blur(2px);
+}
+.clerk-com-panel[hidden] { display: none !important; }
+.clerk-com-panel-card {
+  position: relative;
+  width: 100%;
+  max-width: 100%;
+  overflow: auto;
+  -webkit-overflow-scrolling: touch;
+  border-radius: 14px;
+  border: 1.5px solid rgba(199, 162, 74, 0.65);
+  background: linear-gradient(180deg, #fffef9 0%, #f7f0e2 100%);
+  box-shadow: 0 12px 28px rgba(0,0,0,0.28);
+  padding: 0.55rem 0.6rem 0.7rem;
+  color: #14201a;
+}
+.clerk-com-panel-head {
+  position: relative;
+  padding: 0.15rem 2.7rem 0.35rem 0.1rem;
+  min-height: 2.2rem;
+}
+.clerk-com-panel-title {
+  font-family: var(--font-ui, system-ui, sans-serif);
+  font-size: 0.78rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #0f3d2c;
+  text-align: center;
+}
+.clerk-com-panel-head #clerkComPanelClose {
+  position: absolute !important;
+  top: 0 !important;
+  right: 0 !important;
+  left: auto !important;
+  width: 2.35rem !important;
+  height: 2.35rem !important;
+  margin: 0 !important;
+  transform: none !important;
+  border-radius: 999px !important;
+  border: 1.5px solid #c7a24a !important;
+  background: radial-gradient(circle at 35% 30%, #fffef9 0%, #f6edd8 55%, #e8d9b0 100%) !important;
+  color: #3d2f12 !important;
+}
+.clerk-com-help {
+  margin: 0 0 0.45rem;
+  font-size: 0.68rem;
+  line-height: 1.35;
+  color: #5c6b62;
+}
+.clerk-com-label {
+  display: block;
+  margin: 0.35rem 0 0.15rem;
+  font-size: 0.62rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #1f6b4a;
+}
+.clerk-com-input,
+.clerk-com-transcript {
+  width: 100%;
+  box-sizing: border-box;
+  border-radius: 10px;
+  border: 1px solid rgba(31, 107, 74, 0.28);
+  background: #fff;
+  color: #14201a;
+  font: inherit;
+  font-size: 0.78rem;
+  padding: 0.45rem 0.5rem;
+}
+.clerk-com-transcript {
+  min-height: 7.5rem;
+  resize: vertical;
+  line-height: 1.35;
+}
+.clerk-com-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  margin-top: 0.5rem;
+}
+.clerk-com-btn {
+  appearance: none;
+  border-radius: 999px;
+  border: 1px solid rgba(31, 107, 74, 0.35);
+  background: #fff;
+  color: #0f3d2c;
+  font-size: 0.68rem;
+  font-weight: 700;
+  padding: 0.4rem 0.65rem;
+  cursor: pointer;
+}
+.clerk-com-btn--primary {
+  background: linear-gradient(180deg, #2a7a52, #0f3d2c);
+  border-color: rgba(226, 200, 120, 0.7);
+  color: #f4efe3;
+}
+.clerk-com-library {
+  margin-top: 0.65rem;
+  padding-top: 0.45rem;
+  border-top: 1px solid rgba(199, 162, 74, 0.35);
+}
+.clerk-com-library-title {
+  font-size: 0.62rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #1f6b4a;
+  margin-bottom: 0.3rem;
+}
+.clerk-com-library-list {
+  list-style: none;
+  margin: 0 0 0.45rem;
+  padding: 0;
+  max-height: 5.5rem;
+  overflow: auto;
+}
+.clerk-com-library-list li {
+  font-size: 0.68rem;
+  padding: 0.28rem 0.2rem;
+  border-bottom: 1px solid rgba(20,32,26,0.08);
+  color: #14201a;
+}
+.clerk-com-status {
+  margin: 0.4rem 0 0;
+  font-size: 0.68rem;
+  color: #0f3d2c;
+  font-weight: 650;
+}
+/* Always show Save COM / Field Note on Discuss (traveler tools) */
+#panel-speak #clerkSaveComBtn,
+#panel-speak #clerkFieldNoteBtn {
+  display: inline-flex !important;
+  visibility: visible !important;
+}
