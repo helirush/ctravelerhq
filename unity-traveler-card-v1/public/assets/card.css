@@ -17660,3 +17660,33 @@ body[data-tcard="luis"] #panel-speak #clerkLoadMemoryBtn {
   transform: none !important;
   scale: 1 !important;
 }
+
+/* ===== Professor portrait down 25px (under controls) =====
+   Slide PNG down only. Controls stay put and paint above beard.
+   Head may clip at top of emerge frame. */
+.p2-panel-speak.is-waiting .clerk-emerge-frame,
+.p2-panel-speak.is-waiting #clerkEmergeFrame {
+  overflow: hidden !important;
+  position: relative !important;
+  z-index: 1 !important;
+}
+.p2-panel-speak.is-waiting .clerk-speak-portrait,
+.p2-panel-speak.is-waiting #clerkSpeakPortrait,
+.p2-panel-speak.is-waiting .clerk-speak-portrait.is-present,
+.p2-panel-speak.is-waiting .clerk-speak-portrait.is-emerging,
+.p2-panel-speak.is-waiting .clerk-speak-build-canvas,
+.p2-panel-speak.is-waiting #clerkSpeakBuildCanvas {
+  position: relative !important;
+  top: 25px !important; /* down 25px */
+  z-index: 1 !important;
+  /* cancel layout push so bottom controls do not move */
+  margin-bottom: -25px !important;
+}
+.p2-panel-speak.is-waiting .clerk-voice-wrap--over,
+.p2-panel-speak.is-waiting .clerk-voice-wrap,
+.p2-panel-speak.is-waiting .clerk-session-bar,
+.p2-panel-speak.is-waiting .clerk-notebooks,
+.p2-panel-speak.is-waiting .clerk-tap-hint {
+  position: relative !important;
+  z-index: 30 !important; /* above portrait / beard */
+}
