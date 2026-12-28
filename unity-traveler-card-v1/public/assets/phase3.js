@@ -6,53 +6,78 @@
   }
 
   function openPrivateDesk() {
-    /* 1) Prefer workspace API */
     try {
       if (window.__cteWorkspace && typeof window.__cteWorkspace.open === "function") {
         window.__cteWorkspace.open();
       }
     } catch (e0) {}
 
-    /* 2) Always force the desk shell on — no silent failures */
     var root = $("wsRoot");
-    if (root) {
-      root.hidden = false;
-      root.removeAttribute("hidden");
-      root.setAttribute("aria-hidden", "false");
-      root.style.cssText = [
-        "display:flex !important",
-        "visibility:visible !important",
-        "opacity:1 !important",
-        "pointer-events:auto !important",
-        "position:absolute !important",
-        "z-index:200 !important",
-        "inset:10px !important",
-        "top:10px !important",
-        "right:10px !important",
-        "bottom:10px !important",
-        "left:10px !important",
-        "width:auto !important",
-        "height:auto !important",
-        "background:#f3ead8 !important",
-      ].join(";");
+    if (!root) {
+      try { console.warn("[tCard] no #wsRoot"); } catch (e1) {}
+      return false;
     }
 
-    /* 3) Show home screen if present */
-    ["wsHome", "wsActivity", "wsDest", "wsNoteForm", "wsAddDestForm", "wsGuidance"].forEach(function (id) {
+    root.hidden = false;
+    try { root.removeAttribute("hidden"); } catch (e2) {}
+    root.classList.add("is-open");
+    root.setAttribute("aria-hidden", "false");
+
+    /* cssText cannot set !important reliably — use setProperty */
+    var set = function (prop, val) {
+      root.style.setProperty(prop, val, "important");
+    };
+    set("display", "flex");
+    set("flex-direction", "column");
+    set("visibility", "visible");
+    set("opacity", "1");
+    set("pointer-events", "auto");
+    set("position", "absolute");
+    set("z-index", "300");
+    set("top", "10px");
+    set("right", "10px");
+    set("bottom", "10px");
+    set("left", "10px");
+    set("inset", "10px");
+    set("width", "auto");
+    set("height", "auto");
+    set("max-width", "none");
+    set("max-height", "none");
+    set("background", "#f3ead8");
+    set("border", "1.5px solid #c7a24a");
+    set("border-radius", "14px");
+    set("box-sizing", "border-box");
+    set("overflow", "hidden");
+
+    var home = $("wsHome");
+    if (home) {
+      home.hidden = false;
+      try { home.removeAttribute("hidden"); } catch (e3) {}
+      home.style.setProperty("display", "block", "important");
+    }
+    ["wsActivity", "wsDest", "wsNoteForm", "wsAddDestForm", "wsGuidance", "wsGate"].forEach(function (id) {
       var el = $(id);
       if (!el) return;
-      if (id === "wsHome") {
-        el.hidden = false;
-        el.style.display = "";
-      } else {
+      if (id === "wsGate") {
         el.hidden = true;
+        return;
       }
+      el.hidden = true;
     });
 
     try {
-      console.info("[tCard] private desk OPENED", !!root, root && root.hidden);
-    } catch (e1) {}
-    return !!root;
+      var cs = window.getComputedStyle(root);
+      console.info("[tCard] private desk OPENED", {
+        hidden: root.hidden,
+        display: cs.display,
+        visibility: cs.visibility,
+        opacity: cs.opacity,
+        z: cs.zIndex,
+        w: cs.width,
+        h: cs.height,
+      });
+    } catch (e4) {}
+    return true;
   }
 
   function bootSeals() {
