@@ -45,11 +45,11 @@
     set("position", "absolute");
     set("z-index", "300");
     set("top", "0");
-    set("right", "0");
+    set("right", "3px");
     set("bottom", "0");
-    set("left", "0");
-    set("inset", "0");
-    set("width", "100%");
+    set("left", "3px");
+    set("inset", "0 3px 0 3px");
+    set("width", "auto");
     set("height", "100%");
     set("min-width", "0");
     set("min-height", "0");

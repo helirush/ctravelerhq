@@ -823,3 +823,20 @@ html body #wsRoot.is-open,
   transform-origin: center center !important;
   -webkit-transform-origin: center center !important;
 }
+
+/* ===== desk-narrow-lr-3px-1: -3px each side (6px total) ===== */
+html body .stage .card #wsRoot.ws-root.is-open,
+html body .card #wsRoot.is-open,
+html body #wsRoot.is-open,
+.card #wsRoot.is-open,
+#wsRoot.ws-root.is-open,
+#wsRoot.is-open {
+  left: 3px !important;
+  right: 3px !important;
+  width: auto !important;
+  /* keep vertical flush + 97% scale from prior pass */
+  top: 0 !important;
+  bottom: 0 !important;
+  height: 100% !important;
+  inset: 0 3px 0 3px !important;
+}
