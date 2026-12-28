@@ -19317,3 +19317,113 @@ body[data-tcard="luis"] .td-close-simple .td-close-label ~ .td-close-label {
   z-index: 90 !important;
   pointer-events: auto !important;
 }
+
+/* ===== UR Close + drawer double-Close fix (v=ur-close-fix-1) ===== */
+/* When a nested drawer is open, hide Resources home chrome so only ONE Close shows */
+#panel-listen.is-study-open > .ur-home-chrome,
+#panel-listen.is-cognition-open > .ur-home-chrome,
+#panel-listen.is-examples-open > .ur-home-chrome,
+#panel-listen.is-opportunities-open > .ur-home-chrome,
+#panel-listen.is-investor-open > .ur-home-chrome,
+#panel-listen.is-study-open > .ue-panel-foot,
+#panel-listen.is-cognition-open > .ue-panel-foot,
+#panel-listen.is-examples-open > .ue-panel-foot,
+#panel-listen.is-opportunities-open > .ue-panel-foot,
+#panel-listen.is-investor-open > .ue-panel-foot {
+  display: none !important;
+  visibility: hidden !important;
+  pointer-events: none !important;
+}
+
+/* Home Close must receive taps */
+body[data-tcard="luis"] #panel-listen #urCloseBtn,
+body[data-tcard="luis"] #panel-listen.ur-panel #urCloseBtn,
+#panel-listen #urCloseBtn {
+  pointer-events: auto !important;
+  cursor: pointer !important;
+  z-index: 80 !important;
+  touch-action: manipulation !important;
+  -webkit-tap-highlight-color: transparent !important;
+}
+body[data-tcard="luis"] #panel-listen .ur-home-chrome {
+  pointer-events: auto !important;
+  z-index: 60 !important;
+}
+body[data-tcard="luis"] #panel-listen .ur-home-chrome .ur-home-title {
+  pointer-events: none !important; /* title must not steal Close taps */
+}
+
+/* ONE Close label on Study / Cognition / Examples drawers */
+#muStudyClose,
+#muCognitionClose,
+#muExamplesClose,
+#muOpportunitiesClose,
+#muInvestorClose,
+#muExViewerClose,
+#urCloseBtn,
+#clerkReturnBtn {
+  font-size: 0 !important;
+  line-height: 0 !important;
+  color: transparent !important;
+  -webkit-text-fill-color: transparent !important;
+  text-indent: 0 !important;
+}
+#muStudyClose::before,
+#muStudyClose::after,
+#muCognitionClose::before,
+#muCognitionClose::after,
+#muExamplesClose::before,
+#muExamplesClose::after,
+#muOpportunitiesClose::before,
+#muOpportunitiesClose::after,
+#muInvestorClose::before,
+#muInvestorClose::after,
+#muExViewerClose::before,
+#muExViewerClose::after,
+#urCloseBtn::before,
+#urCloseBtn::after,
+#clerkReturnBtn::before,
+#clerkReturnBtn::after {
+  content: none !important;
+  display: none !important;
+  width: 0 !important;
+  height: 0 !important;
+}
+#muStudyClose .td-close-label,
+#muCognitionClose .td-close-label,
+#muExamplesClose .td-close-label,
+#muOpportunitiesClose .td-close-label,
+#muInvestorClose .td-close-label,
+#muExViewerClose .td-close-label,
+#urCloseBtn .td-close-label,
+#clerkReturnBtn .td-close-label {
+  display: block !important;
+  font-size: 0.58rem !important;
+  font-weight: 750 !important;
+  letter-spacing: 0.04em !important;
+  line-height: 1 !important;
+  color: #3d2f12 !important;
+  -webkit-text-fill-color: #3d2f12 !important;
+  visibility: visible !important;
+  opacity: 1 !important;
+  pointer-events: none !important;
+}
+#muStudyClose .td-close-label ~ .td-close-label,
+#muCognitionClose .td-close-label ~ .td-close-label,
+#urCloseBtn .td-close-label ~ .td-close-label {
+  display: none !important;
+}
+/* Empty balance spacers never paint as a second Close disc */
+.mu-drawer-head-balance,
+.about-traveler-head-balance {
+  display: none !important;
+  width: 0 !important;
+  height: 0 !important;
+  min-width: 0 !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  border: 0 !important;
+  overflow: hidden !important;
+  pointer-events: none !important;
+  visibility: hidden !important;
+}

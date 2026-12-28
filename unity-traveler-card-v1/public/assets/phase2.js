@@ -43,11 +43,20 @@
         if (typeof window.__tcardSpeakPause === "function") window.__tcardSpeakPause();
       } catch (ePause) {}
     }
+    try {
+      if (window.__meetUnity && typeof window.__meetUnity.closeDrawers === "function") {
+        window.__meetUnity.closeDrawers();
+      }
+    } catch (eDraw) {}
     document.querySelectorAll(".p2-panel").forEach(function (p) {
       p.hidden = true;
     });
     var audio = $("unityAudio");
     if (audio && !audio.paused) audio.pause();
+    var cog = $("muCogAudio");
+    if (cog && !cog.paused) {
+      try { cog.pause(); } catch (eCog) {}
+    }
   }
 
   function bootMeetUnity() {
@@ -491,6 +500,21 @@
     var opportunitiesClose = $("muOpportunitiesClose");
     var investorClose = $("muInvestorClose");
 
+    function setUrHomeChrome(visible) {
+      var chrome = panel ? panel.querySelector(".ur-home-chrome") : document.querySelector("#panel-listen .ur-home-chrome");
+      if (chrome) {
+        chrome.hidden = !visible;
+        chrome.setAttribute("aria-hidden", visible ? "false" : "true");
+        chrome.style.visibility = visible ? "" : "hidden";
+        chrome.style.pointerEvents = visible ? "" : "none";
+      }
+      var foot = panel ? panel.querySelector(":scope > .ue-panel-foot") : null;
+      if (foot) {
+        foot.hidden = !visible;
+        foot.style.visibility = visible ? "" : "hidden";
+      }
+    }
+
     function closeDrawers() {
       pauseAllLaneAudio();
       if (studyHost) studyHost.hidden = true;
@@ -499,6 +523,7 @@
       if (opportunitiesHost) opportunitiesHost.hidden = true;
       if (investorHost) investorHost.hidden = true;
       if (home) home.hidden = false;
+      setUrHomeChrome(true);
       if (panel) {
         panel.classList.remove("is-study-open");
         panel.classList.remove("is-cognition-open");
@@ -533,6 +558,7 @@
       var host = which === "opportunities" ? opportunitiesHost : investorHost;
       var btn = which === "opportunities" ? opportunitiesBtn : investorBtn;
       var cls = which === "opportunities" ? "is-opportunities-open" : "is-investor-open";
+      setUrHomeChrome(false);
       if (host) host.hidden = false;
       if (panel) panel.classList.add(cls);
       if (btn) {
@@ -553,6 +579,7 @@
         b.classList.remove("is-active");
       });
       if (home) home.hidden = true;
+      setUrHomeChrome(false);
       if (studyHost) studyHost.hidden = false;
       if (panel) {
         panel.classList.add("is-study-open");
@@ -581,6 +608,7 @@
         b.classList.remove("is-active");
       });
       if (home) home.hidden = true;
+      setUrHomeChrome(false);
       if (cognitionHost) cognitionHost.hidden = false;
       if (panel) {
         panel.classList.add("is-cognition-open");
@@ -609,6 +637,7 @@
         b.classList.remove("is-active");
       });
       if (home) home.hidden = true;
+      setUrHomeChrome(false);
       if (examplesHost) examplesHost.hidden = false;
       if (panel) {
         panel.classList.add("is-examples-open");
@@ -858,6 +887,15 @@
     }
     document.querySelectorAll("[data-close-panel]").forEach(function (btn) {
       btn.addEventListener("click", closePanels);
+    });
+    // Common Close on Unity Resources / Speak (must work even without data-close-panel)
+    ["urCloseBtn", "clerkReturnBtn"].forEach(function (id) {
+      var b = $(id);
+      if (!b) return;
+      b.addEventListener("click", function (e) {
+        try { e.preventDefault(); e.stopPropagation(); } catch (e0) {}
+        closePanels();
+      });
     });
     bootMeetUnity();
   }
