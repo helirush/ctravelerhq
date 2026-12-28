@@ -268,7 +268,7 @@ body {
 
 /* legacy alias during transition */
 .face-back {
-  background: linear-gradient(180deg, #fbf8f0, #f3ecdd);
+  background: linear-gradient(180deg, #f4efe4, #f3ecdd);
   border: 1px solid rgba(31, 107, 74, 0.25);
   overflow-y: auto;
 }
@@ -545,7 +545,7 @@ button.ghost, .btn.ghost {
   inset: 0;
   z-index: 20;
   border-radius: var(--radius);
-  background: linear-gradient(180deg, #fbf8f0, #efe8d8);
+  background: linear-gradient(180deg, #f4efe4, #f4efe4);
   padding: 0.9rem 0.85rem 1rem;
   display: flex;
   flex-direction: column;
@@ -6536,7 +6536,7 @@ body {
 .face-traveler .corner-seal--right:hover::before,
 .face-traveler #cpSealBtn:focus-visible::before,
 .face-traveler #mxSealBtn:focus-visible::before {
-  background: #f3ead8 !important; /* slight tan */
+  background: #f4efe4 !important; /* slight tan */
   box-shadow:
     inset 0 1px 0 rgba(255, 255, 255, 0.75),
     0 0 0 0.5px rgba(201, 162, 74, 0.28) !important;
@@ -6714,7 +6714,7 @@ body {
 .face-traveler .traveler-details-btn:focus-visible,
 .face-traveler .traveler-action-btn:hover,
 .face-traveler .traveler-action-btn:focus-visible {
-  background: #f3ead8 !important; /* same slight tan as CP/MX disc hover */
+  background: #f4efe4 !important; /* same slight tan as CP/MX disc hover */
   background-image: none !important;
   border-color: var(--ue-rim, #f0e2a8) !important;
   box-shadow:
@@ -6770,7 +6770,7 @@ body {
 .face-traveler .traveler-details-btn:focus-visible,
 .face-traveler .traveler-action-btn:hover,
 .face-traveler .traveler-action-btn:focus-visible {
-  background: #f3ead8 !important; /* same slight tan as CP/MX disc hover */
+  background: #f4efe4 !important; /* same slight tan as CP/MX disc hover */
   background-image: none !important;
   border-color: var(--ue-rim, #f0e2a8) !important;
   box-shadow:
@@ -6842,7 +6842,7 @@ body {
 .face-traveler .traveler-details-btn:focus-visible,
 .face-traveler .traveler-action-btn:hover,
 .face-traveler .traveler-action-btn:focus-visible {
-  background: #f3ead8 !important;
+  background: #f4efe4 !important;
   background-image: none !important;
   border: 1.75px solid #8a7340 !important; /* darker gold-brown edge */
   box-shadow:
@@ -7104,9 +7104,9 @@ body {
    Layout: title block centered; sections left-justified with gold dividers. */
 .face-traveler.is-details-open .traveler-details-sheet,
 .face-traveler.is-details-open .traveler-details-sheet--hub {
-  background: #f3ead8 !important; /* soft tan — traveler family, not pink cream */
+  background: #f4efe4 !important; /* soft tan — traveler family, not pink cream */
   background-image: none !important;
-  background-color: #f3ead8 !important;
+  background-color: #f4efe4 !important;
   color: #0f3d2c !important; /* rich dark green */
   border: 1.5px solid #c7a24a !important; /* brand gold */
   box-shadow:
@@ -7283,7 +7283,7 @@ body {
 }
 .face-traveler.is-details-open .td-hub-btn:hover,
 .face-traveler.is-details-open .td-hub-btn:focus-visible {
-  background: #f3ead8 !important; /* tan hover */
+  background: #f4efe4 !important; /* tan hover */
   border-color: #8a7340 !important;
 }
 .face-traveler.is-details-open .td-hub-btn--ghost {
@@ -7667,7 +7667,7 @@ body {
   transform: none !important;
   border-radius: 14px !important;
   z-index: 80 !important;
-  background: #f3ead8 !important;
+  background: #f4efe4 !important;
 }
 
 /* ===== Desk EXIT 2× + hide lock (card.css) ===== */
@@ -7912,7 +7912,7 @@ body {
    - EXIT thumb top-left (scroll stays on the right)
 */
 .face-traveler.is-details-open {
-  background-color: #f3ead8 !important; /* match other panel field, not black gutter */
+  background-color: #f4efe4 !important; /* match other panel field, not black gutter */
   background-image: none !important;
   padding: 0 !important;
   overflow: hidden !important;
@@ -7994,7 +7994,7 @@ body {
   margin: 0 !important;
   border-radius: var(--radius, 22px) !important; /* match face / p2-panel corners */
   border: 1px solid rgba(31, 107, 74, 0.2) !important;
-  background: #f3ead8 !important;
+  background: #f4efe4 !important;
   background-image: none !important;
   box-shadow: none !important;
   padding: 0.75rem 0.85rem 0.95rem !important;
@@ -8202,7 +8202,7 @@ body {
 .face-traveler.is-details-open .td-hub-btn--ghost:focus-visible,
 .face-traveler.is-details-open #tdCopyLinkBtn:hover,
 .face-traveler.is-details-open #tdCopyLinkBtn:focus-visible {
-  background: #f3ead8 !important; /* face-pill tan hover */
+  background: #f4efe4 !important; /* face-pill tan hover */
   background-image: none !important;
   border-color: var(--ue-rim, #f0e2a8) !important;
   box-shadow:
@@ -8271,8 +8271,8 @@ body {
 .face-traveler.is-details-open .td-hub-actions #tdExchangeSaveBtn:focus-visible,
 .face-traveler.is-details-open .td-hub-actions #tdCopyLinkBtn:hover,
 .face-traveler.is-details-open .td-hub-actions #tdCopyLinkBtn:focus-visible {
-  background: #f3ead8 !important;
-  background-color: #f3ead8 !important;
+  background: #f4efe4 !important;
+  background-color: #f4efe4 !important;
   background-image: none !important;
   border: 1.75px solid #8a7340 !important; /* darker edge so they don't vanish */
   border-style: solid !important;
@@ -8296,7 +8296,7 @@ body {
 .face-traveler.is-details-open .td-hub-actions #tdCopyLinkBtn:focus-visible {
   border-style: solid !important;
   border-color: #8a7340 !important;
-  background: #f3ead8 !important;
+  background: #f4efe4 !important;
 }
 
 
@@ -8999,7 +8999,7 @@ body {
 }
 .ur-entry-card:hover,
 .ur-entry-card:focus-visible {
-  background: #f3ead8 !important;
+  background: #f4efe4 !important;
   border-color: #8a7340 !important;
   outline: none !important;
   box-shadow:
@@ -9894,7 +9894,7 @@ body {
 #panel-listen.ur-panel .mu-chapter-list .mu-ch-btn:hover,
 #panel-listen.ur-panel .mu-chapter-list .mu-ch-btn:focus-visible {
   transform: none !important; /* kill prior scale lift */
-  background: #f3ead8 !important; /* same tan as Resources / traveler pills */
+  background: #f4efe4 !important; /* same tan as Resources / traveler pills */
   border-color: #8a7340 !important;
   box-shadow:
     0 0 0 1px rgba(90, 70, 30, 0.22),
@@ -9908,7 +9908,7 @@ body {
 #panel-listen.ur-panel .mu-ch-btn.is-active,
 #panel-listen.ur-panel .mu-ch-btn[aria-pressed="true"] {
   transform: none !important;
-  background: #f3ead8 !important;
+  background: #f4efe4 !important;
   border-color: #8a7340 !important;
   box-shadow:
     0 0 0 1px rgba(90, 70, 30, 0.28),
@@ -10001,7 +10001,7 @@ body {
 #panel-listen.ur-panel .mu-ch-btn.is-active .mu-ch-num,
 #panel-listen.ur-panel .mu-ch-btn.is-selected .mu-ch-num {
   background:
-    radial-gradient(circle at 50% 32%, #fffef9 0%, #f3ead8 55%, #e2d0a8 100%) !important;
+    radial-gradient(circle at 50% 32%, #fffef9 0%, #f4efe4 55%, #e2d0a8 100%) !important;
   border-color: #8a7340 !important;
   color: #3d2f12 !important;
   transform: none !important;
@@ -10051,7 +10051,7 @@ body {
 #panel-listen.ur-panel #muCogDiscussClerkBtn:focus-visible,
 #panel-listen.ur-panel #muCogDiscussClerkBtnChapter:hover,
 #panel-listen.ur-panel #muCogDiscussClerkBtnChapter:focus-visible {
-  background: #f3ead8 !important; /* tan hover — Resources / face pills */
+  background: #f4efe4 !important; /* tan hover — Resources / face pills */
   border-color: #8a7340 !important;
   box-shadow:
     0 0 0 1px rgba(90, 70, 30, 0.28),
@@ -10742,12 +10742,12 @@ body {
 #panel-listen.ur-panel .mu-play:focus-visible,
 #panel-listen.ur-panel .mu-stop:focus-visible,
 #panel-listen.ur-panel .mu-nav-btn:focus-visible {
-  background: #f3ead8 !important;
+  background: #f4efe4 !important;
   border-color: #8a7340 !important;
   outline: none !important;
 }
 #panel-listen.ur-panel .mu-play[aria-pressed="true"] {
-  background: #f3ead8 !important;
+  background: #f4efe4 !important;
   border-color: #8a7340 !important;
 }
 #panel-listen.ur-panel .mu-transport-btn:disabled,
@@ -13814,7 +13814,7 @@ body {
       rgba(244, 239, 228, 0.92) 42%,
       rgba(232, 220, 196, 0.88) 72%,
       rgba(15, 61, 44, 0.14) 100%),
-    linear-gradient(180deg, #fffefb 0%, #f3ead8 55%, #e5d4b4 100%) !important;
+    linear-gradient(180deg, #fffefb 0%, #f4efe4 55%, #e5d4b4 100%) !important;
   background-color: #f7f0e2 !important;
   color: #0f3d2c !important; /* dark letters */
   border: 1.75px solid rgba(15, 61, 44, 0.55) !important;
@@ -13876,7 +13876,7 @@ body {
       #ffffff 40%,
       #fffefb 52%,
       #faf6ec 64%,
-      #f3ead8 78%,
+      #f4efe4 78%,
       #ebe0c8 90%,
       #e5d6b4 100%
     ) !important;
@@ -14149,7 +14149,7 @@ body[data-tcard="luis"] #clerkVoiceFrame {
 .face-traveler.is-details-open .td-hub-actions .td-hub-btn--primary:hover,
 .face-traveler.is-details-open .td-hub-actions .td-hub-btn--ghost:hover,
 .face-traveler.is-details-open .td-hub-actions #tdCopyLinkBtn:hover {
-  background: #f3ead8 !important;
+  background: #f4efe4 !important;
   border-color: #0a2e22 !important;
   border-style: solid !important;
   color: #0f3d2c !important;
@@ -15127,7 +15127,7 @@ button.td-close-pad::before,
   border: 1.75px solid #0f3d2c !important;
   border-style: solid !important;
   border-color: #0f3d2c !important;
-  background: #f3ead8 !important;
+  background: #f4efe4 !important;
   color: #0f3d2c !important;
   box-shadow:
     0 0 0 1px rgba(15, 61, 44, 0.22),
@@ -18886,7 +18886,7 @@ body[data-tcard="luis"] .p2-panel-speak.is-waiting #clerkSpeakPortrait {
 .face-traveler.is-details-open .td-action-open-btn:focus-visible,
 .face-traveler.is-details-open #tdActionOpenBtn:hover,
 .face-traveler.is-details-open #tdActionOpenBtn:focus-visible {
-  background: #f3ead8 !important;
+  background: #f4efe4 !important;
   border-color: #8a7340 !important;
   transform: none !important;
   scale: 1 !important;
@@ -19433,7 +19433,7 @@ html body #wsRoot.is-open,
   left: 10px !important;
   width: auto !important;
   height: auto !important;
-  background: #f3ead8 !important;
+  background: #f4efe4 !important;
   border: 1.5px solid #c7a24a !important;
   border-radius: 14px !important;
   overflow: hidden !important;
@@ -19678,4 +19678,21 @@ html body .card #wsRoot.is-open,
   right: 5px !important;
   inset: 0 5px 0 5px !important;
   width: auto !important;
+}
+
+/* ===== desk-cream-no-pink-1: match traveler face cream ===== */
+html body .stage .card #wsRoot.ws-root.is-open,
+html body .card #wsRoot.is-open,
+#wsRoot.is-open,
+#wsRoot.ws-root,
+.card #wsRoot,
+.ws-root {
+  background: #f4efe4 !important;
+  background-color: #f4efe4 !important;
+  background-image: none !important;
+}
+#wsRoot .ws-body,
+#wsRoot.is-open .ws-body {
+  background: transparent !important;
+  background-color: transparent !important;
 }

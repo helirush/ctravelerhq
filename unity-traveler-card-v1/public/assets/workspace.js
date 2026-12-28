@@ -30,7 +30,7 @@
     set("overflow", "hidden");
     set("border-radius", "14px");
     set("border", "1.5px solid #c7a24a");
-    set("background", "#f3ead8");
+    set("background", "#f4efe4");
     set("z-index", "80");
     set("display", "flex");
     set("flex-direction", "column");
