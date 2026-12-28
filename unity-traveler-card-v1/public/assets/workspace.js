@@ -605,8 +605,19 @@
     var root = $("wsRoot");
     if (!root) return;
     root.hidden = false;
+    try {
+      root.removeAttribute("hidden");
+    } catch (eH) {}
+    /* Beat .ws-root[hidden]{display:none!important} and any stale inline none */
     root.style.removeProperty("display");
-    try { fitDeskToCard(); } catch (e) {}
+    root.style.setProperty("display", "flex", "important");
+    root.style.setProperty("visibility", "visible", "important");
+    root.style.setProperty("opacity", "1", "important");
+    root.style.setProperty("pointer-events", "auto", "important");
+    root.style.setProperty("z-index", "90", "important");
+    try {
+      fitDeskToCard();
+    } catch (e) {}
   }
 
   function lockAndClose() {

@@ -19427,3 +19427,64 @@ body[data-tcard="luis"] #panel-listen .ur-home-chrome .ur-home-title {
   pointer-events: none !important;
   visibility: hidden !important;
 }
+
+/* ===== Desk long-press lockout fix (desk-hold-fix-2) ===== */
+/* Portrait owns the face hit target above name-hit / dock chrome */
+.face-traveler:not(.is-details-open):not(.is-about-open):not(.is-action-open) .portrait-block,
+.face-traveler:not(.is-details-open):not(.is-about-open):not(.is-action-open) .portrait-frame,
+.face-traveler:not(.is-details-open):not(.is-about-open):not(.is-action-open) #portraitStage,
+.face-traveler:not(.is-details-open):not(.is-about-open):not(.is-action-open) #travelerPortrait {
+  position: relative !important;
+  z-index: 30 !important;
+  pointer-events: auto !important;
+  touch-action: none !important;
+  -webkit-user-select: none !important;
+  user-select: none !important;
+  -webkit-touch-callout: none !important;
+}
+/* Holding feedback — subtle ring so operator knows gate is armed */
+.face-traveler .portrait-block.is-desk-holding .portrait-frame,
+.face-traveler .portrait-block.is-desk-holding {
+  outline: 2px solid rgba(199, 162, 74, 0.85) !important;
+  outline-offset: 2px !important;
+}
+/* Name hit: ONLY the name row — never blanket the portrait */
+.face-traveler:not(.is-details-open):not(.is-about-open) #aboutTravelerHit,
+.face-traveler:not(.is-details-open):not(.is-about-open) .person-name-hit,
+body[data-tcard="luis"] .face-traveler:not(.is-details-open) #aboutTravelerHit,
+body[data-tcard="luis"] .face-traveler:not(.is-details-open) .person-name-hit {
+  position: absolute !important;
+  left: 0 !important;
+  right: 0 !important;
+  top: auto !important;
+  bottom: 0 !important;
+  width: 100% !important;
+  height: 2.75rem !important;
+  max-height: 2.75rem !important;
+  min-height: 0 !important;
+  z-index: 18 !important; /* below portrait z-index 30 */
+  pointer-events: auto !important;
+  background: transparent !important;
+  border: 0 !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  transform: none !important;
+  inset: auto 0 0 0 !important;
+}
+/* person-id stack must not stretch a full-face hit layer */
+.face-traveler .person-id,
+.face-traveler .person-id--stack {
+  position: relative !important;
+  z-index: 19 !important;
+  overflow: visible !important;
+}
+/* Desk root must beat traveler chrome when open */
+.card #wsRoot:not([hidden]),
+#wsRoot.ws-root:not([hidden]),
+#wsRoot:not([hidden]) {
+  display: flex !important;
+  visibility: visible !important;
+  opacity: 1 !important;
+  pointer-events: auto !important;
+  z-index: 90 !important;
+}
