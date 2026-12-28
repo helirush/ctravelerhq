@@ -624,10 +624,10 @@
     set("position", "absolute");
     set("z-index", "300");
     set("top", "0");
-    set("right", "3px");
+    set("right", "5px");
     set("bottom", "0");
-    set("left", "3px");
-    set("inset", "0 3px 0 3px");
+    set("left", "5px");
+    set("inset", "0 5px 0 5px");
     set("width", "auto");
     set("height", "100%");
     set("background", "#f4efe4");

@@ -824,19 +824,30 @@ html body #wsRoot.is-open,
   -webkit-transform-origin: center center !important;
 }
 
-/* ===== desk-narrow-lr-3px-1: -3px each side (6px total) ===== */
+/* ===== desk-narrow-lr-5px-1: -5px each side (3+2 gold) ===== */
 html body .stage .card #wsRoot.ws-root.is-open,
 html body .card #wsRoot.is-open,
 html body #wsRoot.is-open,
 .card #wsRoot.is-open,
 #wsRoot.ws-root.is-open,
 #wsRoot.is-open {
-  left: 3px !important;
-  right: 3px !important;
+  left: 5px !important;
+  right: 5px !important;
   width: auto !important;
   /* keep vertical flush + 97% scale from prior pass */
   top: 0 !important;
   bottom: 0 !important;
   height: 100% !important;
-  inset: 0 3px 0 3px !important;
+  inset: 0 5px 0 5px !important;
+}
+
+/* ===== desk-narrow-lr-5px-1: final L/R inset (3px prior + 2px gold) ===== */
+html body .stage .card #wsRoot.ws-root.is-open,
+html body .card #wsRoot.is-open,
+#wsRoot.is-open,
+.card #wsRoot.is-open {
+  left: 5px !important;
+  right: 5px !important;
+  inset: 0 5px 0 5px !important;
+  width: auto !important;
 }
