@@ -505,14 +505,72 @@
       if (chrome) {
         chrome.hidden = !visible;
         chrome.setAttribute("aria-hidden", visible ? "false" : "true");
-        chrome.style.visibility = visible ? "" : "hidden";
-        chrome.style.pointerEvents = visible ? "" : "none";
+        /* display:grid !important on .ur-home-chrome beats [hidden] — must force */
+        if (visible) {
+          chrome.style.removeProperty("display");
+          chrome.style.removeProperty("visibility");
+          chrome.style.removeProperty("pointer-events");
+          chrome.style.removeProperty("z-index");
+        } else {
+          chrome.style.setProperty("display", "none", "important");
+          chrome.style.setProperty("visibility", "hidden", "important");
+          chrome.style.setProperty("pointer-events", "none", "important");
+          chrome.style.setProperty("z-index", "0", "important");
+        }
       }
       var foot = panel ? panel.querySelector(":scope > .ue-panel-foot") : null;
+      if (!foot && panel) {
+        var kids = panel.children;
+        for (var i = 0; i < kids.length; i++) {
+          if (kids[i].classList && kids[i].classList.contains("ue-panel-foot")) {
+            foot = kids[i];
+            break;
+          }
+        }
+      }
       if (foot) {
         foot.hidden = !visible;
-        foot.style.visibility = visible ? "" : "hidden";
+        if (visible) {
+          foot.style.removeProperty("display");
+          foot.style.removeProperty("visibility");
+        } else {
+          foot.style.setProperty("display", "none", "important");
+          foot.style.setProperty("visibility", "hidden", "important");
+        }
       }
+    }
+
+    function bindDrawerCloses() {
+      [
+        "muStudyClose",
+        "muCognitionClose",
+        "muExamplesClose",
+        "muOpportunitiesClose",
+        "muInvestorClose",
+        "muExViewerClose",
+      ].forEach(function (id) {
+        var b = $(id);
+        if (!b || b.getAttribute("data-drawer-close-bound") === "1") return;
+        b.setAttribute("data-drawer-close-bound", "1");
+        b.addEventListener(
+          "click",
+          function (e) {
+            try {
+              e.preventDefault();
+              e.stopPropagation();
+            } catch (e0) {}
+            if (id === "muExViewerClose") {
+              try {
+                if (window.__meetUnity && window.__meetUnity.closeDrawers) {
+                  /* closeDrawers already closes viewer first when wrapped */
+                }
+              } catch (e1) {}
+            }
+            closeDrawers();
+          },
+          true
+        );
+      });
     }
 
     function closeDrawers() {

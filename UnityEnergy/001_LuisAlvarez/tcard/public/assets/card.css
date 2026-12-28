@@ -19290,24 +19290,64 @@ body[data-tcard="luis"] .td-close-simple .td-close-label ~ .td-close-label {
   display: none !important;
 }
 
-/* desk-hold-clean-1: no outlines; name hit stays on name row only */
-.face-traveler:not(.is-details-open):not(.is-about-open) #aboutTravelerHit,
-.face-traveler:not(.is-details-open):not(.is-about-open) .person-name-hit {
-  top: auto !important;
-  bottom: 0 !important;
-  height: 2.8rem !important;
-  max-height: 2.8rem !important;
-  z-index: 5 !important;
+/* ===== drawer-close-fix-1: chrome must not cover drawer Close ===== */
+#panel-listen.is-study-open > .ur-home-chrome,
+#panel-listen.is-cognition-open > .ur-home-chrome,
+#panel-listen.is-examples-open > .ur-home-chrome,
+#panel-listen.is-opportunities-open > .ur-home-chrome,
+#panel-listen.is-investor-open > .ur-home-chrome,
+#panel-listen.is-study-open > .ue-panel-foot,
+#panel-listen.is-cognition-open > .ue-panel-foot,
+#panel-listen.is-examples-open > .ue-panel-foot,
+body[data-tcard="luis"] #panel-listen.is-study-open .ur-home-chrome,
+body[data-tcard="luis"] #panel-listen.is-cognition-open .ur-home-chrome,
+body[data-tcard="luis"] #panel-listen.is-examples-open .ur-home-chrome,
+body[data-tcard="luis"] #panel-listen.is-opportunities-open .ur-home-chrome,
+body[data-tcard="luis"] #panel-listen.is-investor-open .ur-home-chrome {
+  display: none !important;
+  visibility: hidden !important;
+  pointer-events: none !important;
+  z-index: 0 !important;
 }
-.face-traveler:not(.is-details-open):not(.is-about-open) .portrait-frame,
-.face-traveler:not(.is-details-open):not(.is-about-open) #portraitStage {
+
+/* Drawer Close buttons: always on top and tappable */
+#panel-listen #muStudyClose,
+#panel-listen #muCognitionClose,
+#panel-listen #muExamplesClose,
+#panel-listen #muExViewerClose,
+#panel-listen #muOpportunitiesClose,
+#panel-listen #muInvestorClose,
+body[data-tcard="luis"] #muStudyClose,
+body[data-tcard="luis"] #muCognitionClose,
+body[data-tcard="luis"] #muExamplesClose,
+body[data-tcard="luis"] #muExViewerClose {
   pointer-events: auto !important;
-  z-index: 6 !important;
+  cursor: pointer !important;
+  z-index: 80 !important;
+  position: absolute !important;
+  top: 10px !important;
+  right: 10px !important;
+  opacity: 1 !important;
+  visibility: visible !important;
+  display: grid !important;
+  place-items: center !important;
+  touch-action: manipulation !important;
 }
+#panel-listen .mu-drawer-head,
+#panel-listen .mu-ex-viewer-bar {
+  position: relative !important;
+  z-index: 5 !important;
+  pointer-events: auto !important;
+}
+#panel-listen .mu-drawer-sheet {
+  pointer-events: auto !important;
+}
+/* No hold boxes on portrait */
 .face-traveler .portrait-block,
 .face-traveler .portrait-frame,
 .face-traveler .portrait-block.is-desk-holding,
-.face-traveler .portrait-frame.is-desk-holding {
+.face-traveler .portrait-frame.is-desk-holding,
+.face-traveler .portrait-block.is-desk-holding .portrait-frame {
   outline: none !important;
-  box-shadow: none !important;
+  outline-offset: 0 !important;
 }
