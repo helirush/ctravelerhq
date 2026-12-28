@@ -14242,13 +14242,13 @@ button.td-close-pad:focus-visible,
 #muExamplesClose:focus-visible,
 .ur-close-pad:hover,
 .mu-drawer-close-pad:hover {
-  transform: none !important;
+  transform: scale(1.25) !important;
   filter: brightness(1.03) !important;
 }
 /* Don't fight absolute centering transforms on some closes — compose */
 .face-traveler.is-details-open #travelerDetailsExit.td-close-pad:hover,
 .face-traveler.is-details-open #travelerDetailsExit.td-close-pad:focus-visible {
-  transform: none !important;
+  transform: translateY(-50%) scale(1.25) !important;
 }
 
 
@@ -14367,7 +14367,8 @@ button.td-close-pad:focus-visible,
 #muExamplesClose:hover,
 .ur-close-pad:hover,
 .mu-drawer-close-pad:hover {
-  /* kill prior transform: none !important;
+  /* kill prior transform: scale(1.25) that dropped Y */
+  transform: none !important;
   filter: none !important;
 }
 /* TI close is centered with translateY(-50%) — must keep it on hover */
@@ -14483,7 +14484,7 @@ button.td-close-pad,
   top: 50% !important;
   right: 0 !important;
   /* keep translateY; scale together — no Y jump */
-  transform: none !important;
+  transform: translateY(-50%) scale(1.25) !important;
   transform-origin: center center !important;
   width: 2.55rem !important;
   height: 2.55rem !important;
@@ -14520,7 +14521,7 @@ button.td-close-pad,
 #muExamplesClose.td-close-pad:hover,
 .ur-close-pad.td-close-pad:hover,
 .mu-drawer-close-pad.td-close-pad:hover {
-  transform: none !important;
+  transform: scale(1.25) !important;
   transform-origin: center center !important;
   width: 2.55rem !important;
   height: 2.55rem !important;
@@ -14578,7 +14579,7 @@ button.td-close-pad,
 .face-traveler.is-details-open .td-info-head .td-close-pad:hover,
 .face-traveler.is-details-open .td-info-head .td-close-pad:focus-visible {
   /* same as phone: scale only, keep translateY so no hop */
-  transform: none !important;
+  transform: translateY(-50%) scale(1.25) !important;
   transform-origin: center center !important;
   width: 2.55rem !important;
   height: 2.55rem !important;
@@ -14661,7 +14662,7 @@ button.td-close-pad::before,
 #muExamplesClose:hover,
 .ur-close-pad:hover,
 .mu-drawer-close-pad:hover {
-  transform: none !important;
+  transform: scale(1.25) !important;
   transform-origin: center center !important;
   width: 2.55rem !important;
   height: 2.55rem !important;
@@ -14716,7 +14717,7 @@ button.td-close-pad::before,
 .face-traveler.is-details-open .td-info-head .td-close-pad:hover,
 .face-traveler.is-details-open .td-info-head .td-close-pad:focus-visible {
   /* ONE scale factor — identical pattern to exchange/phone icons */
-  transform: none !important;
+  transform: scale(1.25) !important;
   transform-origin: center center !important;
   width: 2.55rem !important;
   height: 2.55rem !important;
@@ -14764,7 +14765,7 @@ button.td-close-pad::before,
 #muStudyClose:hover,
 #muCognitionClose:hover,
 #muExamplesClose:hover {
-  transform: none !important;
+  transform: scale(1.25) !important;
   transform-origin: center center !important;
   width: 2.55rem !important;
   height: 2.55rem !important;
@@ -14814,7 +14815,7 @@ button.td-close-pad::before,
 .face-traveler.is-details-open .td-info-head .td-close-pad:hover,
 .face-traveler.is-details-open .td-info-head .td-close-pad:focus-visible {
   /* only scale — stays in place like Exchange */
-  transform: none !important;
+  transform: scale(1.25) !important;
   transform-origin: 50% 50% !important;
   -webkit-transform-origin: 50% 50% !important;
   top: 50% !important;
@@ -14844,7 +14845,7 @@ button.td-close-pad::before,
 #muExamplesClose:hover,
 .ur-close-pad:hover,
 .mu-drawer-close-pad:hover {
-  transform: none !important;
+  transform: scale(1.25) !important;
   transform-origin: 50% 50% !important;
   -webkit-transform-origin: 50% 50% !important;
   filter: none !important;
@@ -14915,7 +14916,7 @@ button.td-close-pad::before,
 .face-traveler.is-details-open button#travelerDetailsExit:hover,
 .face-traveler.is-details-open button#travelerDetailsExit:focus-visible {
   /* EXACTLY like exchange: one scale from center */
-  transform: none !important;
+  transform: scale(1.25) !important;
   transform-origin: center center !important;
   width: 2.55rem !important;
   height: 2.55rem !important;
@@ -14956,7 +14957,7 @@ button.td-close-pad::before,
 .face-traveler.is-details-open #travelerDetailsExit.td-close-simple:hover,
 .face-traveler.is-details-open #travelerDetailsExit.td-close-simple:focus-visible {
   top: 3px !important; /* keep seat on hover */
-  transform: none !important;
+  transform: scale(1.25) !important;
   transform-origin: center center !important;
 }
 
@@ -15482,7 +15483,7 @@ button.td-close-pad::before,
   border-color: #0f3d2c !important;
   box-shadow: none !important;
   /* NEVER translateY — that throws the disc off-screen when combined with absolute seat */
-  transform: none !important;
+  transform: scale(1.25) !important;
   transform-origin: center center !important;
 }
 #panel-listen.ur-panel .ur-close-pad .td-close-label,
@@ -15638,7 +15639,7 @@ button.td-close-pad::before,
   min-height: 2.55rem !important;
   max-width: 2.55rem !important;
   max-height: 2.55rem !important;
-  transform: none !important;
+  transform: scale(1.25) !important;
   transform-origin: center center !important;
   background: #ffffff !important;
   background-image: none !important;
@@ -15677,7 +15678,7 @@ button.td-close-pad::before,
 #urCloseBtn.ur-close-pad:hover,
 #urCloseBtn.ur-close-pad:focus-visible,
 #urCloseBtn.ur-close-pad:active {
-  transform: none !important;
+  transform: scale(1.25) !important;
   top: auto !important;
 }
 
@@ -15719,7 +15720,7 @@ button.td-close-pad::before,
   left: auto !important;
   bottom: auto !important;
   margin: 0 !important;
-  transform: none !important;
+  transform: scale(1.25) !important;
   transform-origin: center center !important;
   -webkit-transform-origin: center center !important;
   filter: none !important;
@@ -15819,7 +15820,7 @@ button.td-close-simple:active,
   border-color: #0f3d2c !important;
   box-shadow: none !important;
   /* scale only — never translate (wild jump cause) */
-  transform: none !important;
+  transform: scale(1.18) !important;
   transform-origin: center center !important;
 }
 
@@ -15837,7 +15838,7 @@ button.td-close-simple:active,
 .about-traveler-close.td-close-pad:hover,
 #sealExplainClose.panel-exit-btn:hover,
 #sealExplainClose.panel-exit-btn:active {
-  transform: none !important;
+  transform: scale(1.18) !important;
   transform-origin: center center !important;
 }
 
@@ -15869,7 +15870,7 @@ button.td-close-simple:active,
 .about-traveler-head #aboutTravelerClose:hover,
 .about-traveler-head #aboutTravelerClose:focus-visible,
 .about-traveler-head #aboutTravelerClose:active {
-  transform: none !important;
+  transform: scale(1.18) !important;
 }
 
 /* Drawer heads: title + simple close */
@@ -15900,7 +15901,7 @@ button.td-close-simple:active,
 #panel-listen .mu-drawer-head .td-close-simple:hover,
 #panel-listen .mu-drawer-head .td-close-simple:focus-visible,
 #panel-listen .mu-drawer-head .td-close-simple:active {
-  transform: none !important;
+  transform: scale(1.18) !important;
 }
 
 /* Examples viewer bar close */
@@ -15924,7 +15925,7 @@ button.td-close-simple:active,
 }
 #panel-listen .mu-ex-viewer-bar #muExViewerClose:hover,
 #panel-listen .mu-ex-viewer-bar #muExViewerClose:active {
-  transform: none !important;
+  transform: scale(1.18) !important;
 }
 /* hide any leftover exit PNG inside simple close */
 .td-close-simple .panel-exit-btn-img,
@@ -15948,7 +15949,7 @@ button.td-close-simple img {
 .seal-explain #sealExplainClose.td-close-simple:hover,
 .seal-explain #sealExplainClose.td-close-simple:focus-visible,
 .seal-explain #sealExplainClose.td-close-simple:active {
-  transform: none !important;
+  transform: scale(1.18) !important;
   transform-origin: center center !important;
 }
 
@@ -15963,7 +15964,7 @@ button.td-close-simple img {
 #panel-listen #urCloseBtn.td-close-simple:hover,
 #panel-listen #urCloseBtn.td-close-simple:focus-visible,
 #panel-listen #urCloseBtn.td-close-simple:active {
-  transform: none !important;
+  transform: scale(1.18) !important;
 }
 
 /* TI exit already simple — keep seat stable */
@@ -15977,7 +15978,7 @@ button.td-close-simple img {
 .face-traveler.is-details-open #travelerDetailsExit.td-close-simple:hover,
 .face-traveler.is-details-open #travelerDetailsExit.td-close-simple:focus-visible,
 .face-traveler.is-details-open #travelerDetailsExit.td-close-simple:active {
-  transform: none !important;
+  transform: scale(1.18) !important;
 }
 
 /* —— Discuss / Clerk buttons: flat white + tan rim + green type + scale 1.25 ——
@@ -17386,7 +17387,7 @@ body[data-tcard="luis"] #panel-speak #clerkLoadMemoryBtn {
   max-width: 2.55rem !important;
   max-height: 2.55rem !important;
   /* ONLY scale 25% */
-  transform: none !important;
+  transform: scale(1.25) !important;
   transform-origin: center center !important;
   -webkit-transform-origin: center center !important;
   background: #ffffff !important;
@@ -17416,7 +17417,7 @@ body[data-tcard="luis"] #panel-speak #clerkLoadMemoryBtn {
 }
 .face-traveler .about-traveler-close.td-close-pad:hover,
 .face-traveler #aboutTravelerClose.td-close-pad:hover {
-  transform: none !important;
+  transform: scale(1.25) !important;
   top: 0 !important;
 }
 
@@ -17491,7 +17492,7 @@ body[data-tcard="luis"] #panel-speak #clerkLoadMemoryBtn {
   margin: 0 !important;
   width: 2.55rem !important;
   height: 2.55rem !important;
-  transform: none !important;
+  transform: scale(1.25) !important;
   transform-origin: center center !important;
   -webkit-transform-origin: center center !important;
   filter: none !important;
@@ -17658,250 +17659,4 @@ body[data-tcard="luis"] #panel-speak #clerkLoadMemoryBtn {
 .face-traveler button.td-close-pad:hover {
   transform: none !important;
   scale: 1 !important;
-}
-
-/* ===== UR CLOSE CLONE LOCK (final) =====
-   Single behavior for ALL info closes = Unity Resources #urCloseBtn.
-   Close is a direct child of the sheet/panel (not in flex head row).
-*/
-.about-traveler-sheet,
-.mu-drawer-sheet,
-.seal-explain,
-.traveler-details-host,
-.p2-panel-resources,
-.ur-home-chrome {
-  position: relative !important;
-}
-
-/* One close recipe — match Resources */
-.about-traveler-sheet > .td-close-simple.ur-close-simple,
-.mu-drawer-sheet > .td-close-simple.ur-close-simple,
-.seal-explain > .td-close-simple.ur-close-simple,
-.traveler-details-host > .td-close-simple.ur-close-simple,
-.traveler-details-host .td-close-simple.ur-close-simple,
-#aboutTravelerClose,
-#muStudyClose,
-#muCognitionClose,
-#muOpportunitiesClose,
-#muInvestorClose,
-#sealExplainClose,
-#travelerDetailsExit,
-#urCloseBtn,
-.p2-panel-resources #urCloseBtn,
-.ur-home-chrome #urCloseBtn {
-  position: absolute !important;
-  top: 0.55rem !important;
-  right: 0.55rem !important;
-  left: auto !important;
-  bottom: auto !important;
-  inset: 0.55rem 0.55rem auto auto !important;
-  display: grid !important;
-  place-items: center !important;
-  width: 2.55rem !important;
-  height: 2.55rem !important;
-  min-width: 2.55rem !important;
-  min-height: 2.55rem !important;
-  max-width: 2.55rem !important;
-  max-height: 2.55rem !important;
-  margin: 0 !important;
-  padding: 0 !important;
-  border-radius: 999px !important;
-  transform: none !important;
-  -webkit-transform: none !important;
-  translate: none !important;
-  scale: none !important;
-  float: none !important;
-  clear: none !important;
-  grid-column: auto !important;
-  grid-row: auto !important;
-  justify-self: end !important;
-  align-self: start !important;
-  z-index: 50 !important;
-  pointer-events: auto !important;
-  transition: opacity 0.12s ease !important;
-  animation: none !important;
-}
-
-#aboutTravelerClose:hover,
-#aboutTravelerClose:focus,
-#aboutTravelerClose:active,
-#muStudyClose:hover,
-#muStudyClose:focus,
-#muStudyClose:active,
-#muCognitionClose:hover,
-#muCognitionClose:focus,
-#muCognitionClose:active,
-#muOpportunitiesClose:hover,
-#muOpportunitiesClose:active,
-#muInvestorClose:hover,
-#muInvestorClose:active,
-#sealExplainClose:hover,
-#sealExplainClose:active,
-#travelerDetailsExit:hover,
-#travelerDetailsExit:active,
-#urCloseBtn:hover,
-#urCloseBtn:focus,
-#urCloseBtn:active,
-.about-traveler-sheet > .td-close-simple.ur-close-simple:hover,
-.mu-drawer-sheet > .td-close-simple.ur-close-simple:hover {
-  position: absolute !important;
-  top: 0.55rem !important;
-  right: 0.55rem !important;
-  left: auto !important;
-  bottom: auto !important;
-  inset: 0.55rem 0.55rem auto auto !important;
-  width: 2.55rem !important;
-  height: 2.55rem !important;
-  transform: none !important;
-  -webkit-transform: none !important;
-  translate: none !important;
-  scale: 1 !important;
-  opacity: 0.9 !important;
-}
-
-/* Head rows must not layout-position the close anymore */
-.about-traveler-head,
-.about-traveler-head--over,
-.mu-drawer-head,
-.ur-home-chrome {
-  display: block !important;
-}
-.about-traveler-head .td-close-simple,
-.mu-drawer-head .td-close-simple {
-  /* if any residual close left in head, still pin */
-  position: absolute !important;
-  top: 0.55rem !important;
-  right: 0.55rem !important;
-  left: auto !important;
-}
-
-/* ===== CLOSE HOVER JUMP KILL (2026-12-28) =====
-   Title centered; Close always right; NEVER moves on hover.
-   3-column grid: balance | title | close
-*/
-.about-traveler-head,
-.about-traveler-head--over,
-.seal-explain-head,
-.mu-drawer-head {
-  display: grid !important;
-  grid-template-columns: 2.55rem minmax(0, 1fr) 2.55rem !important;
-  align-items: center !important;
-  justify-items: stretch !important;
-  column-gap: 0.25rem !important;
-  position: relative !important;
-  width: 100% !important;
-  box-sizing: border-box !important;
-  transform: none !important;
-}
-
-.about-traveler-head-balance,
-.seal-explain-head-balance,
-.mu-drawer-head-balance {
-  display: block !important;
-  width: 2.55rem !important;
-  height: 1px !important;
-  grid-column: 1 !important;
-  visibility: hidden !important;
-  pointer-events: none !important;
-}
-
-.about-traveler-kicker,
-.about-traveler-head .about-traveler-kicker,
-#aboutTravelerTitle,
-.seal-explain-head .eyebrow,
-#sealExplainTitle,
-.mu-drawer-head .mu-drawer-kicker {
-  grid-column: 2 !important;
-  text-align: center !important;
-  margin: 0 !important;
-  width: auto !important;
-  max-width: 100% !important;
-  justify-self: center !important;
-  position: relative !important;
-  left: auto !important;
-  right: auto !important;
-  transform: none !important;
-}
-
-#aboutTravelerClose,
-#sealExplainClose,
-#muStudyClose,
-#muCognitionClose,
-#muOpportunitiesClose,
-#muInvestorClose,
-.about-traveler-head > .td-close-simple,
-.seal-explain-head > .td-close-simple,
-.mu-drawer-head > .td-close-simple {
-  grid-column: 3 !important;
-  justify-self: end !important;
-  align-self: center !important;
-  position: relative !important;
-  inset: auto !important;
-  top: auto !important;
-  right: auto !important;
-  left: auto !important;
-  bottom: auto !important;
-  float: none !important;
-  margin: 0 !important;
-  width: 2.55rem !important;
-  height: 2.55rem !important;
-  min-width: 2.55rem !important;
-  min-height: 2.55rem !important;
-  max-width: 2.55rem !important;
-  max-height: 2.55rem !important;
-  transform: none !important;
-  -webkit-transform: none !important;
-  translate: none !important;
-  scale: none !important;
-  order: initial !important;
-  transition: opacity 0.12s ease, background-color 0.12s ease, border-color 0.12s ease !important;
-  animation: none !important;
-  z-index: 5 !important;
-}
-
-#aboutTravelerClose:hover,
-#aboutTravelerClose:focus,
-#aboutTravelerClose:focus-visible,
-#aboutTravelerClose:active,
-#sealExplainClose:hover,
-#sealExplainClose:focus,
-#sealExplainClose:active,
-#muStudyClose:hover,
-#muStudyClose:focus,
-#muStudyClose:active,
-#muCognitionClose:hover,
-#muCognitionClose:focus,
-#muCognitionClose:active,
-#muOpportunitiesClose:hover,
-#muOpportunitiesClose:active,
-#muInvestorClose:hover,
-#muInvestorClose:active,
-.about-traveler-head > .td-close-simple:hover,
-.about-traveler-head > .td-close-simple:active,
-.seal-explain-head > .td-close-simple:hover,
-.seal-explain-head > .td-close-simple:active,
-.mu-drawer-head > .td-close-simple:hover,
-.mu-drawer-head > .td-close-simple:active {
-  grid-column: 3 !important;
-  justify-self: end !important;
-  position: relative !important;
-  inset: auto !important;
-  top: auto !important;
-  right: auto !important;
-  left: auto !important;
-  bottom: auto !important;
-  width: 2.55rem !important;
-  height: 2.55rem !important;
-  transform: none !important;
-  -webkit-transform: none !important;
-  translate: none !important;
-  scale: 1 !important;
-  margin: 0 !important;
-  opacity: 0.92 !important;
-}
-
-/* Kill absolute pin that pulled Close to panel corners / wrong side */
-.about-traveler-sheet > #aboutTravelerClose,
-.about-traveler-sheet > .td-close-simple {
-  position: relative !important;
 }

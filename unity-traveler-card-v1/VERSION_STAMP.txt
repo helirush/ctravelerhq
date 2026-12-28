@@ -1,1 +1,1 @@
-2026-12-28T0335Z close-inline-pin
+2026-12-28T0340Z restore-front-info-close-only
