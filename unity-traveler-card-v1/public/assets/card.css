@@ -19217,3 +19217,15 @@ body[data-tcard="luis"] .ue-rev-mark {
   letter-spacing: 0.02em !important;
   white-space: nowrap !important;
 }
+
+/* ===== Rev stamp: nudge LEFT (in from right edge) ===== */
+body[data-tcard="luis"] .ue-panel-foot .ue-rev-mark,
+body[data-tcard="luis"] .ue-rev-mark {
+  position: relative !important;
+  left: auto !important;
+  right: 0 !important;
+  margin-right: 6px !important; /* was ~2px; more left clearance */
+  transform: translateX(-4px) !important; /* additional nudge left */
+  -webkit-transform: translateX(-4px) !important;
+  white-space: nowrap !important;
+}
