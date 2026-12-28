@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><title>desk probe</title></head>
+<body>
+<pre id="out">loading…</pre>
+<iframe id="f" src="./" style="width:390px;height:780px;border:1px solid #333"></iframe>
+<script>
+function log(s){ document.getElementById('out').textContent += s + "\n"; }
+setTimeout(function(){
+  try {
+    var w = document.getElementById('f').contentWindow;
+    var d = w.document;
+    log("hold=" + typeof w.__tcardPrivateHold);
+    log("ws=" + typeof w.__cteWorkspace);
+    var root = d.getElementById('wsRoot');
+    log("root before=" + !!root + " hidden=" + (root&&root.hidden));
+    if (w.__tcardPrivateHold) w.__tcardPrivateHold.forceOpen();
+    root = d.getElementById('wsRoot');
+    var cs = w.getComputedStyle(root);
+    var r = root.getBoundingClientRect();
+    var card = d.getElementById('card');
+    var cr = card.getBoundingClientRect();
+    log(JSON.stringify({
+      hidden: root.hidden,
+      className: root.className,
+      display: cs.display,
+      visibility: cs.visibility,
+      opacity: cs.opacity,
+      zIndex: cs.zIndex,
+      position: cs.position,
+      overflow: cs.overflow,
+      transform: cs.transform,
+      bg: cs.backgroundColor,
+      rect: {x:r.x,y:r.y,w:r.width,h:r.height,top:r.top,left:r.left},
+      cardRect: {w:cr.width,h:cr.height},
+      parent: root.parentElement && root.parentElement.id,
+      parentOverflow: w.getComputedStyle(root.parentElement).overflow,
+      parentPos: w.getComputedStyle(root.parentElement).position,
+      homeHidden: d.getElementById('wsHome') && d.getElementById('wsHome').hidden,
+      bodyKids: root.querySelector('.ws-body') && root.querySelector('.ws-body').children.length
+    }, null, 2));
+  } catch(e) {
+    log("ERR " + e + " " + e.stack);
+  }
+}, 3000);
+</script>
+</body></html>

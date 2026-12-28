@@ -8,7 +8,7 @@
     var root = document.getElementById("wsRoot");
     var card = document.getElementById("card");
     if (!root) return;
-    if (root.hidden) return;
+    if (root.hidden && !root.classList.contains("is-open")) return;
     // Force full cover of card interior (inside gold rim) — placeholder may be blank but shell fills
     var set = function (prop, val) { root.style.setProperty(prop, val, "important"); };
     set("position", "absolute");
@@ -24,12 +24,13 @@
     set("min-width", "0");
     set("min-height", "0");
     set("margin", "0");
-    set("transform", "none");
+    set("transform", "scale(0.97)");
+    set("transform-origin", "center center");
     set("box-sizing", "border-box");
     set("overflow", "hidden");
     set("border-radius", "14px");
     set("border", "1.5px solid #c7a24a");
-    set("background", "#f3ead8");
+    set("background", "#f4efe4");
     set("z-index", "80");
     set("display", "flex");
     set("flex-direction", "column");
@@ -597,22 +598,41 @@
     var root = $("wsRoot");
     if (!root) return;
     root.hidden = true;
-    // fitDeskToCard sets display:flex !important — must clear or [hidden] cannot hide
+    root.classList.remove("is-open");
+    root.setAttribute("hidden", "");
     root.style.setProperty("display", "none", "important");
+    root.style.setProperty("visibility", "hidden", "important");
+    root.style.setProperty("pointer-events", "none", "important");
   }
 
   function showDeskShell() {
     var root = $("wsRoot");
     if (!root) return;
+    var card = $("card") || document.querySelector(".card");
+    try {
+      if (card && root.parentElement !== card) card.appendChild(root);
+    } catch (eRep) {}
     root.hidden = false;
     try { root.removeAttribute("hidden"); } catch (eH) {}
-    root.style.setProperty("display", "flex", "important");
-    root.style.setProperty("visibility", "visible", "important");
-    root.style.setProperty("opacity", "1", "important");
-    root.style.setProperty("pointer-events", "auto", "important");
-    root.style.setProperty("z-index", "200", "important");
-    root.style.setProperty("position", "absolute", "important");
-    root.style.setProperty("inset", "10px", "important");
+    root.classList.add("is-open");
+    var set = function (prop, val) { root.style.setProperty(prop, val, "important"); };
+    set("display", "flex");
+    set("flex-direction", "column");
+    set("visibility", "visible");
+    set("opacity", "1");
+    set("pointer-events", "auto");
+    set("position", "absolute");
+    set("z-index", "300");
+    set("top", "0");
+    set("right", "5px");
+    set("bottom", "0");
+    set("left", "5px");
+    set("inset", "0 5px 0 5px");
+    set("width", "auto");
+    set("height", "100%");
+    set("background", "#f4efe4");
+    set("border", "0");
+    set("border-radius", "var(--radius, 22px)");
     try { fitDeskToCard(); } catch (e) {}
   }
 

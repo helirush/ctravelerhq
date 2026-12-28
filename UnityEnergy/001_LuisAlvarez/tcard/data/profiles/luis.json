@@ -18,7 +18,26 @@
     "exchange_label": "Exchange",
     "exchange_status": "inquiry_copy_paste_v1",
     "exchange_email": "luis@unityenergy.com",
-    "exchange_to_label": "Luis Alvarez & Agentic Partner Santiago"
+    "exchange_to_label": "Luis Alvarez & Agentic Partner Santiago",
+    "business": {
+      "label": "Company Business",
+      "phone": "+1 321 431 5322",
+      "phone_sub": "Unity Energy",
+      "email": "luis@unityenergy.com",
+      "email_sub": "Company email"
+    },
+    "personal": {
+      "label": "Personal",
+      "phone": "",
+      "show_phone": false,
+      "email": "lmalverez44@gmail.com",
+      "email_sub": "Human–agentic email · Luis & Santiago",
+      "status": "email_only",
+      "note": "Personal email only — also Santiago human-agentic lane; no personal phone on card."
+    },
+    "whatsapp": "https://wa.me/13214315322",
+    "whatsapp_label": "WhatsApp",
+    "layout": "stack_accounts"
   },
   "show_website_link": false,
   "agentic_partner": {

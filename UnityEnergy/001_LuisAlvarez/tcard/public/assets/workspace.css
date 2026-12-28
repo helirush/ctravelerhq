@@ -10,7 +10,7 @@
   z-index: 80;
   display: flex;
   flex-direction: column;
-  background: #f3ead8;
+  background: #f4efe4;
   color: #0f3d2c;
   font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
   overflow: hidden;
@@ -330,7 +330,7 @@
   z-index: 70 !important;
   display: flex !important;
   flex-direction: column !important;
-  background: #f3ead8 !important; /* soft tan like details sheet */
+  background: #f4efe4 !important; /* soft tan like details sheet */
   background-image: none !important;
   color: #0f3d2c !important;
   border: 1.5px solid #c7a24a !important; /* brand gold rim */
@@ -432,10 +432,10 @@
   -webkit-overflow-scrolling: touch !important;
   padding: 0.75rem 0.9rem 1.1rem !important;
   scrollbar-width: thin !important;
-  scrollbar-color: #9a7a32 #f3ead8 !important;
+  scrollbar-color: #9a7a32 #f4efe4 !important;
 }
 .ws-body::-webkit-scrollbar { width: 5px !important; }
-.ws-body::-webkit-scrollbar-track { background: #f3ead8 !important; }
+.ws-body::-webkit-scrollbar-track { background: #f4efe4 !important; }
 .ws-body::-webkit-scrollbar-thumb {
   background: #9a7a32 !important;
   border-radius: 999px !important;
@@ -580,7 +580,7 @@
 
 /* PIN gate — same tan/gold language */
 .ws-gate {
-  background: #f3ead8 !important;
+  background: #f4efe4 !important;
   color: #0f3d2c !important;
   border-radius: 14px !important;
 }
@@ -619,7 +619,7 @@ html body .stage .card #wsRoot,
   transform: none !important;
   border-radius: 14px !important;
   border: 1.5px solid #c7a24a !important;
-  background: #f3ead8 !important;
+  background: #f4efe4 !important;
   z-index: 80 !important;
   /* cover everything under the desk shell */
   display: flex !important;
@@ -712,4 +712,159 @@ html body .card #wsRoot #wsLockBtn {
 }
 .ws-root {
   /* keep shell clip, but exit may sit near top edge inside padding */
+}
+
+/* ===== desk-visible-is-open-1 ===== */
+html body .stage .card #wsRoot.ws-root.is-open,
+html body .card #wsRoot.is-open,
+html body #wsRoot.is-open,
+.card #wsRoot.is-open,
+#wsRoot.ws-root.is-open,
+#wsRoot.is-open {
+  display: flex !important;
+  flex-direction: column !important;
+  visibility: visible !important;
+  opacity: 1 !important;
+  pointer-events: auto !important;
+  position: absolute !important;
+  z-index: 300 !important;
+  top: 10px !important;
+  right: 10px !important;
+  bottom: 10px !important;
+  left: 10px !important;
+  width: auto !important;
+  height: auto !important;
+  background: #f4efe4 !important;
+  border: 1.5px solid #c7a24a !important;
+  border-radius: 14px !important;
+  overflow: hidden !important;
+}
+html body .stage .card #wsRoot.ws-root.is-open[hidden],
+#wsRoot.is-open[hidden] {
+  /* class wins over stale hidden attr */
+  display: flex !important;
+  visibility: visible !important;
+}
+
+/* ===== desk-gold-rim-match-1: same face fill as .p2-panel ===== */
+html body .stage .card #wsRoot.ws-root.is-open,
+html body .card #wsRoot.is-open,
+html body #wsRoot.is-open,
+.card #wsRoot.is-open,
+#wsRoot.ws-root.is-open,
+#wsRoot.is-open,
+.card > #wsRoot.ws-root,
+.card > #wsRoot,
+.card #wsRoot {
+  position: absolute !important;
+  inset: 0 !important;
+  top: 0 !important;
+  right: 0 !important;
+  bottom: 0 !important;
+  left: 0 !important;
+  width: 100% !important;
+  height: 100% !important;
+  max-width: none !important;
+  max-height: none !important;
+  min-width: 0 !important;
+  min-height: 0 !important;
+  margin: 0 !important;
+  transform: none !important;
+  box-sizing: border-box !important;
+  border: 0 !important;
+  border-radius: var(--radius, 22px) !important;
+  background: #f4efe4 !important;
+  box-shadow: none !important;
+  overflow: hidden !important;
+  z-index: 300 !important;
+}
+#wsRoot.is-open,
+#wsRoot.ws-root.is-open {
+  display: flex !important;
+  flex-direction: column !important;
+  visibility: visible !important;
+  opacity: 1 !important;
+  pointer-events: auto !important;
+}
+
+/* ===== desk-label-private-workspace-1 ===== */
+/* Kicker already reads Private Workspace in HTML (uppercase via CSS).
+   Nudge title block (Traveler Desk + subtitle) down 5px. */
+#wsRoot .ws-top > div:first-child #wsTitle,
+#wsRoot .ws-top #wsTitle,
+#wsRoot.is-open #wsTitle {
+  position: relative !important;
+  top: 5px !important;
+}
+#wsRoot .ws-top > div:first-child #wsSub,
+#wsRoot .ws-top #wsSub,
+#wsRoot.is-open #wsSub {
+  position: relative !important;
+  top: 5px !important;
+}
+
+/* ===== desk-scale-97-1: private workspace 3% smaller ===== */
+html body .stage .card #wsRoot.ws-root.is-open,
+html body .card #wsRoot.is-open,
+html body #wsRoot.is-open,
+.card #wsRoot.is-open,
+#wsRoot.ws-root.is-open,
+#wsRoot.is-open {
+  /* keep flush to gold rim geometry, then scale 97% from center */
+  inset: 0 !important;
+  top: 0 !important;
+  right: 0 !important;
+  bottom: 0 !important;
+  left: 0 !important;
+  width: 100% !important;
+  height: 100% !important;
+  transform: scale(0.97) !important;
+  -webkit-transform: scale(0.97) !important;
+  transform-origin: center center !important;
+  -webkit-transform-origin: center center !important;
+}
+
+/* ===== desk-narrow-lr-5px-1: -5px each side (3+2 gold) ===== */
+html body .stage .card #wsRoot.ws-root.is-open,
+html body .card #wsRoot.is-open,
+html body #wsRoot.is-open,
+.card #wsRoot.is-open,
+#wsRoot.ws-root.is-open,
+#wsRoot.is-open {
+  left: 5px !important;
+  right: 5px !important;
+  width: auto !important;
+  /* keep vertical flush + 97% scale from prior pass */
+  top: 0 !important;
+  bottom: 0 !important;
+  height: 100% !important;
+  inset: 0 5px 0 5px !important;
+}
+
+/* ===== desk-narrow-lr-5px-1: final L/R inset (3px prior + 2px gold) ===== */
+html body .stage .card #wsRoot.ws-root.is-open,
+html body .card #wsRoot.is-open,
+#wsRoot.is-open,
+.card #wsRoot.is-open {
+  left: 5px !important;
+  right: 5px !important;
+  inset: 0 5px 0 5px !important;
+  width: auto !important;
+}
+
+/* ===== desk-cream-no-pink-1: match traveler face cream ===== */
+html body .stage .card #wsRoot.ws-root.is-open,
+html body .card #wsRoot.is-open,
+#wsRoot.is-open,
+#wsRoot.ws-root,
+.card #wsRoot,
+.ws-root {
+  background: #f4efe4 !important;
+  background-color: #f4efe4 !important;
+  background-image: none !important;
+}
+#wsRoot .ws-body,
+#wsRoot.is-open .ws-body {
+  background: transparent !important;
+  background-color: transparent !important;
 }

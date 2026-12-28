@@ -1072,7 +1072,7 @@
     var aboutWeb = document.getElementById("aboutTravelerWeb");
     var INFO_HERO = {
       traveler: {
-        title: "About the traveler",
+        title: "About the contact",
         paragraphs: [
           "Luis has spent decades building expertise across telecommunications, national security and large-scale enterprise operations, including work with AT&T.",
           "Today, as COO of Unity Energy, he brings that experience to an enterprise focused on advancing industrial electrical energy and operational performance.",

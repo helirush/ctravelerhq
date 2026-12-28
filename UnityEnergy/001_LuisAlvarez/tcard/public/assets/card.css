@@ -268,7 +268,7 @@ body {
 
 /* legacy alias during transition */
 .face-back {
-  background: linear-gradient(180deg, #fbf8f0, #f3ecdd);
+  background: linear-gradient(180deg, #f4efe4, #f3ecdd);
   border: 1px solid rgba(31, 107, 74, 0.25);
   overflow-y: auto;
 }
@@ -545,7 +545,7 @@ button.ghost, .btn.ghost {
   inset: 0;
   z-index: 20;
   border-radius: var(--radius);
-  background: linear-gradient(180deg, #fbf8f0, #efe8d8);
+  background: linear-gradient(180deg, #f4efe4, #f4efe4);
   padding: 0.9rem 0.85rem 1rem;
   display: flex;
   flex-direction: column;
@@ -6536,7 +6536,7 @@ body {
 .face-traveler .corner-seal--right:hover::before,
 .face-traveler #cpSealBtn:focus-visible::before,
 .face-traveler #mxSealBtn:focus-visible::before {
-  background: #f3ead8 !important; /* slight tan */
+  background: #f4efe4 !important; /* slight tan */
   box-shadow:
     inset 0 1px 0 rgba(255, 255, 255, 0.75),
     0 0 0 0.5px rgba(201, 162, 74, 0.28) !important;
@@ -6714,7 +6714,7 @@ body {
 .face-traveler .traveler-details-btn:focus-visible,
 .face-traveler .traveler-action-btn:hover,
 .face-traveler .traveler-action-btn:focus-visible {
-  background: #f3ead8 !important; /* same slight tan as CP/MX disc hover */
+  background: #f4efe4 !important; /* same slight tan as CP/MX disc hover */
   background-image: none !important;
   border-color: var(--ue-rim, #f0e2a8) !important;
   box-shadow:
@@ -6770,7 +6770,7 @@ body {
 .face-traveler .traveler-details-btn:focus-visible,
 .face-traveler .traveler-action-btn:hover,
 .face-traveler .traveler-action-btn:focus-visible {
-  background: #f3ead8 !important; /* same slight tan as CP/MX disc hover */
+  background: #f4efe4 !important; /* same slight tan as CP/MX disc hover */
   background-image: none !important;
   border-color: var(--ue-rim, #f0e2a8) !important;
   box-shadow:
@@ -6842,7 +6842,7 @@ body {
 .face-traveler .traveler-details-btn:focus-visible,
 .face-traveler .traveler-action-btn:hover,
 .face-traveler .traveler-action-btn:focus-visible {
-  background: #f3ead8 !important;
+  background: #f4efe4 !important;
   background-image: none !important;
   border: 1.75px solid #8a7340 !important; /* darker gold-brown edge */
   box-shadow:
@@ -7104,9 +7104,9 @@ body {
    Layout: title block centered; sections left-justified with gold dividers. */
 .face-traveler.is-details-open .traveler-details-sheet,
 .face-traveler.is-details-open .traveler-details-sheet--hub {
-  background: #f3ead8 !important; /* soft tan — traveler family, not pink cream */
+  background: #f4efe4 !important; /* soft tan — traveler family, not pink cream */
   background-image: none !important;
-  background-color: #f3ead8 !important;
+  background-color: #f4efe4 !important;
   color: #0f3d2c !important; /* rich dark green */
   border: 1.5px solid #c7a24a !important; /* brand gold */
   box-shadow:
@@ -7283,7 +7283,7 @@ body {
 }
 .face-traveler.is-details-open .td-hub-btn:hover,
 .face-traveler.is-details-open .td-hub-btn:focus-visible {
-  background: #f3ead8 !important; /* tan hover */
+  background: #f4efe4 !important; /* tan hover */
   border-color: #8a7340 !important;
 }
 .face-traveler.is-details-open .td-hub-btn--ghost {
@@ -7667,7 +7667,7 @@ body {
   transform: none !important;
   border-radius: 14px !important;
   z-index: 80 !important;
-  background: #f3ead8 !important;
+  background: #f4efe4 !important;
 }
 
 /* ===== Desk EXIT 2× + hide lock (card.css) ===== */
@@ -7912,7 +7912,7 @@ body {
    - EXIT thumb top-left (scroll stays on the right)
 */
 .face-traveler.is-details-open {
-  background-color: #f3ead8 !important; /* match other panel field, not black gutter */
+  background-color: #f4efe4 !important; /* match other panel field, not black gutter */
   background-image: none !important;
   padding: 0 !important;
   overflow: hidden !important;
@@ -7994,7 +7994,7 @@ body {
   margin: 0 !important;
   border-radius: var(--radius, 22px) !important; /* match face / p2-panel corners */
   border: 1px solid rgba(31, 107, 74, 0.2) !important;
-  background: #f3ead8 !important;
+  background: #f4efe4 !important;
   background-image: none !important;
   box-shadow: none !important;
   padding: 0.75rem 0.85rem 0.95rem !important;
@@ -8202,7 +8202,7 @@ body {
 .face-traveler.is-details-open .td-hub-btn--ghost:focus-visible,
 .face-traveler.is-details-open #tdCopyLinkBtn:hover,
 .face-traveler.is-details-open #tdCopyLinkBtn:focus-visible {
-  background: #f3ead8 !important; /* face-pill tan hover */
+  background: #f4efe4 !important; /* face-pill tan hover */
   background-image: none !important;
   border-color: var(--ue-rim, #f0e2a8) !important;
   box-shadow:
@@ -8271,8 +8271,8 @@ body {
 .face-traveler.is-details-open .td-hub-actions #tdExchangeSaveBtn:focus-visible,
 .face-traveler.is-details-open .td-hub-actions #tdCopyLinkBtn:hover,
 .face-traveler.is-details-open .td-hub-actions #tdCopyLinkBtn:focus-visible {
-  background: #f3ead8 !important;
-  background-color: #f3ead8 !important;
+  background: #f4efe4 !important;
+  background-color: #f4efe4 !important;
   background-image: none !important;
   border: 1.75px solid #8a7340 !important; /* darker edge so they don't vanish */
   border-style: solid !important;
@@ -8296,7 +8296,7 @@ body {
 .face-traveler.is-details-open .td-hub-actions #tdCopyLinkBtn:focus-visible {
   border-style: solid !important;
   border-color: #8a7340 !important;
-  background: #f3ead8 !important;
+  background: #f4efe4 !important;
 }
 
 
@@ -8999,7 +8999,7 @@ body {
 }
 .ur-entry-card:hover,
 .ur-entry-card:focus-visible {
-  background: #f3ead8 !important;
+  background: #f4efe4 !important;
   border-color: #8a7340 !important;
   outline: none !important;
   box-shadow:
@@ -9894,7 +9894,7 @@ body {
 #panel-listen.ur-panel .mu-chapter-list .mu-ch-btn:hover,
 #panel-listen.ur-panel .mu-chapter-list .mu-ch-btn:focus-visible {
   transform: none !important; /* kill prior scale lift */
-  background: #f3ead8 !important; /* same tan as Resources / traveler pills */
+  background: #f4efe4 !important; /* same tan as Resources / traveler pills */
   border-color: #8a7340 !important;
   box-shadow:
     0 0 0 1px rgba(90, 70, 30, 0.22),
@@ -9908,7 +9908,7 @@ body {
 #panel-listen.ur-panel .mu-ch-btn.is-active,
 #panel-listen.ur-panel .mu-ch-btn[aria-pressed="true"] {
   transform: none !important;
-  background: #f3ead8 !important;
+  background: #f4efe4 !important;
   border-color: #8a7340 !important;
   box-shadow:
     0 0 0 1px rgba(90, 70, 30, 0.28),
@@ -10001,7 +10001,7 @@ body {
 #panel-listen.ur-panel .mu-ch-btn.is-active .mu-ch-num,
 #panel-listen.ur-panel .mu-ch-btn.is-selected .mu-ch-num {
   background:
-    radial-gradient(circle at 50% 32%, #fffef9 0%, #f3ead8 55%, #e2d0a8 100%) !important;
+    radial-gradient(circle at 50% 32%, #fffef9 0%, #f4efe4 55%, #e2d0a8 100%) !important;
   border-color: #8a7340 !important;
   color: #3d2f12 !important;
   transform: none !important;
@@ -10051,7 +10051,7 @@ body {
 #panel-listen.ur-panel #muCogDiscussClerkBtn:focus-visible,
 #panel-listen.ur-panel #muCogDiscussClerkBtnChapter:hover,
 #panel-listen.ur-panel #muCogDiscussClerkBtnChapter:focus-visible {
-  background: #f3ead8 !important; /* tan hover — Resources / face pills */
+  background: #f4efe4 !important; /* tan hover — Resources / face pills */
   border-color: #8a7340 !important;
   box-shadow:
     0 0 0 1px rgba(90, 70, 30, 0.28),
@@ -10742,12 +10742,12 @@ body {
 #panel-listen.ur-panel .mu-play:focus-visible,
 #panel-listen.ur-panel .mu-stop:focus-visible,
 #panel-listen.ur-panel .mu-nav-btn:focus-visible {
-  background: #f3ead8 !important;
+  background: #f4efe4 !important;
   border-color: #8a7340 !important;
   outline: none !important;
 }
 #panel-listen.ur-panel .mu-play[aria-pressed="true"] {
-  background: #f3ead8 !important;
+  background: #f4efe4 !important;
   border-color: #8a7340 !important;
 }
 #panel-listen.ur-panel .mu-transport-btn:disabled,
@@ -13814,7 +13814,7 @@ body {
       rgba(244, 239, 228, 0.92) 42%,
       rgba(232, 220, 196, 0.88) 72%,
       rgba(15, 61, 44, 0.14) 100%),
-    linear-gradient(180deg, #fffefb 0%, #f3ead8 55%, #e5d4b4 100%) !important;
+    linear-gradient(180deg, #fffefb 0%, #f4efe4 55%, #e5d4b4 100%) !important;
   background-color: #f7f0e2 !important;
   color: #0f3d2c !important; /* dark letters */
   border: 1.75px solid rgba(15, 61, 44, 0.55) !important;
@@ -13876,7 +13876,7 @@ body {
       #ffffff 40%,
       #fffefb 52%,
       #faf6ec 64%,
-      #f3ead8 78%,
+      #f4efe4 78%,
       #ebe0c8 90%,
       #e5d6b4 100%
     ) !important;
@@ -14149,7 +14149,7 @@ body[data-tcard="luis"] #clerkVoiceFrame {
 .face-traveler.is-details-open .td-hub-actions .td-hub-btn--primary:hover,
 .face-traveler.is-details-open .td-hub-actions .td-hub-btn--ghost:hover,
 .face-traveler.is-details-open .td-hub-actions #tdCopyLinkBtn:hover {
-  background: #f3ead8 !important;
+  background: #f4efe4 !important;
   border-color: #0a2e22 !important;
   border-style: solid !important;
   color: #0f3d2c !important;
@@ -15127,7 +15127,7 @@ button.td-close-pad::before,
   border: 1.75px solid #0f3d2c !important;
   border-style: solid !important;
   border-color: #0f3d2c !important;
-  background: #f3ead8 !important;
+  background: #f4efe4 !important;
   color: #0f3d2c !important;
   box-shadow:
     0 0 0 1px rgba(15, 61, 44, 0.22),
@@ -18886,7 +18886,7 @@ body[data-tcard="luis"] .p2-panel-speak.is-waiting #clerkSpeakPortrait {
 .face-traveler.is-details-open .td-action-open-btn:focus-visible,
 .face-traveler.is-details-open #tdActionOpenBtn:hover,
 .face-traveler.is-details-open #tdActionOpenBtn:focus-visible {
-  background: #f3ead8 !important;
+  background: #f4efe4 !important;
   border-color: #8a7340 !important;
   transform: none !important;
   scale: 1 !important;
@@ -19205,7 +19205,7 @@ body[data-tcard="luis"] .p2-panel-speak.is-waiting #clerkSpeakPortrait {
   order: 2 !important;
 }
 
-/* ===== Rev stamp v261228.2: +2px left clearance from right edge ===== */
+/* ===== Rev stamp v261228.3: +2px left clearance from right edge ===== */
 .ue-panel-foot .ue-rev-mark,
 .ue-panel-foot--hero .ue-rev-mark,
 .ue-panel-foot--in-sheet .ue-rev-mark,
@@ -19433,7 +19433,7 @@ html body #wsRoot.is-open,
   left: 10px !important;
   width: auto !important;
   height: auto !important;
-  background: #f3ead8 !important;
+  background: #f4efe4 !important;
   border: 1.5px solid #c7a24a !important;
   border-radius: 14px !important;
   overflow: hidden !important;
@@ -19508,80 +19508,191 @@ html body #wsRoot.is-open,
   pointer-events: auto !important;
 }
 
-/* ===== seal-pill-single-team-1 ===== */
-/* Single small hover pill: left CP = SINGLE, right MX = TEAMWORK */
+
+/* ===== desk-label-private-workspace-1 ===== */
+/* Kicker already reads Private Workspace in HTML (uppercase via CSS).
+   Nudge title block (Traveler Desk + subtitle) down 5px. */
+#wsRoot .ws-top > div:first-child #wsTitle,
+#wsRoot .ws-top #wsTitle,
+#wsRoot.is-open #wsTitle {
+  position: relative !important;
+  top: 5px !important;
+}
+#wsRoot .ws-top > div:first-child #wsSub,
+#wsRoot .ws-top #wsSub,
+#wsRoot.is-open #wsSub {
+  position: relative !important;
+  top: 5px !important;
+}
+
+/* ===== seal-two-stage-1 ===== */
+/* Immediate small pill: INDIVIDUALS / TEAMS
+   Delayed name chip (~650ms): Cognition Partner / Maxwellian Systems
+   No native title tooltips. */
 .face-traveler .corner-seal,
 .face-traveler #cpSealBtn,
 .face-traveler #mxSealBtn {
   overflow: visible !important;
 }
 
+/* Kill old ::after text pills */
 .face-traveler .corner-seal::after,
 .face-traveler #cpSealBtn::after,
 .face-traveler #mxSealBtn::after {
+  content: none !important;
+  display: none !important;
+  opacity: 0 !important;
+  visibility: hidden !important;
+  width: 0 !important;
+  height: 0 !important;
+  font-size: 0 !important;
+}
+
+.face-traveler .corner-seal .seal-hover-pill,
+.face-traveler .corner-seal .seal-hover-name {
   position: absolute !important;
   left: 50% !important;
-  bottom: calc(100% + 6px) !important;
-  top: auto !important;
   right: auto !important;
+  top: auto !important;
+  white-space: nowrap !important;
+  pointer-events: none !important;
+  z-index: 55 !important;
+  box-sizing: border-box !important;
+  opacity: 0 !important;
+  visibility: hidden !important;
   transform: translateX(-50%) translateY(3px) !important;
   -webkit-transform: translateX(-50%) translateY(3px) !important;
-  white-space: nowrap !important;
-  padding: 0.22rem 0.58rem !important;
+}
+
+/* Stage 1 — small pill above seal, immediate */
+.face-traveler .corner-seal .seal-hover-pill {
+  bottom: calc(100% + 6px) !important;
+  padding: 0.2rem 0.55rem !important;
   border-radius: 999px !important;
-  border: 1px solid rgba(199, 162, 74, 0.8) !important;
+  border: 1px solid rgba(199, 162, 74, 0.85) !important;
   background: rgba(15, 61, 44, 0.96) !important;
   color: #f4efe3 !important;
   font-family: var(--font-ui), system-ui, -apple-system, "Segoe UI", sans-serif !important;
-  font-size: 0.56rem !important;
+  font-size: 0.54rem !important;
   font-weight: 800 !important;
   letter-spacing: 0.1em !important;
   line-height: 1 !important;
   text-transform: uppercase !important;
-  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.22) !important;
-  opacity: 0 !important;
-  visibility: hidden !important;
-  pointer-events: none !important;
-  z-index: 50 !important;
-  width: auto !important;
-  height: auto !important;
-  min-width: 0 !important;
-  max-width: none !important;
-  transition: opacity 0.14s ease, transform 0.14s ease, visibility 0.14s ease !important;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2) !important;
+  transition: opacity 0.12s ease, transform 0.12s ease, visibility 0.12s ease !important;
+  transition-delay: 0s !important;
 }
 
-.face-traveler .corner-seal--left::after,
-.face-traveler #cpSealBtn::after {
-  content: "SINGLE" !important;
-  display: block !important;
+/* Stage 2 — name label, delayed */
+.face-traveler .corner-seal .seal-hover-name {
+  bottom: calc(100% + 2.05rem) !important; /* stacked above the pill */
+  padding: 0.28rem 0.62rem !important;
+  border-radius: 8px !important;
+  border: 1px solid rgba(199, 162, 74, 0.55) !important;
+  background: rgba(8, 28, 20, 0.94) !important;
+  color: #f4efe3 !important;
+  font-family: var(--font-ui), system-ui, -apple-system, "Segoe UI", sans-serif !important;
+  font-size: 0.62rem !important;
+  font-weight: 700 !important;
+  letter-spacing: 0.02em !important;
+  line-height: 1.15 !important;
+  text-transform: none !important;
+  box-shadow: 0 6px 14px rgba(0, 0, 0, 0.22) !important;
+  transition: opacity 0.18s ease, transform 0.18s ease, visibility 0.18s ease !important;
+  transition-delay: 0s !important;
 }
 
-.face-traveler .corner-seal--right::after,
-.face-traveler #mxSealBtn::after {
-  content: "TEAMWORK" !important;
-  display: block !important;
-}
-
-.face-traveler .corner-seal:hover::after,
-.face-traveler .corner-seal:focus-visible::after,
-.face-traveler #cpSealBtn:hover::after,
-.face-traveler #cpSealBtn:focus-visible::after,
-.face-traveler #mxSealBtn:hover::after,
-.face-traveler #mxSealBtn:focus-visible::after {
+.face-traveler .corner-seal:hover .seal-hover-pill,
+.face-traveler .corner-seal:focus-visible .seal-hover-pill {
   opacity: 1 !important;
   visibility: visible !important;
   transform: translateX(-50%) translateY(0) !important;
   -webkit-transform: translateX(-50%) translateY(0) !important;
+  transition-delay: 0s !important;
 }
 
-/* Never show long product-name chips anymore */
-.face-traveler .corner-seal[data-seal-label]::before {
-  /* keep gold pad ::before if present; do not use for text */
+.face-traveler .corner-seal:hover .seal-hover-name,
+.face-traveler .corner-seal:focus-visible .seal-hover-name {
+  opacity: 1 !important;
+  visibility: visible !important;
+  transform: translateX(-50%) translateY(0) !important;
+  -webkit-transform: translateX(-50%) translateY(0) !important;
+  transition-delay: 0.65s !important; /* delayed second label */
 }
 
-.face-traveler.is-details-open .corner-seal::after,
-.face-traveler.is-about-open .corner-seal::after,
-.face-traveler.is-action-open .corner-seal::after {
+.face-traveler.is-details-open .seal-hover-pill,
+.face-traveler.is-details-open .seal-hover-name,
+.face-traveler.is-about-open .seal-hover-pill,
+.face-traveler.is-about-open .seal-hover-name,
+.face-traveler.is-action-open .seal-hover-pill,
+.face-traveler.is-action-open .seal-hover-name {
   opacity: 0 !important;
   visibility: hidden !important;
+  transition-delay: 0s !important;
+}
+
+/* ===== desk-scale-97-1: private workspace 3% smaller ===== */
+html body .stage .card #wsRoot.ws-root.is-open,
+html body .card #wsRoot.is-open,
+html body #wsRoot.is-open,
+.card #wsRoot.is-open,
+#wsRoot.ws-root.is-open,
+#wsRoot.is-open {
+  /* keep flush to gold rim geometry, then scale 97% from center */
+  inset: 0 !important;
+  top: 0 !important;
+  right: 0 !important;
+  bottom: 0 !important;
+  left: 0 !important;
+  width: 100% !important;
+  height: 100% !important;
+  transform: scale(0.97) !important;
+  -webkit-transform: scale(0.97) !important;
+  transform-origin: center center !important;
+  -webkit-transform-origin: center center !important;
+}
+
+/* ===== desk-narrow-lr-5px-1: -5px each side (3+2 gold) ===== */
+html body .stage .card #wsRoot.ws-root.is-open,
+html body .card #wsRoot.is-open,
+html body #wsRoot.is-open,
+.card #wsRoot.is-open,
+#wsRoot.ws-root.is-open,
+#wsRoot.is-open {
+  left: 5px !important;
+  right: 5px !important;
+  width: auto !important;
+  /* keep vertical flush + 97% scale from prior pass */
+  top: 0 !important;
+  bottom: 0 !important;
+  height: 100% !important;
+  inset: 0 5px 0 5px !important;
+}
+
+/* ===== desk-narrow-lr-5px-1: final L/R inset (3px prior + 2px gold) ===== */
+html body .stage .card #wsRoot.ws-root.is-open,
+html body .card #wsRoot.is-open,
+#wsRoot.is-open,
+.card #wsRoot.is-open {
+  left: 5px !important;
+  right: 5px !important;
+  inset: 0 5px 0 5px !important;
+  width: auto !important;
+}
+
+/* ===== desk-cream-no-pink-1: match traveler face cream ===== */
+html body .stage .card #wsRoot.ws-root.is-open,
+html body .card #wsRoot.is-open,
+#wsRoot.is-open,
+#wsRoot.ws-root,
+.card #wsRoot,
+.ws-root {
+  background: #f4efe4 !important;
+  background-color: #f4efe4 !important;
+  background-image: none !important;
+}
+#wsRoot .ws-body,
+#wsRoot.is-open .ws-body {
+  background: transparent !important;
+  background-color: transparent !important;
 }
