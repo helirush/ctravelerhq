@@ -1829,9 +1829,9 @@ function postToTcardLive(type, payload) {
     try { resetTcardSpeakFirstFlags(); } catch (eR) {}
     bindTcardDirectLiveMessages(statusEl);
     if (tcardDirectLive.started) {
-      postToTcardLive("unlock_audio", {});
-      postToTcardLive("force_greeting", {});
-      if (statusEl) statusEl.textContent = "Professor is with you — speak when ready.";
+      postToTcardLive("unlock_audio", { reason: "reentry" });
+      postToTcardLive("force_greeting", { speak_first: true, forceRetry: true, allowAfterPresence: true, reason: "reentry" });
+      if (statusEl) statusEl.textContent = "Professor is welcoming you…";
       return Promise.resolve(true);
     }
     if (tcardDirectLive.starting) return Promise.resolve(false);
