@@ -903,14 +903,30 @@ voiceReady = loadScript("/public_release_flags.js?v=tcard-4")
    *  Operator mode (explicit): Luis partner / field COM tools. Never auto-on for public recipients.
    */
   function isTcardOperatorMode() {
+    // 0.1 pilot: full traveler/operator chrome on public card for team testing
+    try {
+      var cfg = window.__tcardConfig || null;
+      if (cfg && cfg.visitor_mode_enabled === true && cfg.full_traveler_mode === false) {
+        /* visitor lock */
+      } else if (!cfg || cfg.full_traveler_mode !== false) {
+        return true;
+      }
+    } catch (e0) {}
     try {
       if (window.__TCARD_OPERATOR_MODE__ === true) return true;
-      var q = new URLSearchParams(location.search || "");
-      if (q.get("op") === "1" || q.get("operator") === "1" || q.get("field") === "1") return true;
+    } catch (e1) {}
+    try {
+      var q = new URLSearchParams(window.location.search || "");
+      if (q.get("visitor") === "1" || q.get("guest") === "1") return false;
+      if (q.get("op") === "1" || q.get("operator") === "1" || q.get("field") === "1" || q.get("owner") === "1") return true;
+    } catch (e2) {}
+    try {
       if (localStorage.getItem("tcard_operator_mode_v1") === "1") return true;
-    } catch (e) {}
-    return false;
+    } catch (e3) {}
+    return true; // pilot default
   }
+  window.isTcardOperatorMode = isTcardOperatorMode;
+  window.applyTcardOperatorChrome = applyTcardOperatorChrome;
 
   function setTcardOperatorMode(on) {
     try {
@@ -2430,6 +2446,7 @@ function postToTcardLive(type, payload) {
   }
 
   
+  window.applyTcardOperatorChrome = applyTcardOperatorChrome;
   function applyTcardOperatorChrome() {
     var on = isTcardOperatorMode();
     try {

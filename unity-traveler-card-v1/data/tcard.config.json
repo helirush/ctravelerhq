@@ -59,5 +59,9 @@
       "dates": "January 6\u20139, 2027"
     },
     "desk_note": "Private Traveler Desk per COVE_COM_261224r1. Durable write = localStorage (+ optional desk_write_url)."
-  }
+  },
+  "full_traveler_mode": true,
+  "full_traveler_mode_note": "0.1 pilot testing: public card is FULL traveler/owner tools (Action, COM). Set false later for visitor eCard lock.",
+  "visitor_mode_enabled": false,
+  "visitor_mode_note": "Visitor-restricted eCard deferred until pilot testing complete."
 }

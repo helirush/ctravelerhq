@@ -575,6 +575,8 @@
         tcardConfig = cfg || {};
         window.__tcardConfig = tcardConfig;
         applyShareUrl(resolveShareUrl(tcardConfig), tcardConfig);
+        try { if (typeof applyTravelerActionGate === "function") applyTravelerActionGate(); } catch (eG) {}
+        try { if (typeof window.applyTcardOperatorChrome === "function") window.applyTcardOperatorChrome(); } catch (eC) {}
         const clerkA = document.getElementById("clerkWebsiteLink");
         if (clerkA) {
           // Unity website root HTTPS voice (same stack as Energy Field Story)
@@ -907,30 +909,35 @@
 
     // —— Traveler Action panel (Send tools) — owner only; visitors grayed ——
     function isTravelerActionOwner() {
+      // 0.1 pilot: FULL traveler tools on public card until visitor mode ships
+      try {
+        var cfg = window.__tcardConfig || tcardConfig || null;
+        if (cfg && cfg.visitor_mode_enabled === true && cfg.full_traveler_mode === false) {
+          // visitor lock active — fall through to gates
+        } else if (!cfg || cfg.full_traveler_mode !== false) {
+          return true; // default FULL traveler (testing with Luis team)
+        }
+      } catch (eCfg) {
+        return true;
+      }
       try {
         if (typeof window.isTcardOperatorMode === "function" && window.isTcardOperatorMode()) return true;
       } catch (e0) {}
       try {
         var q = new URLSearchParams(window.location.search || "");
         if (q.get("op") === "1" || q.get("owner") === "1" || q.get("action") === "1" || q.get("field") === "1") return true;
+        if (q.get("visitor") === "1" || q.get("guest") === "1") return false;
       } catch (e1) {}
       try {
         if (localStorage.getItem("tcard_operator_mode_v1") === "1") return true;
         if (localStorage.getItem("tcard_owner_action_v1") === "1") return true;
       } catch (e2) {}
-      // Local webmaster / LAN: treat as owner for build & QA
       try {
         var h = String(window.location.hostname || "");
         if (h === "localhost" || h === "127.0.0.1" || /^192\.168\./.test(h) || /^10\./.test(h)) return true;
       } catch (e3) {}
-      return false;
+      return true; // pilot default full traveler
     }
-
-    var travelerActionPanel = document.getElementById("travelerActionPanel");
-    var tdActionOpenBtn = document.getElementById("tdActionOpenBtn");
-    var travelerActionClose = document.getElementById("travelerActionClose");
-    var tdActionVisitorNote = document.getElementById("tdActionVisitorNote");
-    var tdHubActionBar = document.getElementById("tdHubActionBar");
 
     function setActionPanelOpen(open) {
       if (!travelerActionPanel) return;
