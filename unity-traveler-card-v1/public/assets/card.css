@@ -14248,7 +14248,7 @@ button.td-close-pad:focus-visible,
 /* Don't fight absolute centering transforms on some closes — compose */
 .face-traveler.is-details-open #travelerDetailsExit.td-close-pad:hover,
 .face-traveler.is-details-open #travelerDetailsExit.td-close-pad:focus-visible {
-  transform: translateY(-50%) scale(1.25) !important;
+  transform: none !important;
 }
 
 
@@ -14367,8 +14367,7 @@ button.td-close-pad:focus-visible,
 #muExamplesClose:hover,
 .ur-close-pad:hover,
 .mu-drawer-close-pad:hover {
-  /* kill prior transform: scale(1.25) that dropped Y */
-  transform: none !important;
+  /* kill prior transform: none !important;
   filter: none !important;
 }
 /* TI close is centered with translateY(-50%) — must keep it on hover */
@@ -14484,7 +14483,7 @@ button.td-close-pad,
   top: 50% !important;
   right: 0 !important;
   /* keep translateY; scale together — no Y jump */
-  transform: translateY(-50%) scale(1.25) !important;
+  transform: none !important;
   transform-origin: center center !important;
   width: 2.55rem !important;
   height: 2.55rem !important;
@@ -14579,7 +14578,7 @@ button.td-close-pad,
 .face-traveler.is-details-open .td-info-head .td-close-pad:hover,
 .face-traveler.is-details-open .td-info-head .td-close-pad:focus-visible {
   /* same as phone: scale only, keep translateY so no hop */
-  transform: translateY(-50%) scale(1.25) !important;
+  transform: none !important;
   transform-origin: center center !important;
   width: 2.55rem !important;
   height: 2.55rem !important;
@@ -15925,7 +15924,7 @@ button.td-close-simple:active,
 }
 #panel-listen .mu-ex-viewer-bar #muExViewerClose:hover,
 #panel-listen .mu-ex-viewer-bar #muExViewerClose:active {
-  transform: scale(1.18) !important;
+  transform: none !important;
 }
 /* hide any leftover exit PNG inside simple close */
 .td-close-simple .panel-exit-btn-img,
@@ -17642,7 +17641,7 @@ body[data-tcard="luis"] #panel-speak #clerkLoadMemoryBtn {
   transform: none !important;
   -webkit-transform: none !important;
   translate: 0 0 !important;
-  scale: none !important;
+  scale: 1 !important;
   top: 10px !important;
   right: 10px !important;
   left: auto !important;
@@ -17658,7 +17657,7 @@ body[data-tcard="luis"] #panel-speak #clerkLoadMemoryBtn {
 .face-traveler .td-close-pad:hover,
 .face-traveler button.td-close-pad:hover {
   transform: none !important;
-  scale: none !important;
+  scale: 1 !important;
 }
 
 /* ===== UR CLOSE CLONE LOCK (final) =====
@@ -17756,7 +17755,7 @@ body[data-tcard="luis"] #panel-speak #clerkLoadMemoryBtn {
   transform: none !important;
   -webkit-transform: none !important;
   translate: none !important;
-  scale: none !important;
+  scale: 1 !important;
   opacity: 0.9 !important;
 }
 
@@ -17896,7 +17895,7 @@ body[data-tcard="luis"] #panel-speak #clerkLoadMemoryBtn {
   transform: none !important;
   -webkit-transform: none !important;
   translate: none !important;
-  scale: none !important;
+  scale: 1 !important;
   margin: 0 !important;
   opacity: 0.92 !important;
 }
