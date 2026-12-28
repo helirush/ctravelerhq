@@ -19585,3 +19585,19 @@ html body #wsRoot.is-open,
   opacity: 0 !important;
   visibility: hidden !important;
 }
+
+/* ===== desk-label-private-workspace-1 ===== */
+/* Kicker already reads Private Workspace in HTML (uppercase via CSS).
+   Nudge title block (Traveler Desk + subtitle) down 5px. */
+#wsRoot .ws-top > div:first-child #wsTitle,
+#wsRoot .ws-top #wsTitle,
+#wsRoot.is-open #wsTitle {
+  position: relative !important;
+  top: 5px !important;
+}
+#wsRoot .ws-top > div:first-child #wsSub,
+#wsRoot .ws-top #wsSub,
+#wsRoot.is-open #wsSub {
+  position: relative !important;
+  top: 5px !important;
+}
