@@ -17661,32 +17661,319 @@ body[data-tcard="luis"] #panel-speak #clerkLoadMemoryBtn {
   scale: 1 !important;
 }
 
-/* ===== Professor portrait down 25px (under controls) =====
-   Slide PNG down only. Controls stay put and paint above beard.
-   Head may clip at top of emerge frame. */
-.p2-panel-speak.is-waiting .clerk-emerge-frame,
-.p2-panel-speak.is-waiting #clerkEmergeFrame {
+/* ===== Professor portrait UNDER control band (Luis) =====
+   Prior top:N nudges lost to body[data-tcard=luis] rules that force
+   top:0 + transform:none. Win with equal/higher specificity + translateY.
+   Controls stay absolute/bottom; face slides down behind them. */
+body[data-tcard="luis"] #panel-speak.is-waiting .clerk-emerge-frame,
+body[data-tcard="luis"] #panel-speak.is-waiting #clerkEmergeFrame,
+body[data-tcard="luis"] .p2-panel-speak.is-waiting .clerk-emerge-frame {
   overflow: hidden !important;
-  position: relative !important;
   z-index: 1 !important;
+  /* keep face anchored toward lower half of frame */
+  align-items: flex-end !important;
+  justify-content: center !important;
+  padding-bottom: 0 !important;
 }
-.p2-panel-speak.is-waiting .clerk-speak-portrait,
-.p2-panel-speak.is-waiting #clerkSpeakPortrait,
-.p2-panel-speak.is-waiting .clerk-speak-portrait.is-present,
-.p2-panel-speak.is-waiting .clerk-speak-portrait.is-emerging,
-.p2-panel-speak.is-waiting .clerk-speak-build-canvas,
-.p2-panel-speak.is-waiting #clerkSpeakBuildCanvas {
+body[data-tcard="luis"] #panel-speak.is-waiting .clerk-speak-portrait,
+body[data-tcard="luis"] #panel-speak.is-waiting #clerkSpeakPortrait,
+body[data-tcard="luis"] #panel-speak.is-waiting .clerk-speak-portrait.is-present,
+body[data-tcard="luis"] #panel-speak.is-waiting .clerk-speak-portrait.is-emerging,
+body[data-tcard="luis"] #panel-speak.is-waiting .clerk-emerge-frame > #clerkSpeakPortrait,
+body[data-tcard="luis"] #panel-speak.is-waiting .clerk-emerge-frame > .clerk-speak-portrait,
+body[data-tcard="luis"] .p2-panel-speak.is-waiting #clerkSpeakPortrait {
   position: relative !important;
-  top: 25px !important; /* down 25px */
+  top: auto !important;
+  bottom: 0 !important;
+  left: 0 !important;
+  right: auto !important;
+  margin: 0 auto !important;
+  /* under controls: was 70px (too far) → up 50px = 20px */
+  transform: translateY(20px) !important;
+  -webkit-transform: translateY(20px) !important;
+  translate: 0 20px !important;
+  transform-origin: center bottom !important;
+  object-position: center 28% !important;
   z-index: 1 !important;
-  /* cancel layout push so bottom controls do not move */
-  margin-bottom: -25px !important;
+  pointer-events: none !important;
 }
-.p2-panel-speak.is-waiting .clerk-voice-wrap--over,
-.p2-panel-speak.is-waiting .clerk-voice-wrap,
-.p2-panel-speak.is-waiting .clerk-session-bar,
-.p2-panel-speak.is-waiting .clerk-notebooks,
-.p2-panel-speak.is-waiting .clerk-tap-hint {
+body[data-tcard="luis"] #panel-speak.is-waiting .clerk-voice-wrap,
+body[data-tcard="luis"] #panel-speak.is-waiting .clerk-voice-wrap--over,
+body[data-tcard="luis"] #panel-speak.is-waiting .clerk-session-bar,
+body[data-tcard="luis"] #panel-speak.is-waiting .clerk-notebooks,
+body[data-tcard="luis"] #panel-speak.is-waiting #clerkTapHint,
+body[data-tcard="luis"] #panel-speak.is-waiting .clerk-tap-hint {
+  z-index: 40 !important; /* always above beard / face */
+}
+
+/* ===== LinkedIn social clickable (Traveler Information) ===== */
+.face-traveler.is-details-open a.contact-social--linkedin,
+.face-traveler a.contact-social--linkedin,
+#contactListHub a.contact-social--linkedin,
+#contactList a.contact-social--linkedin {
+  pointer-events: auto !important;
+  cursor: pointer !important;
+  z-index: 8 !important;
+}
+.face-traveler.is-details-open a.contact-social--linkedin .contact-ico,
+.face-traveler a.contact-social--linkedin .contact-ico {
+  pointer-events: none !important; /* clicks hit the <a> */
+}
+
+/* ===== SPEAK WITH THE PROFESSOR title: +5px right (entrance) ===== */
+body[data-tcard="luis"] #panel-speak:not(.is-waiting) #clerkPanelTitle,
+body[data-tcard="luis"] #panel-speak:not(.is-waiting) .speak-eyebrow,
+body[data-tcard="luis"] #panel-speak:not(.is-waiting) .p2-panel-head .tcard-header-label {
   position: relative !important;
-  z-index: 30 !important; /* above portrait / beard */
+  left: 5px !important;
+  right: auto !important;
+  transform: none !important;
+  -webkit-transform: none !important;
+}
+
+/* ===== Maxwell entrance principle block: up 5px ===== */
+body[data-tcard="luis"] #panel-speak:not(.is-waiting) .mx-entrance-principle,
+body[data-tcard="luis"] #panel-speak .clerk-engage--maxwell-entrance .mx-entrance-principle {
+  position: relative !important;
+  top: -5px !important;
+  margin-top: 0 !important;
+}
+
+/* ===== Unity Resources home: Close up 5 · title right 8 · Learn up 3 ===== */
+body[data-tcard="luis"] #panel-listen #urCloseBtn,
+body[data-tcard="luis"] #panel-listen.ur-panel #urCloseBtn,
+body[data-tcard="luis"] #panel-listen #urCloseBtn.td-close-simple,
+body[data-tcard="luis"] #panel-listen #urCloseBtn.ur-close-simple {
+  top: 5px !important; /* was 10px stable seat → up 5 */
+  right: 10px !important;
+  left: auto !important;
+  bottom: auto !important;
+  inset: auto 10px auto auto !important;
+  transform: none !important;
+  -webkit-transform: none !important;
+}
+body[data-tcard="luis"] #panel-listen #urCloseBtn:hover,
+body[data-tcard="luis"] #panel-listen #urCloseBtn:focus-visible,
+body[data-tcard="luis"] #panel-listen #urCloseBtn:active {
+  top: 5px !important;
+  right: 10px !important;
+  left: auto !important;
+  transform: none !important;
+  -webkit-transform: none !important;
+  scale: 1 !important;
+}
+
+body[data-tcard="luis"] #panel-listen .ur-home-title,
+body[data-tcard="luis"] #panel-listen.ur-panel .ur-home-title,
+body[data-tcard="luis"] #panel-listen .ur-home-chrome .ur-home-title {
+  position: relative !important;
+  left: 8px !important; /* center “Resources” on panel */
+  right: auto !important;
+  transform: none !important;
+  text-align: center !important;
+}
+
+body[data-tcard="luis"] #panel-listen .ur-stack-kicker,
+body[data-tcard="luis"] #panel-listen .ur-entry-stack .ur-stack-kicker {
+  position: relative !important;
+  top: -3px !important; /* Learn and Discover up 3px */
+}
+
+/* ===== UR home chrome (title + Close): together right 5px ===== */
+body[data-tcard="luis"] #panel-listen .ur-home-chrome,
+body[data-tcard="luis"] #panel-listen.ur-panel .ur-home-chrome {
+  position: relative !important;
+  left: 5px !important;
+  right: auto !important;
+  transform: none !important;
+  -webkit-transform: none !important;
+  width: calc(100% - 5px) !important;
+  box-sizing: border-box !important;
+}
+
+/* ===== UR Close also +5px right with title chrome (absolute seat) ===== */
+body[data-tcard="luis"] #panel-listen #urCloseBtn,
+body[data-tcard="luis"] #panel-listen.ur-panel #urCloseBtn,
+body[data-tcard="luis"] #panel-listen #urCloseBtn.td-close-simple,
+body[data-tcard="luis"] #panel-listen #urCloseBtn.ur-close-simple,
+body[data-tcard="luis"] #panel-listen #urCloseBtn:hover,
+body[data-tcard="luis"] #panel-listen #urCloseBtn:focus-visible,
+body[data-tcard="luis"] #panel-listen #urCloseBtn:active {
+  right: 5px !important; /* was 10; +5px toward right edge with title */
+  inset: auto 5px auto auto !important;
+}
+
+/* ===== UR chrome NUCLEAR: title+Close move as one (beat STABLE absolute) =====
+   STABLE INFO CLOSE pinned #urCloseBtn absolute to panel → chrome left:5 did nothing to Close.
+   Title width:100% + text-align:center made left:N nearly invisible.
+   Fix: close back in chrome grid; translateX whole chrome; title width:auto + translateX. */
+body[data-tcard="luis"] #panel-listen.ur-panel .ur-home-chrome,
+body[data-tcard="luis"] #panel-listen .ur-home-chrome {
+  display: grid !important;
+  grid-template-columns: 1fr auto !important;
+  grid-template-rows: auto !important;
+  align-items: center !important;
+  column-gap: 0.35rem !important;
+  position: relative !important;
+  left: 0 !important;
+  right: 0 !important;
+  width: calc(100% - 10px) !important;
+  max-width: calc(100% - 10px) !important;
+  margin-left: 0 !important;
+  margin-right: 0 !important;
+  padding-right: 0.35rem !important;
+  box-sizing: border-box !important;
+  /* together right 5px (and keep prior seat) */
+  transform: translateX(5px) !important;
+  -webkit-transform: translateX(5px) !important;
+  translate: 5px 0 !important;
+  z-index: 50 !important;
+}
+
+body[data-tcard="luis"] #panel-listen.ur-panel .ur-home-title,
+body[data-tcard="luis"] #panel-listen .ur-home-chrome .ur-home-title,
+body[data-tcard="luis"] #panel-listen .ur-home-title {
+  grid-column: 1 !important;
+  grid-row: 1 !important;
+  justify-self: center !important;
+  align-self: center !important;
+  width: auto !important;
+  max-width: 100% !important;
+  margin: 0 !important;
+  position: relative !important;
+  top: 27px !important;
+  left: 0 !important;
+  /* prior “center Resources” +8px on the text itself */
+  transform: translateX(8px) !important;
+  -webkit-transform: translateX(8px) !important;
+  translate: 8px 0 !important;
+  text-align: center !important;
+}
+
+body[data-tcard="luis"] #panel-listen.ur-panel #urCloseBtn,
+body[data-tcard="luis"] #panel-listen #urCloseBtn,
+body[data-tcard="luis"] #panel-listen #urCloseBtn.td-close-simple,
+body[data-tcard="luis"] #panel-listen #urCloseBtn.ur-close-simple,
+body[data-tcard="luis"] #panel-listen.ur-panel #urCloseBtn.td-close-simple,
+body[data-tcard="luis"] #panel-listen.ur-panel #urCloseBtn.ur-close-simple {
+  /* MUST beat STABLE absolute pin — stay in chrome grid so chrome translate moves Close */
+  position: relative !important;
+  inset: auto !important;
+  top: 5px !important; /* prior up-5 from 10 */
+  right: auto !important;
+  left: auto !important;
+  bottom: auto !important;
+  grid-column: 2 !important;
+  grid-row: 1 !important;
+  justify-self: end !important;
+  align-self: start !important;
+  margin: 0 !important;
+  transform: none !important;
+  -webkit-transform: none !important;
+  translate: none !important;
+  scale: 1 !important;
+  z-index: 51 !important;
+}
+
+body[data-tcard="luis"] #panel-listen.ur-panel #urCloseBtn:hover,
+body[data-tcard="luis"] #panel-listen.ur-panel #urCloseBtn:focus-visible,
+body[data-tcard="luis"] #panel-listen.ur-panel #urCloseBtn:active,
+body[data-tcard="luis"] #panel-listen #urCloseBtn:hover,
+body[data-tcard="luis"] #panel-listen #urCloseBtn:focus-visible,
+body[data-tcard="luis"] #panel-listen #urCloseBtn:active {
+  position: relative !important;
+  inset: auto !important;
+  top: 5px !important;
+  right: auto !important;
+  left: auto !important;
+  transform: none !important;
+  -webkit-transform: none !important;
+  scale: 1 !important;
+  translate: none !important;
+}
+
+/* ===== UR learn group up 5px + gold tapered divider before Examples ===== */
+body[data-tcard="luis"] #panel-listen .ur-learn-group,
+body[data-tcard="luis"] #panel-listen.ur-panel .ur-learn-group {
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: stretch !important;
+  gap: 0.792rem !important; /* match .ur-entry-stack */
+  width: 100% !important;
+  position: relative !important;
+  /* Learn and Discover + Unity Energy + Cognition Partner together up 5px */
+  top: -5px !important;
+  transform: translateY(-5px) !important;
+  -webkit-transform: translateY(-5px) !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  box-sizing: border-box !important;
+}
+/* keep stack gap between group cards */
+body[data-tcard="luis"] #panel-listen .ur-learn-group .ur-entry-card {
+  margin-left: auto !important;
+  margin-right: auto !important;
+}
+body[data-tcard="luis"] #panel-listen .ur-learn-group .ur-stack-kicker {
+  /* absorb prior lone kicker -3 into the group move */
+  top: 0 !important;
+}
+
+/* Gold highlight streak — mid gap, tapers both ends (same language as panel title streaks) */
+body[data-tcard="luis"] #panel-listen .ur-entry-divider,
+body[data-tcard="luis"] #panel-listen.ur-panel .ur-entry-divider {
+  display: flex !important;
+  justify-content: center !important;
+  align-items: center !important;
+  width: 100% !important;
+  margin: 0.55rem 0 0.35rem !important;
+  padding: 0 !important;
+  pointer-events: none !important;
+  flex: 0 0 auto !important;
+}
+body[data-tcard="luis"] #panel-listen .ur-entry-divider-line,
+body[data-tcard="luis"] #panel-listen.ur-panel .ur-entry-divider-line {
+  display: block !important;
+  width: 42% !important;
+  max-width: 7.25rem !important;
+  min-width: 4.5rem !important;
+  height: 1.5px !important;
+  border-radius: 2px !important;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(199, 162, 74, 0.15) 8%,
+    #c7a24a 22%,
+    #e2c878 50%,
+    #c7a24a 78%,
+    rgba(199, 162, 74, 0.15) 92%,
+    transparent 100%
+  ) !important;
+  box-shadow: 0 0 6px rgba(199, 162, 74, 0.35) !important;
+}
+
+/* ===== UR Work Examples: up 10px ===== */
+body[data-tcard="luis"] #panel-listen #muExamplesBtn.ur-entry-card,
+body[data-tcard="luis"] #panel-listen.ur-panel #muExamplesBtn,
+body[data-tcard="luis"] #panel-listen #muExamplesBtn {
+  position: relative !important;
+  top: 10px !important; /* was 20px → up 10 */
+}
+
+/* ===== UR divider gap half + Examples up another 10 ===== */
+body[data-tcard="luis"] #panel-listen .ur-entry-divider,
+body[data-tcard="luis"] #panel-listen.ur-panel .ur-entry-divider {
+  /* was ~0.55 / 0.35 → half space; line up 5px */
+  margin: 0.15rem 0 0.1rem !important;
+  position: relative !important;
+  top: -5px !important;
+  transform: none !important;
+  -webkit-transform: none !important;
+}
+body[data-tcard="luis"] #panel-listen #muExamplesBtn.ur-entry-card,
+body[data-tcard="luis"] #panel-listen.ur-panel #muExamplesBtn,
+body[data-tcard="luis"] #panel-listen #muExamplesBtn {
+  /* was 10 after first up-10; +10 more up → 0 */
+  top: 0 !important;
+  position: relative !important;
 }

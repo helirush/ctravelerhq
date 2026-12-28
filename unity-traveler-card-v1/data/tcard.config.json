@@ -2,7 +2,7 @@
   "version": "1.0",
   "product": "CTE",
   "tagline": "Let your enterprise travel with you.",
-  "public_base_url": "https://unityenergy.com",
+  "public_base_url": "https://cognitiontraveler.com",
   "public_base_url_note": "Canonical HTTPS origin for visitor QR. Luis stable path = /unity/luis/ (not localhost).",
   "public_share_url_luis": "https://unityenergy.com/unity/luis/",
   "stable_paths": {

@@ -169,7 +169,17 @@
   function renderRecipient(profile) {
     window.__tcardActiveProfile = profile;
     const brand = profile.brand_assets || {};
-    const contact = profile.public_contact || {};
+    const contact = Object.assign({}, profile.public_contact || {});
+    // Luis LinkedIn — always wire for Traveler Information panel
+    if (!contact.linkedin) {
+      var liLink = (profile.approved_links || []).find(function (L) {
+        return L && (L.id === "linkedin" || /linkedin/i.test(String(L.href || "") + String(L.label || "")));
+      });
+      contact.linkedin = (liLink && liLink.href) || "https://www.linkedin.com/in/luis-alvarez-183559";
+    }
+    if (String(profile.slug || profile.public_card_id || "").toLowerCase().indexOf("luis") >= 0) {
+      contact.linkedin = contact.linkedin || "https://www.linkedin.com/in/luis-alvarez-183559";
+    }
 
     setText("enterpriseLabel", brand.enterprise_label || "UNITY ENERGY");
     setText("enterpriseName", brand.enterprise_name || "Unity Traveler");
@@ -300,9 +310,32 @@
           a.className = "contact-link contact-social contact-social--" + kind;
           a.rel = "noopener noreferrer";
           a.setAttribute("aria-label", label);
+          // LinkedIn: never leave pending on Luis traveler card
+          if (kind === "linkedin" && !href) {
+            href = (contact && contact.linkedin) || "https://www.linkedin.com/in/luis-alvarez-183559";
+          }
           if (href) {
             a.href = href;
-            if (href.indexOf("http") === 0) a.target = "_blank";
+            a.title = label;
+            if (/^https?:/i.test(href)) {
+              a.target = "_blank";
+              a.setAttribute("data-external", "1");
+            }
+            a.style.pointerEvents = "auto";
+            a.style.cursor = "pointer";
+            // Ensure click opens even if a parent intercepts
+            a.addEventListener("click", function (ev) {
+              if (!a.href || a.href === "#" || a.classList.contains("is-pending")) return;
+              // allow default navigation; only stop if something else broke href
+              if (kind === "linkedin") {
+                try {
+                  if (!/^https?:/i.test(a.getAttribute("href") || "")) {
+                    ev.preventDefault();
+                    window.open("https://www.linkedin.com/in/luis-alvarez-183559", "_blank", "noopener,noreferrer");
+                  }
+                } catch (eLi) {}
+              }
+            }, true);
           } else {
             a.href = "#";
             a.classList.add("is-pending");
@@ -330,6 +363,19 @@
       if (!face || !hub) return;
       hub.innerHTML = face.innerHTML;
       hub.className = "contact-list contact-list--icons contact-list--details";
+      // Re-bind LinkedIn on Traveler Information hub (Luis)
+      try {
+        var liUrl = (contact && contact.linkedin) || "https://www.linkedin.com/in/luis-alvarez-183559";
+        hub.querySelectorAll("a.contact-social--linkedin").forEach(function (a) {
+          a.href = liUrl;
+          a.target = "_blank";
+          a.rel = "noopener noreferrer";
+          a.classList.remove("is-pending");
+          a.style.pointerEvents = "auto";
+          a.style.cursor = "pointer";
+          a.title = "Luis on LinkedIn";
+        });
+      } catch (eHubLi) {}
     })();
 
     const dest = document.getElementById("destinations");
@@ -709,7 +755,7 @@
       traveler: {
         title: "About the traveler",
         paragraphs: [
-          "Luis has spent decades building expertise across telecommunications, national security and large-scale enterprise operations, including work with AT&T and the National Security Agency.",
+          "Luis has spent decades building expertise across telecommunications, national security and large-scale enterprise operations, including work with AT&T.",
           "Today, as COO of Unity Energy, he brings that experience to an enterprise focused on advancing industrial electrical energy and operational performance.",
           "Working with Santiago, his Agentic Partner, Luis combines real-world judgment with persistent human-agentic reasoning to drive results and new discovery."
         ],
