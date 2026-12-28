@@ -19205,7 +19205,7 @@ body[data-tcard="luis"] .p2-panel-speak.is-waiting #clerkSpeakPortrait {
   order: 2 !important;
 }
 
-/* ===== Rev stamp v261228.1: +2px left clearance from right edge ===== */
+/* ===== Rev stamp v261228.2: +2px left clearance from right edge ===== */
 .ue-panel-foot .ue-rev-mark,
 .ue-panel-foot--hero .ue-rev-mark,
 .ue-panel-foot--in-sheet .ue-rev-mark,
@@ -19350,4 +19350,70 @@ body[data-tcard="luis"] #muExViewerClose {
 .face-traveler .portrait-block.is-desk-holding .portrait-frame {
   outline: none !important;
   outline-offset: 0 !important;
+}
+
+/* ===== seal-hover-label-1: CP + Maxwellian hover names ===== */
+/* ::before is the gold pad; ::after is the hover label */
+.face-traveler .corner-seal,
+.face-traveler #cpSealBtn,
+.face-traveler #mxSealBtn {
+  overflow: visible !important;
+}
+
+.face-traveler .corner-seal::after,
+.face-traveler #cpSealBtn::after,
+.face-traveler #mxSealBtn::after {
+  content: attr(data-seal-label) !important;
+  position: absolute !important;
+  left: 50% !important;
+  top: calc(100% + 6px) !important;
+  transform: translateX(-50%) translateY(2px) !important;
+  -webkit-transform: translateX(-50%) translateY(2px) !important;
+  white-space: nowrap !important;
+  padding: 0.28rem 0.55rem !important;
+  border-radius: 999px !important;
+  border: 1px solid rgba(199, 162, 74, 0.65) !important;
+  background: rgba(15, 61, 44, 0.94) !important;
+  color: #f4efe3 !important;
+  font-family: var(--font-ui), system-ui, -apple-system, "Segoe UI", sans-serif !important;
+  font-size: 0.62rem !important;
+  font-weight: 700 !important;
+  letter-spacing: 0.04em !important;
+  line-height: 1.15 !important;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.18) !important;
+  opacity: 0 !important;
+  visibility: hidden !important;
+  pointer-events: none !important;
+  z-index: 40 !important;
+  transition: opacity 0.14s ease, transform 0.14s ease, visibility 0.14s ease !important;
+}
+
+.face-traveler .corner-seal--left::after,
+.face-traveler #cpSealBtn::after {
+  content: "Cognition Partner" !important;
+}
+
+.face-traveler .corner-seal--right::after,
+.face-traveler #mxSealBtn::after {
+  content: "Maxwellian Systems" !important;
+}
+
+.face-traveler .corner-seal:hover::after,
+.face-traveler .corner-seal:focus-visible::after,
+.face-traveler #cpSealBtn:hover::after,
+.face-traveler #cpSealBtn:focus-visible::after,
+.face-traveler #mxSealBtn:hover::after,
+.face-traveler #mxSealBtn:focus-visible::after {
+  opacity: 1 !important;
+  visibility: visible !important;
+  transform: translateX(-50%) translateY(0) !important;
+  -webkit-transform: translateX(-50%) translateY(0) !important;
+}
+
+/* Keep labels readable above portrait chrome; hide when details/about steal the face */
+.face-traveler.is-details-open .corner-seal::after,
+.face-traveler.is-about-open .corner-seal::after,
+.face-traveler.is-action-open .corner-seal::after {
+  opacity: 0 !important;
+  visibility: hidden !important;
 }
