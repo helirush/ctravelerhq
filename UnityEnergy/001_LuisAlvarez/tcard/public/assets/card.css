@@ -19204,3 +19204,16 @@ body[data-tcard="luis"] .p2-panel-speak.is-waiting #clerkSpeakPortrait {
 .face-traveler .td-hub-btn--stack .cta-pill-sub {
   order: 2 !important;
 }
+
+/* ===== Rev stamp v261228.1: +2px left clearance from right edge ===== */
+.ue-panel-foot .ue-rev-mark,
+.ue-panel-foot--hero .ue-rev-mark,
+.ue-panel-foot--in-sheet .ue-rev-mark,
+.ue-panel-foot--speak .ue-rev-mark,
+body[data-tcard="luis"] .ue-rev-mark {
+  position: relative !important;
+  right: 2px !important; /* slide 2px inward from right edge */
+  margin-right: 2px !important;
+  letter-spacing: 0.02em !important;
+  white-space: nowrap !important;
+}
