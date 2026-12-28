@@ -6,24 +6,33 @@
   }
 
   function openPrivateDesk() {
+    var root = $("wsRoot");
+    var card = $("card") || document.querySelector(".card");
+    if (!root) {
+      try { console.warn("[tCard] no #wsRoot"); } catch (e0) {}
+      return false;
+    }
+
+    /* CRITICAL: desk was nested under #clerkComPanel (overflow:hidden, 0×0).
+       Always mount as direct child of #card before showing. */
+    try {
+      if (card && root.parentElement !== card) {
+        card.appendChild(root);
+        console.info("[tCard] reparented #wsRoot under #card");
+      }
+    } catch (e1) {}
+
     try {
       if (window.__cteWorkspace && typeof window.__cteWorkspace.open === "function") {
         window.__cteWorkspace.open();
       }
-    } catch (e0) {}
-
-    var root = $("wsRoot");
-    if (!root) {
-      try { console.warn("[tCard] no #wsRoot"); } catch (e1) {}
-      return false;
-    }
+    } catch (e2) {}
 
     root.hidden = false;
-    try { root.removeAttribute("hidden"); } catch (e2) {}
+    try { root.removeAttribute("hidden"); } catch (e3) {}
     root.classList.add("is-open");
     root.setAttribute("aria-hidden", "false");
 
-    /* cssText cannot set !important reliably — use setProperty */
     var set = function (prop, val) {
       root.style.setProperty(prop, val, "important");
     };
@@ -39,19 +48,13 @@
     set("bottom", "10px");
     set("left", "10px");
     set("inset", "10px");
-    set("width", "auto");
-    set("height", "auto");
-    set("max-width", "none");
-    set("max-height", "none");
     set("background", "#f3ead8");
     set("border", "1.5px solid #c7a24a");
     set("border-radius", "14px");
     set("box-sizing", "border-box");
-    set("overflow", "hidden");
+    set("overflow", "auto");
 
-    /* Force real pixel box from the card — avoid 0×0 flex ghosts */
     try {
-      var card = document.getElementById("card") || document.querySelector(".card");
       if (card) {
         var r = card.getBoundingClientRect();
         if (r.width > 40 && r.height > 40) {
@@ -61,14 +64,13 @@
           set("min-height", Math.round(r.height - 20) + "px");
         }
       }
-    } catch (eSize) {}
+    } catch (e4) {}
 
     var body = root.querySelector(".ws-body");
     if (body) {
       body.style.setProperty("display", "block", "important");
       body.style.setProperty("flex", "1 1 auto", "important");
       body.style.setProperty("overflow", "auto", "important");
-      body.style.setProperty("min-height", "0", "important");
       body.style.setProperty("visibility", "visible", "important");
       body.style.setProperty("opacity", "1", "important");
     }
@@ -81,31 +83,26 @@
     var home = $("wsHome");
     if (home) {
       home.hidden = false;
-      try { home.removeAttribute("hidden"); } catch (e3) {}
+      try { home.removeAttribute("hidden"); } catch (e5) {}
       home.style.setProperty("display", "block", "important");
     }
     ["wsActivity", "wsDest", "wsNoteForm", "wsAddDestForm", "wsGuidance", "wsGate"].forEach(function (id) {
       var el = $(id);
       if (!el) return;
-      if (id === "wsGate") {
-        el.hidden = true;
-        return;
-      }
       el.hidden = true;
     });
 
     try {
       var cs = window.getComputedStyle(root);
+      var br = root.getBoundingClientRect();
       console.info("[tCard] private desk OPENED", {
+        parent: root.parentElement && root.parentElement.id,
         hidden: root.hidden,
         display: cs.display,
-        visibility: cs.visibility,
-        opacity: cs.opacity,
-        z: cs.zIndex,
-        w: cs.width,
-        h: cs.height,
+        w: br.width,
+        h: br.height,
       });
-    } catch (e4) {}
+    } catch (e6) {}
     return true;
   }
 

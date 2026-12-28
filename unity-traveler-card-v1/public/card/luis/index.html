@@ -17,14 +17,145 @@
   <meta property="og:title" content="Luis Alvarez · Unity Energy Traveler ID" />
   <meta property="og:description" content="Chief Operating Officer — Unity Energy. Let your enterprise travel with you." />
   <meta property="og:type" content="profile" />
-  <link rel="stylesheet" href="/unity-traveler-card-v1/public/assets/workspace.css?v=desk-visible-1" />
-  <link rel="stylesheet" href="/unity-traveler-card-v1/public/assets/card.css?v=desk-visible-2" />
+  <link rel="stylesheet" href="/unity-traveler-card-v1/public/assets/workspace.css?v=desk-reparent-2" />
+  <link rel="stylesheet" href="/unity-traveler-card-v1/public/assets/card.css?v=desk-reparent-2" />
   <link rel="stylesheet" href="/unity-traveler-card-v1/public/assets/com-panel.css?v=com-close-down3-1" />
   <link rel="stylesheet" href="/unity-traveler-card-v1/public/assets/close-stable.css?v=info-ur-look-1" />
 </head>
 <body data-tcard="luis">
   <main class="stage" aria-label="Unity Energy Traveler ID — Cognition Traveler Environment">
     <div class="card" id="card" data-face="gateway">
+
+      <!-- CTE Gate 2: Private Traveler Desk (COVE_COM_261224r1) -->
+      <div class="ws-root" id="wsRoot" hidden aria-label="Private Traveler Desk">
+        <div class="ws-gate" id="wsGate" hidden></div>
+
+        <div class="ws-top">
+          <div>
+            <div class="ws-kicker">Private Traveler Desk</div>
+            <div class="ws-title" id="wsTitle">Traveler Desk</div>
+            <div class="ws-sub" id="wsSub">Luis Alvarez · Santiago A.</div>
+          </div>
+          <div style="display:flex;gap:0.15rem">
+            <button type="button" class="panel-exit-btn ws-icon-btn" id="wsLockBtn" title="Exit desk" aria-label="Exit desk">
+              <img class="panel-exit-btn-img" src="/unity-traveler-card-v1/public/assets/brand/ExitButton-1798193288.png?v=exit-1798193288" alt="" width="40" height="40" decoding="async" />
+            </button>
+          </div>
+        </div>
+
+        <div class="ws-body">
+          <div class="ws-screen" id="wsHome">
+            <div class="ws-card ws-profile">
+              <div class="ws-kicker">Authenticated session</div>
+              <h3 id="wsProfileName">Luis Alvarez</h3>
+              <p id="wsProfileRole">COO · Unity Energy</p>
+              <p class="ws-agent">Agentic partner · <strong id="wsAgentName">Santiago A.</strong></p>
+            </div>
+
+            <div class="ws-card ws-assignment">
+              <div class="ws-kicker">Current Activities</div>
+              <h3 id="wsAssignTitle">CES 2027</h3>
+              <p id="wsAssignMeta">Las Vegas · January 6–9, 2027</p>
+              <p class="ws-assign-note">Private destinations, notes, and team guidance — not on the public card.</p>
+            </div>
+
+            <div class="ws-actions">
+              <button type="button" class="ws-btn ws-btn-primary" id="wsGoActivity">
+                <span class="ws-ico">◇</span>
+                <span class="ws-btn-copy"><strong>Open CES 2027</strong><em id="wsDestCount">Destinations</em></span>
+              </button>
+              <button type="button" class="ws-btn ws-btn-secondary" id="wsRefreshIntel">
+                <span class="ws-ico">↻</span>
+                <span class="ws-btn-copy"><strong>Refresh destinations</strong><em id="wsRefreshMeta">Import CES shortlist</em></span>
+              </button>
+              <button type="button" class="ws-btn ws-btn-secondary" id="wsAddDest">
+                <span class="ws-ico">+</span>
+                <span class="ws-btn-copy"><strong>Add unplanned destination</strong><em>Company not on list</em></span>
+              </button>
+              <button type="button" class="ws-btn ws-btn-ghost" id="wsGoEmergency">
+                <span class="ws-ico">☎</span>
+                <span class="ws-btn-copy"><strong>Emergency Department</strong><em>Call Mike &amp; Cove</em></span>
+              </button>
+            </div>
+            <p class="ws-sub" id="wsStatus" style="margin-top:0.85rem"></p>
+          </div>
+
+          <div class="ws-screen" id="wsActivity" hidden>
+            <button type="button" class="ws-btn ws-btn-ghost" id="wsBackHome">← Desk home</button>
+            <div class="ws-card" style="margin-top:0.45rem">
+              <div class="ws-kicker">Activity</div>
+              <h3 id="wsActivityTitle">CES 2027</h3>
+              <p id="wsActivityMeta" class="ws-sub">Destinations · notes · guidance</p>
+            </div>
+            <div class="ws-actions" style="margin-top:0.55rem">
+              <button type="button" class="ws-btn ws-btn-secondary" id="wsGoGuidance">
+                <span class="ws-ico">✎</span>
+                <span class="ws-btn-copy"><strong>Team Guidance</strong><em id="wsGuidanceCount">Private updates</em></span>
+              </button>
+            </div>
+            <ul class="ws-list" id="wsDestList"></ul>
+          </div>
+
+          <div class="ws-screen" id="wsDest" hidden>
+            <button type="button" class="ws-btn ws-btn-ghost" id="wsBackActivity">← Activity</button>
+            <div class="ws-card" style="margin-top:0.45rem">
+              <div class="ws-kicker">Destination</div>
+              <h3 id="wsDestName">Company</h3>
+              <p id="wsDestMeta" class="ws-sub"></p>
+              <p id="wsDestWhy" class="ws-assign-note"></p>
+            </div>
+            <div class="ws-actions" style="margin-top:0.55rem">
+              <button type="button" class="ws-btn ws-btn-primary" id="wsNewNote">
+                <span class="ws-ico">✎</span>
+                <span class="ws-btn-copy"><strong>New conversation note</strong><em id="wsNoteCount">0 notes</em></span>
+              </button>
+            </div>
+            <ul class="ws-list" id="wsNoteList"></ul>
+          </div>
+
+          <div class="ws-screen" id="wsNoteForm" hidden>
+            <button type="button" class="ws-btn ws-btn-ghost" id="wsBackDest">← Destination</button>
+            <div class="ws-field"><label for="wsNoteCompany">Company</label><input id="wsNoteCompany" readonly /></div>
+            <div class="ws-field"><label for="wsNoteContact">Contact name (optional)</label><input id="wsNoteContact" autocomplete="name" /></div>
+            <div class="ws-field">
+              <label for="wsNoteBody">Note · phone mic dictation OK</label>
+              <textarea id="wsNoteBody" placeholder="Observation / conversation · use keyboard mic"></textarea>
+            </div>
+            <div class="ws-field">
+              <label>Opportunity classifications (any combination)</label>
+              <div class="ws-check-row">
+                <label class="ws-check"><input type="checkbox" id="wsClassCustomer" /> Customer</label>
+                <label class="ws-check"><input type="checkbox" id="wsClassPartner" /> Partner</label>
+                <label class="ws-check"><input type="checkbox" id="wsClassInvestor" /> Investor</label>
+              </div>
+            </div>
+            <button type="button" class="ws-btn ws-btn-primary" id="wsSaveNote">Save note</button>
+            <p class="ws-sub" id="wsNoteStatus" style="margin-top:0.55rem"></p>
+          </div>
+
+          <div class="ws-screen" id="wsAddDestForm" hidden>
+            <button type="button" class="ws-btn ws-btn-ghost" id="wsBackHomeFromAdd">← Desk home</button>
+            <div class="ws-field"><label for="wsNewDestName">Company name</label><input id="wsNewDestName" /></div>
+            <div class="ws-field"><label for="wsNewDestBooth">Booth / hall (optional)</label><input id="wsNewDestBooth" /></div>
+            <div class="ws-field"><label for="wsNewDestNotes">Why / instructions</label><textarea id="wsNewDestNotes"></textarea></div>
+            <button type="button" class="ws-btn ws-btn-primary" id="wsSaveDest">Add destination</button>
+          </div>
+
+          <div class="ws-screen" id="wsGuidance" hidden>
+            <button type="button" class="ws-btn ws-btn-ghost" id="wsBackActivityFromG">← Activity</button>
+            <div class="ws-card" style="margin-top:0.45rem">
+              <div class="ws-kicker">Team Guidance</div>
+              <p class="ws-assign-note">Attributed private updates for this activity. Separate from destination notes.</p>
+            </div>
+            <div class="ws-field"><label for="wsGuidanceAuthor">Author</label><input id="wsGuidanceAuthor" placeholder="Name" /></div>
+            <div class="ws-field"><label for="wsGuidanceBody">Guidance</label><textarea id="wsGuidanceBody" placeholder="Team update for Luis"></textarea></div>
+            <div class="ws-field"><label for="wsGuidanceDest">Optional destination ID</label><input id="wsGuidanceDest" placeholder="ces-meatec" /></div>
+            <button type="button" class="ws-btn ws-btn-primary" id="wsSaveGuidance">Add guidance</button>
+            <ul class="ws-list" id="wsGuidanceList" style="margin-top:0.55rem"></ul>
+          </div>
+        </div>
+      </div>
+
       <!-- Front entry: Unity Traveler Hero -->
       <section class="face face-gateway face-front--cover face-gateway--hero" aria-label="Gateway" id="gatewayFace" data-layer="gateway">
         <img
@@ -604,146 +735,21 @@
       </aside>
 
       
-      <!-- CTE Gate 2: Private Traveler Desk (COVE_COM_261224r1) -->
-      <div class="ws-root" id="wsRoot" hidden aria-label="Private Traveler Desk">
-        <div class="ws-gate" id="wsGate" hidden></div>
-
-        <div class="ws-top">
-          <div>
-            <div class="ws-kicker">Private Traveler Desk</div>
-            <div class="ws-title" id="wsTitle">Traveler Desk</div>
-            <div class="ws-sub" id="wsSub">Luis Alvarez · Santiago A.</div>
-          </div>
-          <div style="display:flex;gap:0.15rem">
-            <button type="button" class="panel-exit-btn ws-icon-btn" id="wsLockBtn" title="Exit desk" aria-label="Exit desk">
-              <img class="panel-exit-btn-img" src="/unity-traveler-card-v1/public/assets/brand/ExitButton-1798193288.png?v=exit-1798193288" alt="" width="40" height="40" decoding="async" />
-            </button>
-          </div>
-        </div>
-
-        <div class="ws-body">
-          <div class="ws-screen" id="wsHome">
-            <div class="ws-card ws-profile">
-              <div class="ws-kicker">Authenticated session</div>
-              <h3 id="wsProfileName">Luis Alvarez</h3>
-              <p id="wsProfileRole">COO · Unity Energy</p>
-              <p class="ws-agent">Agentic partner · <strong id="wsAgentName">Santiago A.</strong></p>
-            </div>
-
-            <div class="ws-card ws-assignment">
-              <div class="ws-kicker">Current Activities</div>
-              <h3 id="wsAssignTitle">CES 2027</h3>
-              <p id="wsAssignMeta">Las Vegas · January 6–9, 2027</p>
-              <p class="ws-assign-note">Private destinations, notes, and team guidance — not on the public card.</p>
-            </div>
-
-            <div class="ws-actions">
-              <button type="button" class="ws-btn ws-btn-primary" id="wsGoActivity">
-                <span class="ws-ico">◇</span>
-                <span class="ws-btn-copy"><strong>Open CES 2027</strong><em id="wsDestCount">Destinations</em></span>
-              </button>
-              <button type="button" class="ws-btn ws-btn-secondary" id="wsRefreshIntel">
-                <span class="ws-ico">↻</span>
-                <span class="ws-btn-copy"><strong>Refresh destinations</strong><em id="wsRefreshMeta">Import CES shortlist</em></span>
-              </button>
-              <button type="button" class="ws-btn ws-btn-secondary" id="wsAddDest">
-                <span class="ws-ico">+</span>
-                <span class="ws-btn-copy"><strong>Add unplanned destination</strong><em>Company not on list</em></span>
-              </button>
-              <button type="button" class="ws-btn ws-btn-ghost" id="wsGoEmergency">
-                <span class="ws-ico">☎</span>
-                <span class="ws-btn-copy"><strong>Emergency Department</strong><em>Call Mike &amp; Cove</em></span>
-              </button>
-            </div>
-            <p class="ws-sub" id="wsStatus" style="margin-top:0.85rem"></p>
-          </div>
-
-          <div class="ws-screen" id="wsActivity" hidden>
-            <button type="button" class="ws-btn ws-btn-ghost" id="wsBackHome">← Desk home</button>
-            <div class="ws-card" style="margin-top:0.45rem">
-              <div class="ws-kicker">Activity</div>
-              <h3 id="wsActivityTitle">CES 2027</h3>
-              <p id="wsActivityMeta" class="ws-sub">Destinations · notes · guidance</p>
-            </div>
-            <div class="ws-actions" style="margin-top:0.55rem">
-              <button type="button" class="ws-btn ws-btn-secondary" id="wsGoGuidance">
-                <span class="ws-ico">✎</span>
-                <span class="ws-btn-copy"><strong>Team Guidance</strong><em id="wsGuidanceCount">Private updates</em></span>
-              </button>
-            </div>
-            <ul class="ws-list" id="wsDestList"></ul>
-          </div>
-
-          <div class="ws-screen" id="wsDest" hidden>
-            <button type="button" class="ws-btn ws-btn-ghost" id="wsBackActivity">← Activity</button>
-            <div class="ws-card" style="margin-top:0.45rem">
-              <div class="ws-kicker">Destination</div>
-              <h3 id="wsDestName">Company</h3>
-              <p id="wsDestMeta" class="ws-sub"></p>
-              <p id="wsDestWhy" class="ws-assign-note"></p>
-            </div>
-            <div class="ws-actions" style="margin-top:0.55rem">
-              <button type="button" class="ws-btn ws-btn-primary" id="wsNewNote">
-                <span class="ws-ico">✎</span>
-                <span class="ws-btn-copy"><strong>New conversation note</strong><em id="wsNoteCount">0 notes</em></span>
-              </button>
-            </div>
-            <ul class="ws-list" id="wsNoteList"></ul>
-          </div>
-
-          <div class="ws-screen" id="wsNoteForm" hidden>
-            <button type="button" class="ws-btn ws-btn-ghost" id="wsBackDest">← Destination</button>
-            <div class="ws-field"><label for="wsNoteCompany">Company</label><input id="wsNoteCompany" readonly /></div>
-            <div class="ws-field"><label for="wsNoteContact">Contact name (optional)</label><input id="wsNoteContact" autocomplete="name" /></div>
-            <div class="ws-field">
-              <label for="wsNoteBody">Note · phone mic dictation OK</label>
-              <textarea id="wsNoteBody" placeholder="Observation / conversation · use keyboard mic"></textarea>
-            </div>
-            <div class="ws-field">
-              <label>Opportunity classifications (any combination)</label>
-              <div class="ws-check-row">
-                <label class="ws-check"><input type="checkbox" id="wsClassCustomer" /> Customer</label>
-                <label class="ws-check"><input type="checkbox" id="wsClassPartner" /> Partner</label>
-                <label class="ws-check"><input type="checkbox" id="wsClassInvestor" /> Investor</label>
-              </div>
-            </div>
-            <button type="button" class="ws-btn ws-btn-primary" id="wsSaveNote">Save note</button>
-            <p class="ws-sub" id="wsNoteStatus" style="margin-top:0.55rem"></p>
-          </div>
-
-          <div class="ws-screen" id="wsAddDestForm" hidden>
-            <button type="button" class="ws-btn ws-btn-ghost" id="wsBackHomeFromAdd">← Desk home</button>
-            <div class="ws-field"><label for="wsNewDestName">Company name</label><input id="wsNewDestName" /></div>
-            <div class="ws-field"><label for="wsNewDestBooth">Booth / hall (optional)</label><input id="wsNewDestBooth" /></div>
-            <div class="ws-field"><label for="wsNewDestNotes">Why / instructions</label><textarea id="wsNewDestNotes"></textarea></div>
-            <button type="button" class="ws-btn ws-btn-primary" id="wsSaveDest">Add destination</button>
-          </div>
-
-          <div class="ws-screen" id="wsGuidance" hidden>
-            <button type="button" class="ws-btn ws-btn-ghost" id="wsBackActivityFromG">← Activity</button>
-            <div class="ws-card" style="margin-top:0.45rem">
-              <div class="ws-kicker">Team Guidance</div>
-              <p class="ws-assign-note">Attributed private updates for this activity. Separate from destination notes.</p>
-            </div>
-            <div class="ws-field"><label for="wsGuidanceAuthor">Author</label><input id="wsGuidanceAuthor" placeholder="Name" /></div>
-            <div class="ws-field"><label for="wsGuidanceBody">Guidance</label><textarea id="wsGuidanceBody" placeholder="Team update for Luis"></textarea></div>
-            <div class="ws-field"><label for="wsGuidanceDest">Optional destination ID</label><input id="wsGuidanceDest" placeholder="ces-meatec" /></div>
-            <button type="button" class="ws-btn ws-btn-primary" id="wsSaveGuidance">Add guidance</button>
-            <ul class="ws-list" id="wsGuidanceList" style="margin-top:0.55rem"></ul>
-          </div>
-        </div>
-      </div>
+      
 
       <aside class="seal-explain" id="sealExplain" hidden><div class="seal-explain-head"><span class="seal-explain-head-balance" aria-hidden="true"></span><div class="eyebrow" id="sealExplainTitle">Identity</div><button type="button" class="td-close-simple ur-close-simple" id="sealExplainClose" title="Close" aria-label="Close"><span class="td-close-label">Close</span></button></div><p class="meta" id="sealExplainBody"></p></aside>
-    </div>
+    
+
+      
+</div>
   </main>
   <script src="/unity-traveler-card-v1/public/assets/qrcode.min.js"></script>
   <script src="/unity-traveler-card-v1/public/assets/close-stable.js?v=info-ur-look-1"></script>
   <script src="/unity-traveler-card-v1/public/assets/card.js?v=full-traveler-01"></script>
   <script src="/unity-traveler-card-v1/public/assets/phase2.js?v=drawer-close-fix-1"></script>
-  <script src="/unity-traveler-card-v1/public/assets/phase3.js?v=desk-visible-2"></script>
+  <script src="/unity-traveler-card-v1/public/assets/phase3.js?v=desk-reparent-2"></script>
   <script src="/unity-traveler-card-v1/public/assets/phase3abc.js?v=full-traveler-01"></script>
-  <script src="/unity-traveler-card-v1/public/assets/workspace.js?v=desk-visible-2"></script>
+  <script src="/unity-traveler-card-v1/public/assets/workspace.js?v=desk-reparent-2"></script>
   <script>
     UnityTravelerCard.bootRecipient("luis").catch(function (err) {
       document.body.innerHTML = "<p style='color:#f4efe3;font-family:sans-serif;padding:2rem'>Card load error: " + String(err.message || err) + "</p>";

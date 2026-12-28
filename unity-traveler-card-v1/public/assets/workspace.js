@@ -607,6 +607,10 @@
   function showDeskShell() {
     var root = $("wsRoot");
     if (!root) return;
+    var card = $("card") || document.querySelector(".card");
+    try {
+      if (card && root.parentElement !== card) card.appendChild(root);
+    } catch (eRep) {}
     root.hidden = false;
     try { root.removeAttribute("hidden"); } catch (eH) {}
     root.classList.add("is-open");
