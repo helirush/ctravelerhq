@@ -1,6 +1,6 @@
 (function () {
   var HOLD_MS = 3000;
-  var MOVE_PX = 40;
+  var MOVE_PX = 36;
 
   function $(id) {
     return document.getElementById(id);
@@ -16,23 +16,46 @@
     );
   }
 
+  function forceWsVisible() {
+    var root = $("wsRoot");
+    if (!root) return false;
+    root.hidden = false;
+    try {
+      root.removeAttribute("hidden");
+    } catch (e0) {}
+    root.style.setProperty("display", "flex", "important");
+    root.style.setProperty("visibility", "visible", "important");
+    root.style.setProperty("opacity", "1", "important");
+    root.style.setProperty("pointer-events", "auto", "important");
+    root.style.setProperty("z-index", "95", "important");
+    return true;
+  }
+
   function openDesk() {
+    var opened = false;
     try {
       if (window.__cteWorkspace && typeof window.__cteWorkspace.open === "function") {
         window.__cteWorkspace.open();
-        return true;
-      }
-    } catch (e0) {}
-    try {
-      if (window.__tcardNav && typeof window.__tcardNav.showOwner === "function") {
-        window.__tcardNav.showOwner();
-        return true;
+        opened = true;
       }
     } catch (e1) {}
-    return false;
+    /* Always force shell visible — open() can no-op if API race */
+    if (forceWsVisible()) opened = true;
+    if (!opened) {
+      try {
+        if (window.__tcardNav && typeof window.__tcardNav.showOwner === "function") {
+          window.__tcardNav.showOwner();
+          opened = true;
+        }
+      } catch (e2) {}
+    }
+    try {
+      console.info("[tCard] private desk open", opened, !!$("wsRoot"), $("wsRoot") && !$("wsRoot").hidden);
+    } catch (e3) {}
+    return opened;
   }
 
-  function boot() {
+  function bootSeals() {
     var explain = $("sealExplain");
     function hideExplain() {
       if (explain) explain.hidden = true;
@@ -72,16 +95,17 @@
         openInfo(s.key);
       });
     });
+  }
 
-    /* Single hold target: portrait frame (not nested canvas/stage). */
+  function bootHold() {
     var surface =
+      $("deskHoldLayer") ||
       document.querySelector("#travelerFace .portrait-frame") ||
-      document.querySelector(".face-traveler .portrait-frame") ||
-      document.querySelector(".portrait-frame") ||
-      $("portraitStage");
+      $("portraitStage") ||
+      $("travelerPortrait");
 
     if (!surface) {
-      console.warn("[tCard] long-press: no portrait surface");
+      console.warn("[tCard] desk hold: no surface");
       return;
     }
 
@@ -89,127 +113,160 @@
     var holding = false;
     var sx = 0;
     var sy = 0;
-    var pid = null;
+    var armed = false;
 
-    function stop() {
-      holding = false;
-      pid = null;
+    function clearTimer() {
       if (timer) {
         clearTimeout(timer);
         timer = null;
       }
     }
 
+    function stopHold() {
+      holding = false;
+      armed = false;
+      clearTimer();
+    }
+
     function fire() {
       if (!holding) return;
-      stop();
+      holding = false;
+      clearTimer();
       if (overlaysOpen()) return;
       if (openDesk()) return;
       var n = 0;
       var id = setInterval(function () {
         n += 1;
-        if (openDesk() || n > 30) clearInterval(id);
-      }, 40);
+        if (openDesk() || n > 40) clearInterval(id);
+      }, 50);
     }
 
-    function down(ev) {
-      if (ev.isPrimary === false) return;
-      if (ev.button != null && ev.button !== 0) return;
+    function startHold(clientX, clientY) {
       if (overlaysOpen()) return;
-      var t = ev.target;
-      if (t && t.closest && t.closest(".corner-seal, #cpSealBtn, #mxSealBtn, #unitySealBtn")) return;
-
-      hideExplain();
-      stop();
+      stopHold();
       holding = true;
-      pid = ev.pointerId != null ? ev.pointerId : 1;
-      sx = ev.clientX;
-      sy = ev.clientY;
-      try {
-        surface.setPointerCapture(pid);
-      } catch (e) {}
+      armed = true;
+      sx = clientX || 0;
+      sy = clientY || 0;
       timer = setTimeout(fire, HOLD_MS);
     }
 
-    function move(ev) {
+    function moveHold(clientX, clientY) {
       if (!holding) return;
-      if (pid != null && ev.pointerId != null && ev.pointerId !== pid) return;
-      if (Math.abs(ev.clientX - sx) > MOVE_PX || Math.abs(ev.clientY - sy) > MOVE_PX) stop();
+      if (Math.abs(clientX - sx) > MOVE_PX || Math.abs(clientY - sy) > MOVE_PX) stopHold();
     }
 
-    function up(ev) {
-      if (pid != null && ev.pointerId != null && ev.pointerId !== pid) return;
-      try {
-        if (pid != null) surface.releasePointerCapture(pid);
-      } catch (e) {}
-      stop();
-    }
+    /* Pointer path */
+    surface.addEventListener(
+      "pointerdown",
+      function (ev) {
+        if (ev.isPrimary === false) return;
+        if (ev.button != null && ev.button !== 0) return;
+        try {
+          surface.setPointerCapture(ev.pointerId);
+        } catch (eCap) {}
+        startHold(ev.clientX, ev.clientY);
+      },
+      { passive: true }
+    );
+    surface.addEventListener(
+      "pointermove",
+      function (ev) {
+        moveHold(ev.clientX, ev.clientY);
+      },
+      { passive: true }
+    );
+    surface.addEventListener(
+      "pointerup",
+      function () {
+        stopHold();
+      },
+      { passive: true }
+    );
+    surface.addEventListener(
+      "pointercancel",
+      function () {
+        stopHold();
+      },
+      { passive: true }
+    );
 
-    surface.style.touchAction = "manipulation";
-    surface.style.webkitUserSelect = "none";
-    surface.style.userSelect = "none";
-    surface.style.webkitTouchCallout = "none";
-    surface.style.pointerEvents = "auto";
+    /* Touch path ALWAYS (iOS Safari long-press reliability) */
+    surface.addEventListener(
+      "touchstart",
+      function (ev) {
+        var t = ev.touches && ev.touches[0];
+        if (!t) return;
+        startHold(t.clientX, t.clientY);
+      },
+      { passive: true }
+    );
+    surface.addEventListener(
+      "touchmove",
+      function (ev) {
+        var t = ev.touches && ev.touches[0];
+        if (!t) return;
+        moveHold(t.clientX, t.clientY);
+      },
+      { passive: true }
+    );
+    surface.addEventListener(
+      "touchend",
+      function () {
+        stopHold();
+      },
+      { passive: true }
+    );
+    surface.addEventListener(
+      "touchcancel",
+      function () {
+        stopHold();
+      },
+      { passive: true }
+    );
 
-    surface.addEventListener("pointerdown", down, { passive: true });
-    surface.addEventListener("pointermove", move, { passive: true });
-    surface.addEventListener("pointerup", up, { passive: true });
-    surface.addEventListener("pointercancel", up, { passive: true });
+    /* Mouse fallback */
+    surface.addEventListener("mousedown", function (ev) {
+      if (ev.button !== 0) return;
+      startHold(ev.clientX, ev.clientY);
+    });
+    surface.addEventListener("mousemove", function (ev) {
+      moveHold(ev.clientX, ev.clientY);
+    });
+    surface.addEventListener("mouseup", function () {
+      stopHold();
+    });
+    surface.addEventListener("mouseleave", function () {
+      stopHold();
+    });
+
     surface.addEventListener("contextmenu", function (e) {
       e.preventDefault();
     });
 
-    /* Fallback path if Pointer Events missing */
-    if (!window.PointerEvent) {
-      var th = false;
-      var tsx = 0;
-      var tsy = 0;
-      var tt = null;
-      surface.addEventListener(
-        "touchstart",
-        function (ev) {
-          if (overlaysOpen()) return;
-          var p = ev.touches && ev.touches[0];
-          if (!p) return;
-          th = true;
-          tsx = p.clientX;
-          tsy = p.clientY;
-          if (tt) clearTimeout(tt);
-          tt = setTimeout(function () {
-            if (!th) return;
-            th = false;
-            holding = true;
-            fire();
-          }, HOLD_MS);
-        },
-        { passive: true }
-      );
-      surface.addEventListener(
-        "touchmove",
-        function (ev) {
-          if (!th) return;
-          var p = ev.touches && ev.touches[0];
-          if (!p) return;
-          if (Math.abs(p.clientX - tsx) > MOVE_PX || Math.abs(p.clientY - tsy) > MOVE_PX) {
-            th = false;
-            if (tt) clearTimeout(tt);
-            tt = null;
-          }
-        },
-        { passive: true }
-      );
-      surface.addEventListener(
-        "touchend",
-        function () {
-          th = false;
-          if (tt) clearTimeout(tt);
-          tt = null;
-        },
-        { passive: true }
-      );
-    }
+    try {
+      surface.style.touchAction = "none";
+      surface.style.webkitUserSelect = "none";
+      surface.style.userSelect = "none";
+      surface.style.webkitTouchCallout = "none";
+      surface.style.pointerEvents = "auto";
+    } catch (eSt) {}
 
-    window.__tcardPrivateHold = { holdMs: HOLD_MS, open: openDesk };
+    window.__tcardPrivateHold = {
+      holdMs: HOLD_MS,
+      open: openDesk,
+      surface: surface,
+      forceOpen: function () {
+        holding = true;
+        fire();
+      },
+    };
+    console.info("[tCard] private desk hold armed on", surface.id || surface.className, HOLD_MS + "ms");
+  }
+
+  function boot() {
+    bootSeals();
+    bootHold();
   }
 
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", boot);

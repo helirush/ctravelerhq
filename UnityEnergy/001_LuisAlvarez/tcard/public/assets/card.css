@@ -19417,3 +19417,54 @@ body[data-tcard="luis"] #muExViewerClose {
   opacity: 0 !important;
   visibility: hidden !important;
 }
+
+/* ===== desk-hold-layer-1 ===== */
+.face-traveler .portrait-frame {
+  position: relative !important;
+  overflow: visible !important;
+}
+.face-traveler .desk-hold-layer,
+.face-traveler #deskHoldLayer {
+  position: absolute !important;
+  inset: 0 !important;
+  z-index: 8 !important; /* above canvas/stage, BELOW corner seals */
+  pointer-events: auto !important;
+  touch-action: none !important;
+  -webkit-user-select: none !important;
+  user-select: none !important;
+  -webkit-touch-callout: none !important;
+  background: transparent !important;
+  border: 0 !important;
+  outline: none !important;
+  cursor: default !important;
+}
+.face-traveler .corner-seal,
+.face-traveler #cpSealBtn,
+.face-traveler #mxSealBtn {
+  z-index: 12 !important;
+  pointer-events: auto !important;
+}
+.face-traveler .portrait-stage,
+.face-traveler #portraitStage,
+.face-traveler #travelerPortrait {
+  pointer-events: none !important; /* hold layer owns presses */
+}
+/* name hit must not cover portrait */
+.face-traveler:not(.is-details-open):not(.is-about-open) #aboutTravelerHit,
+.face-traveler:not(.is-details-open):not(.is-about-open) .person-name-hit {
+  z-index: 4 !important;
+  max-height: 2.8rem !important;
+  height: 2.8rem !important;
+  top: auto !important;
+  bottom: 0 !important;
+}
+/* desk must show when unhidden */
+.card #wsRoot:not([hidden]),
+#wsRoot:not([hidden]),
+#wsRoot.ws-root:not([hidden]) {
+  display: flex !important;
+  visibility: visible !important;
+  opacity: 1 !important;
+  pointer-events: auto !important;
+  z-index: 95 !important;
+}
