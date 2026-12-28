@@ -36,6 +36,7 @@
     var set = function (prop, val) {
       root.style.setProperty(prop, val, "important");
     };
+    /* Match .p2-panel: fill card face to INSIDE of gold rim */
     set("display", "flex");
     set("flex-direction", "column");
     set("visibility", "visible");
@@ -43,28 +44,24 @@
     set("pointer-events", "auto");
     set("position", "absolute");
     set("z-index", "300");
-    set("top", "10px");
-    set("right", "10px");
-    set("bottom", "10px");
-    set("left", "10px");
-    set("inset", "10px");
-    set("background", "#f3ead8");
-    set("border", "1.5px solid #c7a24a");
-    set("border-radius", "14px");
+    set("top", "0");
+    set("right", "0");
+    set("bottom", "0");
+    set("left", "0");
+    set("inset", "0");
+    set("width", "100%");
+    set("height", "100%");
+    set("min-width", "0");
+    set("min-height", "0");
+    set("max-width", "none");
+    set("max-height", "none");
+    set("margin", "0");
+    set("background", "#f4efe4");
+    set("border", "0");
+    set("border-radius", "var(--radius, 22px)");
+    set("box-shadow", "none");
     set("box-sizing", "border-box");
-    set("overflow", "auto");
-
-    try {
-      if (card) {
-        var r = card.getBoundingClientRect();
-        if (r.width > 40 && r.height > 40) {
-          set("width", Math.round(r.width - 20) + "px");
-          set("height", Math.round(r.height - 20) + "px");
-          set("min-width", Math.round(r.width - 20) + "px");
-          set("min-height", Math.round(r.height - 20) + "px");
-        }
-      }
-    } catch (e4) {}
+    set("overflow", "hidden");
 
     var body = root.querySelector(".ws-body");
     if (body) {

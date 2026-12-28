@@ -622,11 +622,16 @@
     set("pointer-events", "auto");
     set("position", "absolute");
     set("z-index", "300");
-    set("top", "10px");
-    set("right", "10px");
-    set("bottom", "10px");
-    set("left", "10px");
-    set("background", "#f3ead8");
+    set("top", "0");
+    set("right", "0");
+    set("bottom", "0");
+    set("left", "0");
+    set("inset", "0");
+    set("width", "100%");
+    set("height", "100%");
+    set("background", "#f4efe4");
+    set("border", "0");
+    set("border-radius", "var(--radius, 22px)");
     try { fitDeskToCard(); } catch (e) {}
   }
 
