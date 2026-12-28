@@ -1,36 +1,6 @@
-/* INFO PANEL CLOSE ONLY — do not touch front traveler chrome, Resources, or desk */
-/* Targets: About traveler / seal explain (Luis, Unity, CP, Maxwellian info cards) */
+/* INFO CLOSE ONLY — About traveler + seal explain.
+   Look = Unity Resources cream/gold disc. No front-card rules. */
 
-#aboutTravelerPanel .about-traveler-head,
-#aboutTravelerPanel .about-traveler-head--over,
-#sealExplain .seal-explain-head {
-  position: relative !important;
-  display: block !important;
-  width: 100% !important;
-  box-sizing: border-box !important;
-  min-height: 2.75rem !important;
-  padding: 0.35rem 3.2rem !important;
-  transform: none !important;
-}
-
-#aboutTravelerPanel .about-traveler-head-balance,
-#sealExplain .seal-explain-head-balance {
-  display: none !important;
-}
-
-#aboutTravelerPanel #aboutTravelerTitle,
-#aboutTravelerPanel .about-traveler-kicker,
-#sealExplain #sealExplainTitle,
-#sealExplain .seal-explain-head .eyebrow {
-  display: block !important;
-  width: 100% !important;
-  text-align: center !important;
-  margin: 0 !important;
-  position: static !important;
-  transform: none !important;
-}
-
-/* Only these two close controls */
 #aboutTravelerClose,
 #sealExplainClose {
   position: absolute !important;
@@ -50,12 +20,30 @@
   display: grid !important;
   place-items: center !important;
   border-radius: 999px !important;
+  border: 1.5px solid #c7a24a !important;
+  background: radial-gradient(circle at 35% 30%, #fffef9 0%, #f6edd8 55%, #e8d9b0 100%) !important;
+  color: #3d2f12 !important;
+  box-shadow: none !important;
+  filter: none !important;
   float: none !important;
   transform: none !important;
   -webkit-transform: none !important;
   transition: none !important;
   animation: none !important;
   z-index: 100 !important;
+  appearance: none !important;
+  -webkit-appearance: none !important;
+}
+
+#aboutTravelerClose .td-close-label,
+#sealExplainClose .td-close-label {
+  color: #3d2f12 !important;
+  font-size: 0.58rem !important;
+  font-weight: 750 !important;
+  letter-spacing: 0.04em !important;
+  line-height: 1 !important;
+  background: transparent !important;
+  transform: none !important;
 }
 
 #aboutTravelerClose:hover,
@@ -72,7 +60,18 @@
   margin: 0 !important;
   width: 2.55rem !important;
   height: 2.55rem !important;
+  border: 1.5px solid #c7a24a !important;
+  background: radial-gradient(circle at 35% 30%, #fffef9 0%, #f6edd8 55%, #e8d9b0 100%) !important;
+  color: #3d2f12 !important;
+  box-shadow: none !important;
+  filter: none !important;
   transform: none !important;
   -webkit-transform: none !important;
   opacity: 1 !important;
+}
+
+#aboutTravelerPanel .about-traveler-head,
+#aboutTravelerPanel .about-traveler-head--over,
+#sealExplain .seal-explain-head {
+  position: relative !important;
 }
