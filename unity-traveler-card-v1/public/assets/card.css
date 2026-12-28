@@ -17567,3 +17567,96 @@ body[data-tcard="luis"] #panel-speak #clerkLoadMemoryBtn {
   border-color: rgba(31, 107, 74, 0.65) !important;
   color: #d8efe4 !important;
 }
+
+/* ===== STABLE INFO CLOSE (UR pattern — no jump) =====
+   Copy Unity Resources #urCloseBtn behavior onto ALL info/drawer closes.
+   Kill hover scale/translate that made Close leap across the card.
+   Size locked (~+25% feel via 2.55rem pad), transform always none.
+*/
+.card .td-close-simple,
+.face-traveler .td-close-simple,
+.p2-panel .td-close-simple,
+.about-traveler-panel .td-close-simple,
+.mu-drawer-host .td-close-simple,
+.seal-explain .td-close-simple,
+#aboutTravelerClose,
+#travelerDetailsExit,
+#urCloseBtn,
+#muStudyClose,
+#muCognitionClose,
+#muOpportunitiesClose,
+#muInvestorClose,
+#sealExplainClose {
+  position: absolute !important;
+  top: 10px !important;
+  right: 10px !important;
+  left: auto !important;
+  bottom: auto !important;
+  margin: 0 !important;
+  transform: none !important;
+  -webkit-transform: none !important;
+  translate: 0 0 !important;
+  scale: 1 !important;
+  width: 2.55rem !important;
+  height: 2.55rem !important;
+  min-width: 2.55rem !important;
+  min-height: 2.55rem !important;
+  max-width: 2.55rem !important;
+  max-height: 2.55rem !important;
+  border-radius: 999px !important;
+  z-index: 40 !important;
+  inset: auto 10px auto auto !important;
+  transition: opacity 0.12s ease, background-color 0.12s ease, border-color 0.12s ease !important;
+  animation: none !important;
+}
+.card .td-close-simple:hover,
+.card .td-close-simple:focus-visible,
+.card .td-close-simple:active,
+.face-traveler .td-close-simple:hover,
+.face-traveler .td-close-simple:focus-visible,
+.face-traveler .td-close-simple:active,
+.p2-panel .td-close-simple:hover,
+.p2-panel .td-close-simple:focus-visible,
+.p2-panel .td-close-simple:active,
+#aboutTravelerClose:hover,
+#aboutTravelerClose:focus-visible,
+#aboutTravelerClose:active,
+#travelerDetailsExit:hover,
+#travelerDetailsExit:focus-visible,
+#travelerDetailsExit:active,
+#urCloseBtn:hover,
+#urCloseBtn:focus-visible,
+#urCloseBtn:active,
+#muStudyClose:hover,
+#muStudyClose:focus-visible,
+#muStudyClose:active,
+#muCognitionClose:hover,
+#muCognitionClose:focus-visible,
+#muCognitionClose:active,
+#muOpportunitiesClose:hover,
+#muOpportunitiesClose:active,
+#muInvestorClose:hover,
+#muInvestorClose:active,
+#sealExplainClose:hover,
+#sealExplainClose:active {
+  transform: none !important;
+  -webkit-transform: none !important;
+  translate: 0 0 !important;
+  scale: 1 !important;
+  top: 10px !important;
+  right: 10px !important;
+  left: auto !important;
+  bottom: auto !important;
+  width: 2.55rem !important;
+  height: 2.55rem !important;
+  animation: none !important;
+  opacity: 0.92 !important;
+}
+/* Kill the old “+25% hover scale” pad rules that caused the jump */
+.card .td-close-pad:hover,
+.card .td-close-pad:focus-visible,
+.face-traveler .td-close-pad:hover,
+.face-traveler button.td-close-pad:hover {
+  transform: none !important;
+  scale: 1 !important;
+}

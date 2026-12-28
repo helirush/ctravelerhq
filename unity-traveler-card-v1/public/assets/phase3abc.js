@@ -1625,6 +1625,7 @@ voiceReady = loadScript("/public_release_flags.js?v=tcard-4")
       uiMode: "modal",
       contextPayload: {
         source: "tcard",
+        openai_auto_greeting_enabled: true,
         context_source: "tcard-traveler",
         source_page: "unity-energy",
         engagement_mode: "unity_public_teacher",
@@ -1645,12 +1646,27 @@ voiceReady = loadScript("/public_release_flags.js?v=tcard-4")
   }
 
 
-  function nudgeClerkOfficeWelcome(reason) {
+  function nudgeClerkOfficeWelcome(reason, opts) {
+    opts = opts || {};
     try {
-      if (window.__TCARD_GREETING_AUDIO_HEARD__) return;
+      // Only skip if we already HEARD greeting audio this session — not after Exit/re-entry
+      if (window.__TCARD_GREETING_AUDIO_HEARD__ && !opts.force) return;
       postToTcardLive("unlock_audio", { reason: reason || "nudge" });
-      postToTcardLive("force_greeting", { reason: reason || "nudge", speak_first: true });
+      postToTcardLive("force_greeting", {
+        reason: reason || "nudge",
+        speak_first: true,
+        forceRetry: true,
+        allowAfterPresence: true
+      });
     } catch (_n) {}
+  }
+
+  function resetTcardSpeakFirstFlags() {
+    try { window.__TCARD_GREETING_AUDIO_HEARD__ = false; } catch (e0) {}
+    try { tcardDirectLive.started = false; } catch (e1) {}
+    try { tcardDirectLive.starting = false; } catch (e2) {}
+    try { tcardDirectLive.frameReady = false; } catch (e3) {}
+    try { tcardLiveLaunchDone = false; tcardLiveLaunchInFlight = false; } catch (e4) {}
   }
 
 function postToTcardLive(type, payload) {
@@ -1689,10 +1705,11 @@ function postToTcardLive(type, payload) {
         postToTcardLive("maxwellian_session_launch", pack.launchSession);
         postToTcardLive("update_config", pack.connectConfig);
         postToTcardLive("expand_widget_from_client", { width: window.innerWidth || 390, height: window.innerHeight || 844 });
-        setTimeout(function () { nudgeClerkOfficeWelcome("iframe_ready+300"); }, 300);
-        setTimeout(function () { nudgeClerkOfficeWelcome("iframe_ready+900"); }, 900);
-        setTimeout(function () { nudgeClerkOfficeWelcome("iframe_ready+1800"); }, 1800);
-        setTimeout(function () { nudgeClerkOfficeWelcome("iframe_ready+3200"); }, 3200);
+        setTimeout(function () { nudgeClerkOfficeWelcome("iframe_ready+300", { force: true }); }, 300);
+        setTimeout(function () { nudgeClerkOfficeWelcome("iframe_ready+900", { force: true }); }, 900);
+        setTimeout(function () { nudgeClerkOfficeWelcome("iframe_ready+1800", { force: true }); }, 1800);
+        setTimeout(function () { nudgeClerkOfficeWelcome("iframe_ready+3200", { force: true }); }, 3200);
+        setTimeout(function () { nudgeClerkOfficeWelcome("iframe_ready+5000", { force: true }); }, 5000);
         if (statusEl) statusEl.textContent = "Professor connecting…";
         var wl = document.getElementById("clerkWaitLabel");
         if (wl) wl.textContent = "Connecting…";
@@ -1717,10 +1734,12 @@ function postToTcardLive(type, payload) {
           try { releaseHostMicAfterLiveOwns(); } catch (eRel) {}
           try { releaseHostMicrophoneArm(); } catch (eRel2) {}
           // SPEAK FIRST — do not wait for visitor hello
-          nudgeClerkOfficeWelcome("session_started");
-          setTimeout(function () { nudgeClerkOfficeWelcome("session_started+400"); }, 400);
-          setTimeout(function () { nudgeClerkOfficeWelcome("session_started+1200"); }, 1200);
-          setTimeout(function () { nudgeClerkOfficeWelcome("session_started+2400"); }, 2400);
+          nudgeClerkOfficeWelcome("session_started", { force: true });
+          setTimeout(function () { nudgeClerkOfficeWelcome("session_started+400", { force: true }); }, 400);
+          setTimeout(function () { nudgeClerkOfficeWelcome("session_started+900", { force: true }); }, 900);
+          setTimeout(function () { nudgeClerkOfficeWelcome("session_started+1600", { force: true }); }, 1600);
+          setTimeout(function () { nudgeClerkOfficeWelcome("session_started+2800", { force: true }); }, 2800);
+          setTimeout(function () { nudgeClerkOfficeWelcome("session_started+4500", { force: true }); }, 4500);
         } else if (typ === "audio_output" || typ === "greeting_accepted") {
           try { releaseHostMicAfterLiveOwns(); } catch (eRel3) {}
           try { releaseHostMicrophoneArm(); } catch (eRel4) {}
@@ -1807,6 +1826,7 @@ function postToTcardLive(type, payload) {
   }
 
   function startTcardDirectLive(statusEl) {
+    try { resetTcardSpeakFirstFlags(); } catch (eR) {}
     bindTcardDirectLiveMessages(statusEl);
     if (tcardDirectLive.started) {
       postToTcardLive("unlock_audio", {});
@@ -2510,6 +2530,7 @@ function postToTcardLive(type, payload) {
       sessionAlive = false;
       sessionPaused = false;
       micMuted = false;
+      try { resetTcardSpeakFirstFlags(); } catch (eSf) { try { window.__TCARD_GREETING_AUDIO_HEARD__ = false; } catch (e2) {} }
       var closedPack = null;
       try { closedPack = pmFinalizeActive(); } catch (ePmF) { closedPack = null; }
       try { tcardLiveLaunchDone = false; tcardLiveLaunchInFlight = false; } catch (eFlags) {}
