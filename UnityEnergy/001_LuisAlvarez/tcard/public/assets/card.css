@@ -19289,3 +19289,31 @@ body[data-tcard="luis"] button.td-close-simple .td-close-label,
 body[data-tcard="luis"] .td-close-simple .td-close-label ~ .td-close-label {
   display: none !important;
 }
+
+/* ===== Private desk long-press: portrait must receive pointers ===== */
+.face-traveler:not(.is-details-open):not(.is-about-open) #portraitStage,
+.face-traveler:not(.is-details-open):not(.is-about-open) .portrait-stage,
+.face-traveler:not(.is-details-open):not(.is-about-open) .portrait-frame,
+.face-traveler:not(.is-details-open):not(.is-about-open) .portrait-block,
+.face-traveler:not(.is-details-open):not(.is-about-open) #travelerPortrait,
+.face-traveler:not(.is-details-open):not(.is-about-open) .portrait-canvas {
+  pointer-events: auto !important;
+  touch-action: manipulation !important;
+  -webkit-user-select: none !important;
+  user-select: none !important;
+  -webkit-touch-callout: none !important;
+}
+/* Name hit stays on name row only — do not cover portrait face */
+.face-traveler:not(.is-details-open) #aboutTravelerHit,
+.face-traveler:not(.is-details-open) .person-name-hit {
+  z-index: 20 !important;
+  max-height: 3.1rem !important;
+  height: 3.1rem !important;
+  top: auto !important;
+  bottom: 0 !important;
+}
+/* Workspace root above chrome when open */
+#wsRoot:not([hidden]) {
+  z-index: 90 !important;
+  pointer-events: auto !important;
+}
