@@ -17660,3 +17660,118 @@ body[data-tcard="luis"] #panel-speak #clerkLoadMemoryBtn {
   transform: none !important;
   scale: 1 !important;
 }
+
+/* ===== UR CLOSE CLONE LOCK (final) =====
+   Single behavior for ALL info closes = Unity Resources #urCloseBtn.
+   Close is a direct child of the sheet/panel (not in flex head row).
+*/
+.about-traveler-sheet,
+.mu-drawer-sheet,
+.seal-explain,
+.traveler-details-host,
+.p2-panel-resources,
+.ur-home-chrome {
+  position: relative !important;
+}
+
+/* One close recipe — match Resources */
+.about-traveler-sheet > .td-close-simple.ur-close-simple,
+.mu-drawer-sheet > .td-close-simple.ur-close-simple,
+.seal-explain > .td-close-simple.ur-close-simple,
+.traveler-details-host > .td-close-simple.ur-close-simple,
+.traveler-details-host .td-close-simple.ur-close-simple,
+#aboutTravelerClose,
+#muStudyClose,
+#muCognitionClose,
+#muOpportunitiesClose,
+#muInvestorClose,
+#sealExplainClose,
+#travelerDetailsExit,
+#urCloseBtn,
+.p2-panel-resources #urCloseBtn,
+.ur-home-chrome #urCloseBtn {
+  position: absolute !important;
+  top: 0.55rem !important;
+  right: 0.55rem !important;
+  left: auto !important;
+  bottom: auto !important;
+  inset: 0.55rem 0.55rem auto auto !important;
+  display: grid !important;
+  place-items: center !important;
+  width: 2.55rem !important;
+  height: 2.55rem !important;
+  min-width: 2.55rem !important;
+  min-height: 2.55rem !important;
+  max-width: 2.55rem !important;
+  max-height: 2.55rem !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  border-radius: 999px !important;
+  transform: none !important;
+  -webkit-transform: none !important;
+  translate: none !important;
+  scale: none !important;
+  float: none !important;
+  clear: none !important;
+  grid-column: auto !important;
+  grid-row: auto !important;
+  justify-self: end !important;
+  align-self: start !important;
+  z-index: 50 !important;
+  pointer-events: auto !important;
+  transition: opacity 0.12s ease !important;
+  animation: none !important;
+}
+
+#aboutTravelerClose:hover,
+#aboutTravelerClose:focus,
+#aboutTravelerClose:active,
+#muStudyClose:hover,
+#muStudyClose:focus,
+#muStudyClose:active,
+#muCognitionClose:hover,
+#muCognitionClose:focus,
+#muCognitionClose:active,
+#muOpportunitiesClose:hover,
+#muOpportunitiesClose:active,
+#muInvestorClose:hover,
+#muInvestorClose:active,
+#sealExplainClose:hover,
+#sealExplainClose:active,
+#travelerDetailsExit:hover,
+#travelerDetailsExit:active,
+#urCloseBtn:hover,
+#urCloseBtn:focus,
+#urCloseBtn:active,
+.about-traveler-sheet > .td-close-simple.ur-close-simple:hover,
+.mu-drawer-sheet > .td-close-simple.ur-close-simple:hover {
+  position: absolute !important;
+  top: 0.55rem !important;
+  right: 0.55rem !important;
+  left: auto !important;
+  bottom: auto !important;
+  inset: 0.55rem 0.55rem auto auto !important;
+  width: 2.55rem !important;
+  height: 2.55rem !important;
+  transform: none !important;
+  -webkit-transform: none !important;
+  translate: none !important;
+  scale: none !important;
+  opacity: 0.9 !important;
+}
+
+/* Head rows must not layout-position the close anymore */
+.about-traveler-head,
+.about-traveler-head--over,
+.mu-drawer-head,
+.ur-home-chrome {
+  display: block !important;
+}
+.about-traveler-head .td-close-simple,
+.mu-drawer-head .td-close-simple {
+  /* if any residual close left in head, still pin */
+  position: absolute !important;
+  top: 0.55rem !important;
+  right: 0.55rem !important;
+  left: auto !important;
+}

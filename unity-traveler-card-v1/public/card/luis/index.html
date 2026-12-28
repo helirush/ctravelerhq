@@ -18,7 +18,7 @@
   <meta property="og:description" content="Chief Operating Officer — Unity Energy. Let your enterprise travel with you." />
   <meta property="og:type" content="profile" />
   <link rel="stylesheet" href="/unity-traveler-card-v1/public/assets/workspace.css?v=ui-rebuild-1798376001" />
-  <link rel="stylesheet" href="/unity-traveler-card-v1/public/assets/card.css?v=speakfirst-close-1798390101" />
+  <link rel="stylesheet" href="/unity-traveler-card-v1/public/assets/card.css?v=ur-close-clone-1798391001" />
 </head>
 <body data-tcard="luis">
   <main class="stage" aria-label="Unity Energy Traveler ID — Cognition Traveler Environment">
@@ -72,6 +72,9 @@
         <p class="agentic-partner" id="agenticPartnerLine">Agentic Partner: Santiago</p>
         <div class="about-traveler-panel" id="aboutTravelerPanel" hidden>
           <div class="about-traveler-sheet about-traveler-sheet--hero">
+            <button type="button" class="td-close-simple ur-close-simple" id="aboutTravelerClose" title="Close" aria-label="Close About the traveler">
+                <span class="td-close-label">Close</span>
+              </button>
             <img
               class="about-traveler-hero-img"
               id="aboutTravelerHero"
@@ -83,9 +86,6 @@
             />
             <div class="about-traveler-head about-traveler-head--over">
               <div class="about-traveler-kicker" id="aboutTravelerTitle">About the traveler</div>
-              <button type="button" class="td-close-simple ur-close-simple about-traveler-close" id="aboutTravelerClose" title="Close" aria-label="Close About the traveler">
-                <span class="td-close-label">Close</span>
-              </button>
             </div>
             <div class="about-traveler-body" id="aboutTravelerBody">
               <div class="about-traveler-copy-stack" id="aboutTravelerCopyStack">
@@ -115,9 +115,9 @@
             <div class="traveler-details-sheet traveler-details-sheet--hub">
               <div class="traveler-details-head td-info-head">
                 <div class="traveler-details-kicker td-info-title">Traveler Information</div>
-                <button type="button" class="td-close-simple ur-close-simple" id="travelerDetailsExit" title="Close" aria-label="Close Traveler Information">
-                  <span class="td-close-label">Close</span>
-                </button>
+                <button type="button" class="td-close-simple ur-close-simple" id="travelerDetailsExit" title="Close" aria-label="Close traveler details">
+                <span class="td-close-label">Close</span>
+              </button>
               </div>
 
               <section class="td-hub-section td-hub-contacts" aria-label="Traveler contacts">
@@ -298,11 +298,11 @@
 
         <div class="mu-drawer-host" id="muStudyHost" hidden>
           <div class="mu-drawer-sheet">
-            <div class="mu-drawer-head">
-              <div class="mu-drawer-kicker">Listen with Unity</div>
-              <button type="button" class="td-close-simple ur-close-simple mu-drawer-close-simple" id="muStudyClose" title="Close" aria-label="Close Listen with Unity">
+            <button type="button" class="td-close-simple ur-close-simple" id="muStudyClose" title="Close" aria-label="Close Listen with Unity">
                 <span class="td-close-label">Close</span>
               </button>
+            <div class="mu-drawer-head">
+              <div class="mu-drawer-kicker">Listen with Unity</div>
             </div>
             <div class="mu-view" id="muIndex">
               <p class="mu-lead" id="muLead">10 audio chapters · Unity Energy Story</p>
@@ -349,11 +349,11 @@
         <!-- Separate panel: Understanding Cognition (3 chapters only) -->
         <div class="mu-drawer-host" id="muCognitionHost" hidden>
           <div class="mu-drawer-sheet">
-            <div class="mu-drawer-head">
-              <div class="mu-drawer-kicker">Understanding Cognition</div>
-              <button type="button" class="td-close-simple ur-close-simple mu-drawer-close-simple" id="muCognitionClose" title="Close" aria-label="Close Understanding Cognition">
+            <button type="button" class="td-close-simple ur-close-simple" id="muCognitionClose" title="Close" aria-label="Close Understanding Cognition">
                 <span class="td-close-label">Close</span>
               </button>
+            <div class="mu-drawer-head">
+              <div class="mu-drawer-kicker">Understanding Cognition</div>
             </div>
             <div class="mu-view" id="muCogIndex">
               <p class="mu-lead" id="muCogLead">Three chapters · Unity narrates · missing audio marked Soon</p>
@@ -429,9 +429,11 @@
 
         <div class="mu-drawer-host" id="muOpportunitiesHost" hidden>
           <div class="mu-drawer-sheet">
+            <button type="button" class="td-close-simple ur-close-simple" id="muOpportunitiesClose" title="Close" aria-label="Close Opportunities">
+                <span class="td-close-label">Close</span>
+              </button>
             <div class="mu-drawer-head">
               <div class="mu-drawer-kicker">Explore Opportunities</div>
-              <button type="button" class="td-close-simple ur-close-simple mu-drawer-close-simple" id="muOpportunitiesClose" title="Close" aria-label="Close Opportunities"><span class="td-close-label">Close</span></button>
             </div>
             <p class="mu-examples-lead">Ways to engage with Unity Energy — roles, pilots, and partnership paths.</p>
             <ul class="mu-examples-list" id="muOpportunitiesList">
@@ -454,9 +456,11 @@
 
         <div class="mu-drawer-host" id="muInvestorHost" hidden>
           <div class="mu-drawer-sheet">
+            <button type="button" class="td-close-simple ur-close-simple" id="muInvestorClose" title="Close" aria-label="Close Investor Resources">
+                <span class="td-close-label">Close</span>
+              </button>
             <div class="mu-drawer-head">
               <div class="mu-drawer-kicker">Investor Resources</div>
-              <button type="button" class="td-close-simple ur-close-simple mu-drawer-close-simple" id="muInvestorClose" title="Close" aria-label="Close Investor Resources"><span class="td-close-label">Close</span></button>
             </div>
             <p class="mu-examples-lead">Investor materials are invitation-only and separate from public traveler resources.</p>
             <ul class="mu-examples-list" id="muInvestorList">
@@ -713,17 +717,17 @@
       <aside class="seal-explain" id="sealExplain" hidden>
         <div class="eyebrow" id="sealExplainTitle">Identity</div>
         <p class="meta" id="sealExplainBody"></p>
-        <button type="button" class="td-close-simple ur-close-simple seal-explain-close" id="sealExplainClose" title="Close" aria-label="Close">
-          <span class="td-close-label">Close</span>
-        </button>
+        <button type="button" class="td-close-simple ur-close-simple" id="sealExplainClose" title="Close" aria-label="Close">
+                <span class="td-close-label">Close</span>
+              </button>
       </aside>
     </div>
   </main>
   <script src="/unity-traveler-card-v1/public/assets/qrcode.min.js"></script>
-  <script src="/unity-traveler-card-v1/public/assets/card.js?v=ui-rebuild-1798376001"></script>
-  <script src="/unity-traveler-card-v1/public/assets/phase2.js?v=ui-rebuild-1798376001"></script>
-  <script src="/unity-traveler-card-v1/public/assets/phase3.js?v=ui-rebuild-1798376001"></script>
-  <script src="/unity-traveler-card-v1/public/assets/phase3abc.js?v=speakfirst-close-1798390101"></script>
+  <script src="/unity-traveler-card-v1/public/assets/card.js?v=ur-close-clone-1798391001"></script>
+  <script src="/unity-traveler-card-v1/public/assets/phase2.js?v=ur-close-clone-1798391001"></script>
+  <script src="/unity-traveler-card-v1/public/assets/phase3.js?v=ur-close-clone-1798391001"></script>
+  <script src="/unity-traveler-card-v1/public/assets/phase3abc.js?v=ur-close-clone-1798391001"></script>
   <script src="/unity-traveler-card-v1/public/assets/workspace.js?v=ui-rebuild-1798376001"></script>
   <script>
     UnityTravelerCard.bootRecipient("luis").catch(function (err) {
