@@ -19418,53 +19418,62 @@ body[data-tcard="luis"] #muExViewerClose {
   visibility: hidden !important;
 }
 
-/* ===== desk-hold-layer-1 ===== */
+/* ===== face-btn-hold-1: face is the private-desk button ===== */
 .face-traveler .portrait-frame {
   position: relative !important;
-  overflow: visible !important;
 }
-.face-traveler .desk-hold-layer,
-.face-traveler #deskHoldLayer {
+.face-traveler #deskHoldLayer,
+.face-traveler button.desk-hold-layer {
   position: absolute !important;
-  inset: 0 !important;
-  z-index: 8 !important; /* above canvas/stage, BELOW corner seals */
+  left: 0 !important;
+  top: 0 !important;
+  right: 0 !important;
+  bottom: 0 !important;
+  width: 100% !important;
+  height: 100% !important;
+  z-index: 9 !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  border: 0 !important;
+  border-radius: inherit !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  outline: none !important;
+  appearance: none !important;
+  -webkit-appearance: none !important;
   pointer-events: auto !important;
   touch-action: none !important;
-  -webkit-user-select: none !important;
-  user-select: none !important;
-  -webkit-touch-callout: none !important;
-  background: transparent !important;
-  border: 0 !important;
-  outline: none !important;
-  cursor: default !important;
+  cursor: pointer !important;
+  -webkit-tap-highlight-color: transparent !important;
 }
 .face-traveler .corner-seal,
 .face-traveler #cpSealBtn,
 .face-traveler #mxSealBtn {
-  z-index: 12 !important;
+  position: absolute !important;
+  z-index: 15 !important;
   pointer-events: auto !important;
 }
 .face-traveler .portrait-stage,
 .face-traveler #portraitStage,
-.face-traveler #travelerPortrait {
-  pointer-events: none !important; /* hold layer owns presses */
+.face-traveler #travelerPortrait,
+.face-traveler .portrait-canvas {
+  pointer-events: none !important;
 }
-/* name hit must not cover portrait */
 .face-traveler:not(.is-details-open):not(.is-about-open) #aboutTravelerHit,
 .face-traveler:not(.is-details-open):not(.is-about-open) .person-name-hit {
-  z-index: 4 !important;
-  max-height: 2.8rem !important;
-  height: 2.8rem !important;
+  z-index: 3 !important;
+  height: 2.6rem !important;
+  max-height: 2.6rem !important;
   top: auto !important;
   bottom: 0 !important;
 }
-/* desk must show when unhidden */
-.card #wsRoot:not([hidden]),
+/* Nuclear: desk visible when not hidden */
 #wsRoot:not([hidden]),
+.card #wsRoot:not([hidden]),
 #wsRoot.ws-root:not([hidden]) {
   display: flex !important;
   visibility: visible !important;
   opacity: 1 !important;
   pointer-events: auto !important;
-  z-index: 95 !important;
+  z-index: 200 !important;
 }
