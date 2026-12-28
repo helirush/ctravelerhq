@@ -19229,3 +19229,63 @@ body[data-tcard="luis"] .ue-rev-mark {
   -webkit-transform: translateX(-4px) !important;
   white-space: nowrap !important;
 }
+
+/* ===== Drawer/info Close: ONE label only (kill CloseClose stack) ===== */
+#panel-listen .td-close-simple::before,
+#panel-listen .td-close-simple::after,
+#panel-listen .ur-close-simple::before,
+#panel-listen .ur-close-simple::after,
+#panel-listen .mu-drawer-close-simple::before,
+#panel-listen .mu-drawer-close-simple::after,
+.mu-drawer-head .td-close-simple::before,
+.mu-drawer-head .td-close-simple::after,
+.p2-panel .td-close-simple::before,
+.p2-panel .td-close-simple::after,
+body[data-tcard="luis"] .td-close-simple::before,
+body[data-tcard="luis"] .td-close-simple::after {
+  content: none !important;
+  display: none !important;
+  width: 0 !important;
+  height: 0 !important;
+  font-size: 0 !important;
+}
+/* Hide any raw text nodes on the button; only .td-close-label paints */
+#panel-listen .td-close-simple,
+#panel-listen .ur-close-simple,
+.mu-drawer-head .td-close-simple,
+body[data-tcard="luis"] button.td-close-simple {
+  font-size: 0 !important;
+  line-height: 0 !important;
+  color: transparent !important;
+  -webkit-text-fill-color: transparent !important;
+  text-indent: 0 !important;
+}
+#panel-listen .td-close-simple .td-close-label,
+#panel-listen .ur-close-simple .td-close-label,
+.mu-drawer-head .td-close-simple .td-close-label,
+body[data-tcard="luis"] button.td-close-simple .td-close-label,
+#muStudyClose .td-close-label,
+#muCognitionClose .td-close-label,
+#muExamplesClose .td-close-label,
+#muExViewerClose .td-close-label,
+#muOpportunitiesClose .td-close-label,
+#muInvestorClose .td-close-label {
+  display: block !important;
+  font-size: 0.58rem !important;
+  font-weight: 750 !important;
+  letter-spacing: 0.04em !important;
+  line-height: 1 !important;
+  color: #3d2f12 !important;
+  -webkit-text-fill-color: #3d2f12 !important;
+  text-indent: 0 !important;
+  visibility: visible !important;
+  opacity: 1 !important;
+  position: static !important;
+  transform: none !important;
+  pointer-events: none !important;
+}
+/* Never stack two labels */
+#panel-listen .td-close-simple .td-close-label + .td-close-label,
+body[data-tcard="luis"] .td-close-simple .td-close-label ~ .td-close-label {
+  display: none !important;
+}
