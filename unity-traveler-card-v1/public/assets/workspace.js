@@ -616,7 +616,7 @@
     try { fitDeskToCard(); } catch (e) {}
   }
 
-  function() {
+  function lockAndClose() {
     clearSession();
     closeDesk();
   }
