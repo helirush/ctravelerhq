@@ -59,6 +59,8 @@
     set("background", "#f4efe4");
     set("border", "0");
     set("border-radius", "var(--radius, 22px)");
+    set("transform", "scale(0.97)");
+    set("transform-origin", "center center");
     set("box-shadow", "none");
     set("box-sizing", "border-box");
     set("overflow", "hidden");

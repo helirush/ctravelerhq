@@ -19630,3 +19630,24 @@ html body #wsRoot.is-open,
   visibility: hidden !important;
   transition-delay: 0s !important;
 }
+
+/* ===== desk-scale-97-1: private workspace 3% smaller ===== */
+html body .stage .card #wsRoot.ws-root.is-open,
+html body .card #wsRoot.is-open,
+html body #wsRoot.is-open,
+.card #wsRoot.is-open,
+#wsRoot.ws-root.is-open,
+#wsRoot.is-open {
+  /* keep flush to gold rim geometry, then scale 97% from center */
+  inset: 0 !important;
+  top: 0 !important;
+  right: 0 !important;
+  bottom: 0 !important;
+  left: 0 !important;
+  width: 100% !important;
+  height: 100% !important;
+  transform: scale(0.97) !important;
+  -webkit-transform: scale(0.97) !important;
+  transform-origin: center center !important;
+  -webkit-transform-origin: center center !important;
+}

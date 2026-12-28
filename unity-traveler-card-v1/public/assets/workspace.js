@@ -24,7 +24,8 @@
     set("min-width", "0");
     set("min-height", "0");
     set("margin", "0");
-    set("transform", "none");
+    set("transform", "scale(0.97)");
+    set("transform-origin", "center center");
     set("box-sizing", "border-box");
     set("overflow", "hidden");
     set("border-radius", "14px");
