@@ -8,7 +8,7 @@
     var root = document.getElementById("wsRoot");
     var card = document.getElementById("card");
     if (!root) return;
-    if (root.hidden) return;
+    if (root.hidden && !root.classList.contains("is-open")) return;
     // Force full cover of card interior (inside gold rim) — placeholder may be blank but shell fills
     var set = function (prop, val) { root.style.setProperty(prop, val, "important"); };
     set("position", "absolute");

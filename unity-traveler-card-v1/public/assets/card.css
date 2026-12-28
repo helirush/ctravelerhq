@@ -19509,3 +19509,25 @@ html body .stage .card #wsRoot.ws-root.is-open[hidden],
   display: flex !important;
   visibility: visible !important;
 }
+
+/* ===== desk-size-harden-1 ===== */
+.card {
+  position: relative !important;
+  overflow: visible !important;
+}
+#wsRoot.is-open,
+#wsRoot.ws-root.is-open,
+.card #wsRoot.is-open {
+  min-width: 280px !important;
+  min-height: 420px !important;
+}
+#wsRoot.is-open .ws-body,
+#wsRoot.is-open #wsHome {
+  display: block !important;
+  visibility: visible !important;
+  opacity: 1 !important;
+}
+#wsRoot.is-open .ws-top {
+  display: flex !important;
+  visibility: visible !important;
+}

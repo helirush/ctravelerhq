@@ -49,6 +49,35 @@
     set("box-sizing", "border-box");
     set("overflow", "hidden");
 
+    /* Force real pixel box from the card — avoid 0×0 flex ghosts */
+    try {
+      var card = document.getElementById("card") || document.querySelector(".card");
+      if (card) {
+        var r = card.getBoundingClientRect();
+        if (r.width > 40 && r.height > 40) {
+          set("width", Math.round(r.width - 20) + "px");
+          set("height", Math.round(r.height - 20) + "px");
+          set("min-width", Math.round(r.width - 20) + "px");
+          set("min-height", Math.round(r.height - 20) + "px");
+        }
+      }
+    } catch (eSize) {}
+
+    var body = root.querySelector(".ws-body");
+    if (body) {
+      body.style.setProperty("display", "block", "important");
+      body.style.setProperty("flex", "1 1 auto", "important");
+      body.style.setProperty("overflow", "auto", "important");
+      body.style.setProperty("min-height", "0", "important");
+      body.style.setProperty("visibility", "visible", "important");
+      body.style.setProperty("opacity", "1", "important");
+    }
+    var top = root.querySelector(".ws-top");
+    if (top) {
+      top.style.setProperty("display", "flex", "important");
+      top.style.setProperty("visibility", "visible", "important");
+    }
+
     var home = $("wsHome");
     if (home) {
       home.hidden = false;
