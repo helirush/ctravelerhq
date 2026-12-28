@@ -1317,6 +1317,10 @@ voiceReady = loadScript("/public_release_flags.js?v=tcard-4")
     }
     panel.hidden = false;
     panel.removeAttribute("hidden");
+    try {
+      var speak = document.getElementById("panel-speak");
+      if (speak) speak.classList.add("clerk-com-open");
+    } catch (eOpenCls) {}
     var title = document.getElementById("clerkComPanelTitle");
     var help = document.getElementById("clerkComHelp");
     if (mode === "field") {
@@ -1342,6 +1346,10 @@ voiceReady = loadScript("/public_release_flags.js?v=tcard-4")
       panel.hidden = true;
       panel.setAttribute("hidden", "");
     }
+    try {
+      var speak = document.getElementById("panel-speak");
+      if (speak) speak.classList.remove("clerk-com-open");
+    } catch (eCloseCls) {}
   }
 
   function pmSaveComFromPanel() {
